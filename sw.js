@@ -1,5 +1,5 @@
-// Service Worker: Offline-Betrieb. Bei Änderungen an Dateien VERSION erhöhen.
-const VERSION = "v2";
+// Service Worker: Offline-Betrieb. Bei Änderungen an Dateien VERSION erhöhen: python3 bump-version.py
+const VERSION = "v3";
 const CACHE = "near-misses-" + VERSION;
 const PRECACHE = [
   "./", "index.html", "manifest.webmanifest",
@@ -9,7 +9,7 @@ const PRECACHE = [
   "map-editor/maps/christ.json", "map-editor/maps/islam.json", "map-editor/maps/nonduality.json",
   "assets/thumb-buddha.svg", "assets/thumb-christ.svg", "assets/thumb-editor.svg",
   "assets/thumb-islam.svg", "assets/thumb-nonduality.svg",
-  "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"
+  "icons/icon.svg", "icons/favicon.ico", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"
 ];
 
 self.addEventListener("install", e => {
@@ -35,16 +35,26 @@ self.addEventListener("fetch", e => {
 
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const cached = await cache.match(req, { ignoreSearch: sameOrigin });
-    // Stale-while-revalidate: sofort aus dem Cache, im Hintergrund aktualisieren.
+    if (sameOrigin) {
+      // Eigene Dateien: zuerst das Netz, damit neue Inhalte sofort ankommen; offline aus dem Cache.
+      try {
+        const res = await fetch(req, { cache: "no-cache" });
+        if (res && res.ok) cache.put(req, res.clone());
+        return res;
+      } catch (_) {
+        const cached = await cache.match(req, { ignoreSearch: true });
+        if (cached) return cached;
+        if (req.mode === "navigate") return (await cache.match("index.html")) || Response.error();
+        return Response.error();
+      }
+    }
+    // Google Fonts: Stale-while-revalidate, sofort aus dem Cache, im Hintergrund aktualisieren.
+    const cached = await cache.match(req);
     const refresh = fetch(req).then(res => {
       if (res && (res.ok || res.type === "opaque")) cache.put(req, res.clone());
       return res;
     }).catch(() => null);
     if (cached) { e.waitUntil(refresh); return cached; }
-    const res = await refresh;
-    if (res) return res;
-    if (req.mode === "navigate") return (await cache.match("index.html")) || Response.error();
-    return Response.error();
+    return (await refresh) || Response.error();
   })());
 });

@@ -4,6 +4,9 @@
 - Cases laid over all four maps: a case (e.g. gratitude) is checked against the seven test questions A–G and highlights the points it touches (`map-editor/maps/faelle.json`)
 
 ## A near miss is still a miss.
-Some views lie so close to real insight that you can hardly tell them apart. That is exactly why they lead astray. These maps show 87 such near misses from Buddhism, Christianity, Islam and today’s nonduality, each with the real thing it imitates.
+Some views lie so close to real insight that you can hardly tell them apart. That is exactly why they lead astray. These maps show 89 such near misses from Buddhism, Christianity, Islam and today’s nonduality, each with the real thing it imitates.
 
 
+
+## Updating
+Before every commit that changes files the site serves, run `python3 bump-version.py`. It raises `VERSION` in `sw.js` and `version` in `manifest.webmanifest` together, so installed apps and browsers fetch the new files. After changing anything in `map-editor/maps/`, also run `python3 map-editor/embed-maps.py`. The old single pages `map-*.html` carry their own copy of the entries; keep them in step with `map-editor/maps/*.json`.
