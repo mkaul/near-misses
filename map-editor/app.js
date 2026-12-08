@@ -3,7 +3,7 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const SH={
- de:{map:"Karte",view:"Ansehen",edit:"Bearbeiten",open:"JSON öffnen",undo:"Rückgängig",newE:"Neuer Eintrag",save:"Als JSON speichern",submit:"Karte einreichen",submitNote:"Die Karte wurde als JSON gespeichert. Im neuen Tab bei GitHub die Datei hineinziehen, dann „Propose changes“ und „Create pull request“ klicken. Nötig ist nur ein GitHub-Konto.",
+ de:{map:"Karte",view:"Ansehen",edit:"Bearbeiten",open:"JSON öffnen",undo:"Rückgängig",newE:"Neuer Eintrag",save:"Als JSON speichern",submit:"Karte einreichen",newMap:"+ Neue Karte",newMapT:"Neue Karte",newMapEy:"Eigene Karte",newMapIntro:"Diese Karte ist ein Gerüst aus der gewählten Vorlage: Achsen, Mitte und die sieben Klassen sind übernommen, die Einträge geleert. Ändere die Texte direkt auf der Seite, setze mit Doppelklick neue Punkte und passe Achsen und Klassen unter „Weitere Einstellungen“ an.",firstPt:"Erster Punkt",submitNote:"Die Karte wurde als JSON gespeichert. Im neuen Tab bei GitHub die Datei hineinziehen, dann „Propose changes“ und „Create pull request“ klicken. Nötig ist nur ein GitHub-Konto.",
   own:"Eigene Datei",loading:"Lade Karte …",loadErr:"Die Karte konnte nicht geladen werden",badFile:"Diese Datei ist keine Landkarte im Format landkarte/1.",
   dirty:"Ungespeicherte Änderungen",clean:"Alles gespeichert",saved:"Gespeichert als",declined:"Speichern abgebrochen",
   draft:"Für diese Karte gibt es einen ungespeicherten Entwurf vom",draftLoad:"Entwurf laden",draftDrop:"Verwerfen",
@@ -23,7 +23,7 @@ const SH={
   casesDirty:"Fälle: ungespeicherte Änderungen",casesDraft:"Für die Fälle gibt es einen ungespeicherten Entwurf vom",
   cf:{id:"Kennung",name:"Name des Falls",desc:"Worum es geht",kern:"Körnchen Wahrheit",open:"Offen geblieben",level:"Trifft zu?",note:"Begründung",pts:"Punkte auf dieser Karte",save:"Fälle als JSON speichern",del:"Fall löschen",delSure:"Wirklich löschen?",help:"Für jede Klasse: trifft die Prüffrage auf den Fall zu? Begründung in einem Satz, dazu die passenden Punkte dieser Karte anklicken. Die Einschätzung gilt für alle Karten, die Punkte nur für diese."},
   exportT:"Die Datei konnte hier nicht gespeichert werden. Kopiere den Inhalt und speichere ihn selbst als",copy:"Kopieren",copied:"Kopiert",close:"Schließen"},
- en:{map:"Map",view:"View",edit:"Edit",open:"Open JSON",undo:"Undo",newE:"New entry",save:"Save as JSON",submit:"Submit map",submitNote:"The map has been saved as JSON. In the new GitHub tab, drag the file in, then click “Propose changes” and “Create pull request”. All you need is a GitHub account.",
+ en:{map:"Map",view:"View",edit:"Edit",open:"Open JSON",undo:"Undo",newE:"New entry",save:"Save as JSON",submit:"Submit map",newMap:"+ New map",newMapT:"New map",newMapEy:"Your own map",newMapIntro:"This map is a scaffold built from the chosen template: axes, centre and the seven classes are kept, the entries emptied. Change the texts right on the page, double-click to add points, and adjust axes and classes under “More settings”.",firstPt:"First point",submitNote:"The map has been saved as JSON. In the new GitHub tab, drag the file in, then click “Propose changes” and “Create pull request”. All you need is a GitHub account.",
   own:"Own file",loading:"Loading map …",loadErr:"The map could not be loaded",badFile:"This file is not a map in the landkarte/1 format.",
   dirty:"Unsaved changes",clean:"All saved",saved:"Saved as",declined:"Save cancelled",
   draft:"There is an unsaved draft of this map from",draftLoad:"Load draft",draftDrop:"Discard",
@@ -67,6 +67,22 @@ async function loadIndex(){
   const sel=$("mapsel");sel.replaceChildren();
   for(const m of state.index){const o=document.createElement("option");o.value=m.id;o.textContent=(m.title&&(m.title[state.lang]||m.title.de))||m.id;sel.appendChild(o)}
   if(state.ownName){const o=document.createElement("option");o.value="__own";o.textContent=S().own+": "+state.ownName;sel.appendChild(o)}
+  const n=document.createElement("option");n.value="__new";n.textContent=S().newMap;sel.appendChild(n);
+}
+/* New map: a scaffold from the current map (axes, centre, classes, layout, linking), entries emptied, one starter point. */
+function newMap(){
+  if(!state.data)return;
+  const base=clone(state.data),SHde=SH.de,SHen=SH.en;
+  let id="neue-karte",i=1;while(state.index.some(m=>m.id===id))id="neue-karte-"+(++i);
+  const blankStr=o=>{for(const k in o){if(typeof o[k]==="string")o[k]="";else if(Array.isArray(o[k]))o[k]=[];else if(o[k]&&typeof o[k]==="object")blankStr(o[k])}};
+  const first=clone(base.entries[0]||{});delete first.links;
+  for(const l of base.langs||["de","en"]){if(first[l]){blankStr(first[l]);delete first[l].own}else first[l]={};first[l].label=(l==="en"?SHen:SHde).firstPt}
+  Object.assign(first,{id:"erster-punkt",k:(base.classes[0]||{}).id||"A",x:.5,y:-.5});
+  const d=Object.assign(base,{id,version:0,modified:new Date().toISOString().slice(0,10),start:"erster-punkt",sections:[],entries:[first],glossary:{de:{},en:{}}});
+  for(const l of d.langs||["de","en"]){const t=l==="en"?SHen:SHde;d.page[l]={title:t.newMapT,eyebrow:t.newMapEy,h1:t.newMapT,intro:[t.newMapIntro]}}
+  state.ownName=S().newMapT;state.id="__own";
+  if(state.mode!=="edit"){state.mode="edit";store.set("lk-mode","edit");labels();fillCaseSel()}
+  loadIndex().then(()=>{$("mapsel").value="__own"});useData(d);setDirty(true);
 }
 function validate(d){return d&&typeof d==="object"&&d.format==="landkarte/1"&&Array.isArray(d.entries)&&Array.isArray(d.classes)}
 async function loadMap(id){
@@ -468,7 +484,7 @@ $("f-open").addEventListener("change",ev=>{const f=ev.target.files&&ev.target.fi
 function scrollToCase(){requestAnimationFrame(()=>{const t=document.querySelector("#lk-cases .case")||document.getElementById("lk-cases");if(!t)return;
   const smooth=!matchMedia("(prefers-reduced-motion: reduce)").matches;t.scrollIntoView({behavior:smooth?"smooth":"auto",block:"start"})})}
 $("casesel").addEventListener("change",()=>{const v=$("casesel").value;if(v==="__new")newCase();else setCase(v);scrollToCase()});
-$("mapsel").addEventListener("change",()=>{const v=$("mapsel").value;if(v!=="__own")loadMap(v)});
+$("mapsel").addEventListener("change",()=>{const v=$("mapsel").value;if(v==="__new")newMap();else if(v!=="__own")loadMap(v)});
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h&&h!==state.id&&state.index.some(m=>m.id===h))loadMap(h)});
 window.addEventListener("beforeunload",ev=>{if(state.dirty||state.casesDirty){ev.preventDefault()}});
 
