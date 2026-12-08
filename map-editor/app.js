@@ -3,7 +3,7 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const SH={
- de:{map:"Karte",view:"Ansehen",edit:"Bearbeiten",open:"JSON öffnen",undo:"Rückgängig",newE:"Neuer Eintrag",save:"Als JSON speichern",
+ de:{map:"Karte",view:"Ansehen",edit:"Bearbeiten",open:"JSON öffnen",undo:"Rückgängig",newE:"Neuer Eintrag",save:"Als JSON speichern",submit:"Karte einreichen",submitNote:"Die Karte wurde als JSON gespeichert. Im neuen Tab bei GitHub die Datei hineinziehen, dann „Propose changes“ und „Create pull request“ klicken. Nötig ist nur ein GitHub-Konto.",
   own:"Eigene Datei",loading:"Lade Karte …",loadErr:"Die Karte konnte nicht geladen werden",badFile:"Diese Datei ist keine Landkarte im Format landkarte/1.",
   dirty:"Ungespeicherte Änderungen",clean:"Alles gespeichert",saved:"Gespeichert als",declined:"Speichern abgebrochen",
   draft:"Für diese Karte gibt es einen ungespeicherten Entwurf vom",draftLoad:"Entwurf laden",draftDrop:"Verwerfen",
@@ -23,7 +23,7 @@ const SH={
   casesDirty:"Fälle: ungespeicherte Änderungen",casesDraft:"Für die Fälle gibt es einen ungespeicherten Entwurf vom",
   cf:{id:"Kennung",name:"Name des Falls",desc:"Worum es geht",kern:"Körnchen Wahrheit",open:"Offen geblieben",level:"Trifft zu?",note:"Begründung",pts:"Punkte auf dieser Karte",save:"Fälle als JSON speichern",del:"Fall löschen",delSure:"Wirklich löschen?",help:"Für jede Klasse: trifft die Prüffrage auf den Fall zu? Begründung in einem Satz, dazu die passenden Punkte dieser Karte anklicken. Die Einschätzung gilt für alle Karten, die Punkte nur für diese."},
   exportT:"Die Datei konnte hier nicht gespeichert werden. Kopiere den Inhalt und speichere ihn selbst als",copy:"Kopieren",copied:"Kopiert",close:"Schließen"},
- en:{map:"Map",view:"View",edit:"Edit",open:"Open JSON",undo:"Undo",newE:"New entry",save:"Save as JSON",
+ en:{map:"Map",view:"View",edit:"Edit",open:"Open JSON",undo:"Undo",newE:"New entry",save:"Save as JSON",submit:"Submit map",submitNote:"The map has been saved as JSON. In the new GitHub tab, drag the file in, then click “Propose changes” and “Create pull request”. All you need is a GitHub account.",
   own:"Own file",loading:"Loading map …",loadErr:"The map could not be loaded",badFile:"This file is not a map in the landkarte/1 format.",
   dirty:"Unsaved changes",clean:"All saved",saved:"Saved as",declined:"Save cancelled",
   draft:"There is an unsaved draft of this map from",draftLoad:"Load draft",draftDrop:"Discard",
@@ -442,7 +442,7 @@ function caseForm(V,box,c){
 /* ---------- toolbar ---------- */
 function labels(){
   const s=S();$("l-map").textContent=s.map;$("m-view").textContent=s.view;$("m-edit").textContent=s.edit;$("b-open").textContent=s.open;
-  $("l-case").textContent=s.caseL;$("b-undo").textContent=s.undo;$("b-new").textContent=s.newE;$("b-save").textContent=s.save;
+  $("l-case").textContent=s.caseL;$("b-undo").textContent=s.undo;$("b-new").textContent=s.newE;$("b-save").textContent=s.save;$("b-submit").textContent=s.submit;
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===state.lang?"true":"false"));
   $("m-view").setAttribute("aria-pressed",state.mode==="view");$("m-edit").setAttribute("aria-pressed",state.mode==="edit");
 }
@@ -454,6 +454,11 @@ $("m-edit").addEventListener("click",()=>setMode("edit"));
 $("b-undo").addEventListener("click",undo);
 $("b-new").addEventListener("click",()=>newEntry());
 $("b-save").addEventListener("click",save);
+/* Submit: GitHub's upload page turns the uploaded file into a fork + pull request; the map itself is too large for a prefilled link. */
+$("b-submit").addEventListener("click",async()=>{
+  window.open("https://github.com/mkaul/near-misses/upload/main/submissions/maps","_blank","noopener");
+  await save();setStatus(S().submitNote);
+});
 $("b-open").addEventListener("click",()=>$("f-open").click());
 $("f-open").addEventListener("change",ev=>{const f=ev.target.files&&ev.target.files[0];if(!f)return;const r=new FileReader();
   r.onload=()=>{let d;try{d=JSON.parse(r.result)}catch(_){setStatus(S().badFile);return}

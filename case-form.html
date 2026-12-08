@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Eigenen Fall hinzufügen · Near Misses</title>
+<meta name="theme-color" content="#D63A86">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/favicon.ico" sizes="any">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<script>if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#FBF8F3; --bg2:#F3EEE6; --card:#FFFFFF; --fg:#1C1828; --muted:#5F5970; --line:#E6DFD3;
+  --christ:#3B5BDB; --editor:#0E7490; --warn:#B42318;
+  --shadow:0 1px 2px rgba(28,24,40,.06),0 8px 28px rgba(28,24,40,.08);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#110F19; --bg2:#18151F; --card:#1D1A27; --fg:#F2EFF8; --muted:#A9A3B8; --line:#2E2A3A;
+  --christ:#7D9BFF; --editor:#38BDF8; --warn:#FF8A80;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.35);
+  color-scheme:dark;
+}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans)}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
+@media (min-width:720px){.wrap{padding:0 32px}}
+.top{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.back{text-decoration:none;font:600 15px/1 var(--sans);color:var(--muted)}
+.back:hover{color:var(--fg)}
+.lang{display:inline-flex;padding:3px;border-radius:999px;background:var(--bg2);border:1px solid var(--line)}
+.lang button{appearance:none;border:0;background:none;color:var(--muted);font:600 13px/1 var(--sans);padding:8px 13px;border-radius:999px;cursor:pointer;min-width:44px}
+.lang button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+h1{font:700 clamp(28px,4vw,40px)/1.15 var(--serif);margin:40px 0 10px;letter-spacing:-.01em}
+h2{font:700 22px/1.2 var(--serif);margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 24px;max-width:44em}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:22px 24px;margin:0 0 20px}
+.box > p.help{color:var(--muted);margin:0 0 14px;font-size:15px}
+label.f{display:block;font:600 13px/1.3 var(--sans);letter-spacing:.04em;color:var(--muted);margin:14px 0 6px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:640px){.pair{grid-template-columns:1fr}}
+.pair .lg{font:600 11px/1 var(--sans);letter-spacing:.1em;color:var(--muted);margin:0 0 4px;display:block}
+input[type=text],textarea,select{width:100%;font:15px/1.5 var(--sans);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--christ);outline-offset:1px}
+.cls{border-top:1px solid var(--line);padding:14px 0 4px}
+.cls:first-of-type{border-top:0}
+.cls .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
+.cls .k{font:700 15px/1 var(--sans);width:30px;height:30px;border-radius:8px;display:grid;place-items:center;border:1.5px solid var(--fg);flex:none}
+.cls .nm{font-weight:600}
+.cls .q{color:var(--muted);font-size:14.5px;flex-basis:100%}
+.cls select{width:auto;min-width:160px}
+details.pts{border-top:1px solid var(--line);padding:10px 0}
+details.pts summary{cursor:pointer;font-weight:600}
+details.pts .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 16px;margin-top:10px}
+details.pts label{display:flex;gap:8px;align-items:baseline;font-size:14.5px;cursor:pointer}
+details.pts label i{font-style:normal;color:var(--muted);font-size:12px;min-width:1.2em}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{appearance:none;display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--sans);padding:13px 18px;border-radius:12px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none}
+.btn.pri{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn.del{color:var(--warn)}
+.btn:focus-visible{outline:3px solid var(--christ);outline-offset:3px}
+.status{color:var(--muted);font-size:14px;min-height:1.4em;margin:10px 0 0}
+.status.err{color:var(--warn)}
+.drafts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.drafts li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.drafts li b{flex:1 1 200px}
+.drafts li span{color:var(--muted);font-size:13px}
+.drafts li.cur{border-color:var(--fg)}
+.drafts button{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--fg);font:500 13.5px/1 var(--sans);padding:8px 11px;border-radius:999px;cursor:pointer}
+.note{background:var(--bg2);border-radius:14px;padding:14px 16px;font-size:15px;color:var(--fg);margin:14px 0 0}
+.note[hidden]{display:none}
+footer{color:var(--muted);font-size:14px;padding:30px 0 calc(30px + env(safe-area-inset-bottom))}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="index.html#apps" data-i="back">← Zurück zu den Anwendungen</a>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-lang="de" lang="de" aria-pressed="true">DE</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 data-i="h1">Eigenen Fall hinzufügen</h1>
+  <p class="sub" data-i="intro">Ein Fall nimmt eine Haltung oder Übung und prüft sie mit den sieben Prüffragen. Dein Entwurf wird nur in diesem Browser gespeichert. Mit „Einreichen“ schlägst du ihn auf GitHub zur Aufnahme vor.</p>
+
+  <section class="box" id="drafts-box" hidden>
+    <h2 data-i="draftsH">Deine Entwürfe</h2>
+    <p class="help" data-i="draftsP">Nur in diesem Browser gespeichert. Wer Browserdaten löscht, verliert sie; reiche fertige Fälle deshalb ein oder lade sie als JSON herunter.</p>
+    <ul class="drafts" id="drafts"></ul>
+  </section>
+
+  <form id="form" autocomplete="off" novalidate>
+    <section class="box">
+      <h2 data-i="aboutH">Der Fall</h2>
+      <p class="help" data-i="aboutP">Englisch ist freiwillig. Was du leer lässt, wird nicht eingereicht.</p>
+      <div id="texts"></div>
+    </section>
+
+    <section class="box">
+      <h2 data-i="hitsH">Die sieben Prüffragen</h2>
+      <p class="help" data-i="hitsP">Trifft die Prüffrage auf den Fall zu? Begründung in ein, zwei Sätzen.</p>
+      <div id="classes"></div>
+    </section>
+
+    <section class="box">
+      <h2 data-i="ptsH">Berührte Punkte</h2>
+      <p class="help" data-i="ptsP">Welche Punkte der vier Karten berührt der Fall? Sie werden auf der Karte hervorgehoben.</p>
+      <div id="points"></div>
+    </section>
+
+    <section class="box">
+      <div class="actions">
+        <button type="button" class="btn pri" id="b-submit" data-i="submit">Auf GitHub einreichen</button>
+        <button type="button" class="btn" id="b-save" data-i="save">Lokal speichern</button>
+        <button type="button" class="btn" id="b-json" data-i="json">Als JSON herunterladen</button>
+        <button type="button" class="btn" id="b-new" data-i="new">Neuer Fall</button>
+        <button type="button" class="btn del" id="b-del" data-i="del">Entwurf löschen</button>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+      <div class="note" id="note" hidden></div>
+    </section>
+  </form>
+</main>
+<footer><div class="wrap">Near Misses · <a href="index.html">mkaul.github.io/near-misses</a></div></footer>
+
+<script>
+(function(){
+"use strict";
+var REPO="mkaul/near-misses",BRANCH="main",MAX_URL=7000;
+var TX={
+ de:{back:"← Zurück zu den Anwendungen",h1:"Eigenen Fall hinzufügen",
+  intro:"Ein Fall nimmt eine Haltung oder Übung und prüft sie mit den sieben Prüffragen. Dein Entwurf wird nur in diesem Browser gespeichert. Mit „Einreichen“ schlägst du ihn auf GitHub zur Aufnahme vor.",
+  draftsH:"Deine Entwürfe",draftsP:"Nur in diesem Browser gespeichert. Wer Browserdaten löscht, verliert sie; reiche fertige Fälle deshalb ein oder lade sie als JSON herunter.",
+  aboutH:"Der Fall",aboutP:"Englisch ist freiwillig. Was du leer lässt, wird nicht eingereicht.",
+  hitsH:"Die sieben Prüffragen",hitsP:"Trifft die Prüffrage auf den Fall zu? Begründung in ein, zwei Sätzen.",
+  ptsH:"Berührte Punkte",ptsP:"Welche Punkte der vier Karten berührt der Fall? Sie werden auf der Karte hervorgehoben.",
+  submit:"Auf GitHub einreichen",save:"Lokal speichern",json:"Als JSON herunterladen",new:"Neuer Fall",del:"Entwurf löschen",
+  name:"Name des Falls",desc:"Worum es geht",kern:"Körnchen Wahrheit",open:"Offen geblieben",reason:"Begründung",
+  lv:{yes:"trifft zu",part:"teils",no:"trifft nicht zu"},
+  saved:"Lokal gespeichert",autosaved:"Automatisch gespeichert",noIdb:"Dieser Browser kann nicht lokal speichern. Lade den Fall als JSON herunter.",
+  needName:"Bitte gib dem Fall zuerst einen Namen.",delSure:"Diesen Entwurf wirklich löschen?",deleted:"Entwurf gelöscht",
+  edit:"Bearbeiten",untitled:"(ohne Namen)",changed:"geändert",selected:"ausgewählt",
+  sentLong:"GitHub ist in einem neuen Tab geöffnet, der Dateiname ist schon eingetragen. Der Inhalt war zu lang für den Link und liegt in deiner Zwischenablage: Füge ihn im GitHub-Editor ein. Dann unten auf „Propose changes“ und danach auf „Create pull request“ klicken. Ohne GitHub-Konto: Lade die Datei als JSON herunter und schicke sie an den Autor.",
+  sentShort:"GitHub ist in einem neuen Tab geöffnet, Dateiname und Inhalt sind schon eingetragen. Unten auf „Propose changes“ und danach auf „Create pull request“ klicken. GitHub legt dafür eine eigene Kopie des Projekts an; nötig ist nur ein GitHub-Konto.",
+  clipFail:"Die Zwischenablage ist hier nicht erlaubt. Lade die Datei als JSON herunter und lade sie auf GitHub hoch."},
+ en:{back:"← Back to the applications",h1:"Add your own case",
+  intro:"A case takes an attitude or practice and checks it with the seven test questions. Your draft is stored only in this browser. “Submit” proposes it on GitHub for inclusion.",
+  draftsH:"Your drafts",draftsP:"Stored only in this browser. Clearing browser data removes them, so submit finished cases or download them as JSON.",
+  aboutH:"The case",aboutP:"German is optional. Whatever you leave empty is not submitted.",
+  hitsH:"The seven test questions",hitsP:"Does the test question apply to the case? Give the reason in a sentence or two.",
+  ptsH:"Points touched",ptsP:"Which points of the four maps does the case touch? They are highlighted on the map.",
+  submit:"Submit on GitHub",save:"Save locally",json:"Download as JSON",new:"New case",del:"Delete draft",
+  name:"Name of the case",desc:"What it is about",kern:"Grain of truth",open:"Left open",reason:"Reason",
+  lv:{yes:"applies",part:"partly",no:"does not apply"},
+  saved:"Saved locally",autosaved:"Saved automatically",noIdb:"This browser cannot store data locally. Download the case as JSON.",
+  needName:"Please give the case a name first.",delSure:"Really delete this draft?",deleted:"Draft deleted",
+  edit:"Edit",untitled:"(untitled)",changed:"changed",selected:"selected",
+  sentLong:"GitHub is open in a new tab with the file name filled in. The content was too long for the link and is on your clipboard: paste it into the GitHub editor. Then click “Propose changes” and “Create pull request”. Without a GitHub account: download the file as JSON and send it to the author.",
+  sentShort:"GitHub is open in a new tab with file name and content filled in. Click “Propose changes” at the bottom, then “Create pull request”. GitHub makes its own copy of the project for this; all you need is a GitHub account.",
+  clipFail:"The clipboard is not allowed here. Download the file as JSON and upload it on GitHub."}
+};
+var LANGS=["de","en"],FIELDS=["name","desc","kern","open"],KS=["A","B","C","D","E","F","G"];
+var MAPNAMES={buddha:{de:"Buddhismus",en:"Buddhism"},christ:{de:"Christentum",en:"Christianity"},islam:{de:"Islam",en:"Islam"},nonduality:{de:"Nondualität",en:"Nonduality"}};
+var $=function(id){return document.getElementById(id)};
+function el(tag,attrs,txt){var n=document.createElement(tag);for(var k in attrs||{})n.setAttribute(k,attrs[k]);if(txt!=null)n.textContent=txt;return n}
+function get(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function put(k,v){try{localStorage.setItem(k,v)}catch(_){}}
+var lang=(function(){var q=null;try{q=new URLSearchParams(location.search).get("lang")}catch(_){}var s=q||get("lang");if(s==="de"||s==="en")return s;return /^de\b/i.test(navigator.language||"")?"de":"en"})();
+var T=function(){return TX[lang]};
+var maps={},classes=[],cur=null,idb=null,timer=null;
+
+/* ---------- IndexedDB ---------- */
+function openDb(){return new Promise(function(res){
+  if(!window.indexedDB){res(null);return}
+  var r;try{r=indexedDB.open("near-misses",1)}catch(_){res(null);return}
+  r.onupgradeneeded=function(){r.result.createObjectStore("cases",{keyPath:"key"})};
+  r.onsuccess=function(){res(r.result)};r.onerror=function(){res(null)};
+})}
+function tx(mode){return idb.transaction("cases",mode).objectStore("cases")}
+function all(){return new Promise(function(res){if(!idb){res([]);return}var r=tx("readonly").getAll();r.onsuccess=function(){res(r.result||[])};r.onerror=function(){res([])}})}
+function putRec(rec){return new Promise(function(res,rej){if(!idb){rej();return}var r=tx("readwrite").put(rec);r.onsuccess=function(){res()};r.onerror=function(){rej()}})}
+function delRec(key){return new Promise(function(res){if(!idb){res();return}var r=tx("readwrite").delete(key);r.onsuccess=r.onerror=function(){res()}})}
+
+/* ---------- data ---------- */
+function blank(){var c={key:"d"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),updated:new Date().toISOString(),de:{},en:{},hits:{},points:{}};
+  KS.forEach(function(k){c.hits[k]={level:"no",de:"",en:""}});return c}
+function slug(s){return (s||"").toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss")
+  .normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,48)}
+function caseName(c){return (c[lang]&&c[lang].name)||(c.de&&c.de.name)||(c.en&&c.en.name)||""}
+/* the case as it goes into faelle.json: empty fields and languages dropped */
+function exportCase(c){
+  var o={id:slug((c.de&&c.de.name)||(c.en&&c.en.name))||"fall"};
+  LANGS.forEach(function(l){var t={};FIELDS.forEach(function(f){var v=((c[l]||{})[f]||"").trim();if(v)t[f]=v});if(t.name)o[l]=t});
+  o.hits={};KS.forEach(function(k){var h=c.hits[k]||{},x={level:h.level||"no"};LANGS.forEach(function(l){var v=(h[l]||"").trim();if(v)x[l]=v});o.hits[k]=x});
+  o.points={};Object.keys(c.points||{}).forEach(function(m){if(c.points[m]&&c.points[m].length)o.points[m]=c.points[m].slice()});
+  return o}
+function fileFor(c){var o=exportCase(c);return {name:o.id+".json",text:JSON.stringify({format:"landkarte-faelle/1",id:"einreichung",version:1,
+  modified:new Date().toISOString().slice(0,10),langs:LANGS.filter(function(l){return o[l]}),cases:[o]},null,2)+"\n"}}
+
+/* ---------- maps (classes and points) ---------- */
+function loadMaps(){
+  function use(index,getFile){return Promise.all(index.map(function(m){return getFile(m.file).then(function(d){maps[m.id]=d})}))}
+  function embedded(){return new Promise(function(res){var s=document.createElement("script");s.src="map-editor/maps-embedded.js";
+    s.onload=function(){var E=window.__MAPS||{};use(E.index||[],function(f){return Promise.resolve(E.files[f])}).then(res)};s.onerror=function(){res()};document.head.appendChild(s)})}
+  if(!/^https?:$/.test(location.protocol))return embedded();
+  return fetch("map-editor/maps/index.json").then(function(r){if(!r.ok)throw 0;return r.json()})
+    .then(function(ix){return use(ix,function(f){return fetch("map-editor/"+f).then(function(r){if(!r.ok)throw 0;return r.json()})})}).catch(embedded);
+}
+
+/* ---------- form ---------- */
+function pair(label,path,multi){
+  var wrap=el("div");wrap.appendChild(el("label",{"class":"f"},label));var g=el("div",{"class":"pair"});
+  [lang,lang==="de"?"en":"de"].forEach(function(l){var c=el("div");c.appendChild(el("span",{"class":"lg"},l.toUpperCase()));
+    var i=multi?el("textarea",{"data-p":path+"/"+l,lang:l,"aria-label":label+" ("+l.toUpperCase()+")"}):el("input",{type:"text","data-p":path+"/"+l,lang:l,"aria-label":label+" ("+l.toUpperCase()+")"});
+    c.appendChild(i);g.appendChild(c)});
+  wrap.appendChild(g);return wrap}
+function build(){
+  var t=T(),box=$("texts");box.replaceChildren();
+  FIELDS.forEach(function(f){var x=pair(t[f],"txt/"+f,f!=="name");box.appendChild(x)});
+  var cb=$("classes");cb.replaceChildren();
+  KS.forEach(function(k){var cl=classes.filter(function(c){return c.id===k})[0]||{},ct=cl[lang]||cl.de||{};
+    var d=el("div",{"class":"cls"}),hd=el("div",{"class":"hd"});
+    hd.appendChild(el("span",{"class":"k"},k));hd.appendChild(el("span",{"class":"nm"},ct.name||""));
+    var s=el("select",{"data-p":"hits/"+k+"/level","aria-label":k+": "+(ct.name||"")});
+    ["no","part","yes"].forEach(function(v){s.appendChild(el("option",{value:v},t.lv[v]))});hd.appendChild(s);
+    if(ct.q)hd.appendChild(el("span",{"class":"q"},ct.q));
+    d.appendChild(hd);d.appendChild(pair(t.reason,"hits/"+k,true));cb.appendChild(d)});
+  var pb=$("points");pb.replaceChildren();
+  ["buddha","nonduality","christ","islam"].forEach(function(m){var d=maps[m];if(!d)return;
+    var det=el("details",{"class":"pts","data-map":m}),sm=el("summary");sm.textContent=(MAPNAMES[m]||{})[lang]||m;det.appendChild(sm);
+    var g=el("div",{"class":"grid"});
+    d.entries.slice().sort(function(a,b){return (a.k+((a[lang]||a.de).label||"")).localeCompare(b.k+((b[lang]||b.de).label||""),lang)})
+      .forEach(function(e){var lb=el("label"),cb2=el("input",{type:"checkbox","data-pt":m+"/"+e.id});lb.appendChild(cb2);lb.appendChild(el("i",null,e.k));
+        lb.appendChild(document.createTextNode(((e[lang]||e.de).label)||e.id));g.appendChild(lb)});
+    det.appendChild(g);pb.appendChild(det)});
+  fill();
+}
+function fill(){
+  if(!cur)return;
+  document.querySelectorAll("[data-p]").forEach(function(i){var p=i.dataset.p.split("/"),v;
+    if(p[0]==="txt")v=(cur[p[2]]||{})[p[1]];else if(p[2]==="level")v=(cur.hits[p[1]]||{}).level||"no";else v=(cur.hits[p[1]]||{})[p[2]];
+    i.value=v||""});
+  document.querySelectorAll("[data-pt]").forEach(function(i){var p=i.dataset.pt.split("/");i.checked=((cur.points||{})[p[0]]||[]).indexOf(p[1])>=0});
+  countPts();
+}
+function countPts(){document.querySelectorAll("details.pts").forEach(function(d){var m=d.dataset.map,n=((cur.points||{})[m]||[]).length;
+  d.querySelector("summary").textContent=((MAPNAMES[m]||{})[lang]||m)+(n?" · "+n+" "+T().selected:"")})}
+function read(ev){
+  var i=ev.target;if(!cur)return;
+  if(i.dataset.p){var p=i.dataset.p.split("/");
+    if(p[0]==="txt"){cur[p[2]]=cur[p[2]]||{};cur[p[2]][p[1]]=i.value}
+    else{cur.hits[p[1]]=cur.hits[p[1]]||{level:"no"};cur.hits[p[1]][p[2]]=i.value}}
+  else if(i.dataset.pt){var q=i.dataset.pt.split("/"),a=cur.points[q[0]]=cur.points[q[0]]||[],x=a.indexOf(q[1]);
+    if(i.checked&&x<0)a.push(q[1]);if(!i.checked&&x>=0)a.splice(x,1);countPts()}
+  else return;
+  clearTimeout(timer);timer=setTimeout(function(){store(true)},600);
+}
+function status(msg,err){var s=$("status");s.textContent=msg||"";s.className="status"+(err?" err":"")}
+function store(auto){if(!cur)return Promise.resolve();cur.updated=new Date().toISOString();
+  if(!idb){status(T().noIdb,true);return Promise.resolve()}
+  return putRec(JSON.parse(JSON.stringify(cur))).then(function(){status(auto?T().autosaved:T().saved);put("nm-case-cur",cur.key);listDrafts()},function(){status(T().noIdb,true)})}
+function listDrafts(){all().then(function(rs){
+  var ul=$("drafts");ul.replaceChildren();$("drafts-box").hidden=!rs.length;
+  rs.sort(function(a,b){return b.updated.localeCompare(a.updated)}).forEach(function(r){
+    var li=el("li",r.key===(cur&&cur.key)?{"class":"cur"}:null);li.appendChild(el("b",null,caseName(r)||T().untitled));
+    li.appendChild(el("span",null,T().changed+" "+new Date(r.updated).toLocaleString(lang==="de"?"de-DE":"en-GB")));
+    var b=el("button",{type:"button"},T().edit);b.addEventListener("click",function(){cur=r;put("nm-case-cur",r.key);fill();listDrafts();$("note").hidden=true;window.scrollTo({top:$("form").offsetTop-70,behavior:"smooth"})});
+    li.appendChild(b);ul.appendChild(li)})})}
+
+/* ---------- actions ---------- */
+function download(){if(!cur)return;var f=fileFor(cur),u=URL.createObjectURL(new Blob([f.text],{type:"application/json"})),a=el("a",{href:u,download:f.name});
+  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},2000)}
+function submit(){
+  if(!caseName(cur).trim()){status(T().needName,true);var n=document.querySelector('[data-p="txt/name/'+lang+'"]');if(n)n.focus();return}
+  store(false);
+  var f=fileFor(cur),base="https://github.com/"+REPO+"/new/"+BRANCH+"?filename="+encodeURIComponent("submissions/cases/"+f.name),
+      full=base+"&value="+encodeURIComponent(f.text),note=$("note");
+  if(full.length<=MAX_URL){window.open(full,"_blank","noopener");note.textContent=T().sentShort;note.hidden=false;return}
+  var w=window.open(base,"_blank","noopener");
+  (navigator.clipboard?navigator.clipboard.writeText(f.text):Promise.reject()).then(function(){note.textContent=T().sentLong},function(){note.textContent=T().clipFail;download()})
+    .then(function(){note.hidden=false});
+  return w}
+function newCase(){cur=blank();fill();listDrafts();$("note").hidden=true;status("");var n=document.querySelector('[data-p="txt/name/'+lang+'"]');if(n)n.focus()}
+function del(){if(!cur||!confirm(T().delSure))return;delRec(cur.key).then(function(){status(T().deleted);newCase()})}
+
+function applyLang(l){lang=l;put("lang",l);document.documentElement.lang=l;var t=T();
+  document.querySelectorAll("[data-i]").forEach(function(n){var v=t[n.dataset.i];if(v!=null)n.textContent=v});
+  document.title=t.h1+" · Near Misses";
+  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===l?"true":"false")});
+  document.querySelector("a.back").href="index.html?lang="+l+"#apps";
+  build();listDrafts()}
+
+document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){if(b.dataset.lang!==lang)applyLang(b.dataset.lang)})});
+$("form").addEventListener("input",read);$("form").addEventListener("change",read);
+$("b-save").addEventListener("click",function(){store(false)});
+$("b-json").addEventListener("click",download);
+$("b-submit").addEventListener("click",submit);
+$("b-new").addEventListener("click",newCase);
+$("b-del").addEventListener("click",del);
+
+Promise.all([openDb(),loadMaps()]).then(function(r){
+  idb=r[0];var src=maps.nonduality||maps.buddha;classes=(src&&src.classes)||[];
+  return all().then(function(rs){var k=get("nm-case-cur");cur=rs.filter(function(x){return x.key===k})[0]||blank();applyLang(lang)});
+});
+})();
+</script>
+</body>
+</html>
