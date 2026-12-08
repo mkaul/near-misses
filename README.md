@@ -10,3 +10,6 @@ Some views lie so close to real insight that you can hardly tell them apart. Tha
 
 ## Updating
 Before every commit that changes files the site serves, run `python3 bump-version.py`. It raises `VERSION` in `sw.js` and `version` in `manifest.webmanifest` together, so installed apps and browsers fetch the new files. After changing anything in `map-editor/maps/`, also run `python3 map-editor/embed-maps.py`. The old single pages `map-*.html` carry their own copy of the entries; keep them in step with `map-editor/maps/*.json`.
+
+## Submissions
+Visitors can propose their own cases (`case-form.html`, button “Eigenen Fall hinzufügen” under Anwendungen) and maps (map editor, “Karte einreichen”). Drafts of cases are kept in the browser’s IndexedDB. Submitting opens GitHub, which turns the file into a fork and a pull request against `submissions/`; only a GitHub account is needed. After merging such a PR, run `python3 merge-submissions.py` to move the submissions into the maps. See `submissions/README.md`.

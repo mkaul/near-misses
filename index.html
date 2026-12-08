@@ -185,6 +185,7 @@ h2{font:700 clamp(28px,4vw,42px)/1.12 var(--serif);letter-spacing:-.015em;margin
 .case-links a{font:500 14px/1 var(--sans);text-decoration:none;padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
 .case-links a:hover{border-color:var(--fg)}
 .case-links a:focus-visible{outline:3px solid var(--christ);outline-offset:2px}
+.apps .add{display:flex;justify-content:center;width:100%;margin-top:20px;padding:18px 20px;font-size:16px}
 .apps .own{margin:20px 0 0;color:var(--muted);font-size:15.5px}
 .apps .own a{color:var(--fg);font-weight:600}
 
@@ -383,6 +384,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--fg)}
       <h2 data-i="appsH">Die Karten im Gebrauch</h2>
       <p class="sub" data-i="appsSub">Ein Fall nimmt eine einzelne Haltung oder Übung und prüft sie mit den sieben Prüffragen. Das Ergebnis gilt für alle vier Karten: Auf jeder werden die Punkte hervorgehoben, die der Fall berührt.</p>
       <div class="list" id="case-list" aria-live="polite"></div>
+      <a class="btn pri add" href="case-form.html" data-form data-i="addCase">+ Eigenen Fall hinzufügen</a>
       <p class="own" data-i="appsOwn" data-html>Eigene Fälle legst du im <a href="map-editor/index.html?mode=edit#nonduality" data-editor>Editor</a> unter „Fälle“ an.</p>
     </div>
   </section>
@@ -411,6 +413,7 @@ var T={
     navIdea:"The idea",navMaps:"Maps",navApps:"Applications",navEditor:"Editor",
     appsKicker:"Applications",appsH:"The maps in use",
     appsSub:"A case takes a single attitude or practice and checks it with the seven test questions. The result holds for all four maps: on each one the points the case touches are highlighted.",
+    addCase:"+ Add your own case",
     appsOwn:'Create your own cases in the <a href="map-editor/index.html?mode=edit#nonduality" data-editor>editor</a> under “Cases”.',
     eyebrow:"Four interactive maps",
     h1:'A near miss is still <span class="hl">a miss.</span>',
@@ -472,6 +475,7 @@ function apply(l){
   nodes.forEach(function(n){var v=d[n.dataset.i];if(v==null)return;if(n.hasAttribute("data-html"))n.innerHTML=v;else n.textContent=v});
   document.title=l==="en"?"Near Misses · Maps of the near miss":"Near Misses · Landkarten des Knapp-daneben";
   document.querySelectorAll("a[data-map]").forEach(function(a){a.href=a.getAttribute("href").split("?")[0]+"?lang="+l});
+  document.querySelectorAll("a[data-form]").forEach(function(a){a.href="case-form.html?lang="+l});
   document.querySelectorAll("a[data-editor]").forEach(function(a){var h=a.getAttribute("href"),hash=h.indexOf("#")>=0?h.slice(h.indexOf("#")):"";a.href=h.split("?")[0].split("#")[0]+"?lang="+l+"&mode=edit"+hash});
   document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===l?"true":"false")});
 }
