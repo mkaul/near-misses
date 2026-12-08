@@ -1,8 +1,8 @@
 {
   "format": "landkarte-faelle/1",
   "id": "faelle",
-  "version": 3,
-  "modified": "2026-11-24",
+  "version": 4,
+  "modified": "2026-12-08",
   "langs": [
     "de",
     "en"
@@ -171,6 +171,89 @@
           "zustaende",
           "geschrieben",
           "kraft"
+        ]
+      }
+    },
+    {
+      "id": "einverstanden",
+      "de": {
+        "name": "Mit allem einverstanden sein",
+        "desc": "Annehmen wird mit Gutheißen verwechselt. Wer wirklich akzeptiert, so die Annahme, ist mit allem einverstanden, was geschieht; jedes Nein gilt als Widerstand gegen das, was ist. Das zeigt sich im Alltag als „Et es wie et es“ angesichts von Unrecht, in spirituellen Gruppen als „Alles ist perfekt, so wie es ist“, wo Kritik als Widerstand des Egos abgetan wird, und im Inneren als Zorn oder Trauer, die nicht gefühlt, sondern weggelächelt werden.",
+        "kern": "Annehmen ist echt und heilsam: Was schon da ist, lässt sich nicht wegwünschen, und der innere Kampf gegen den Moment fügt nur einen zweiten Pfeil hinzu (SN 36.6). Aber Annehmen betrifft das Dass, nicht das Was. Der Buddha fordert, Unheilsames aufzugeben (AN 3.65); Niebuhr bittet um den Mut, zu ändern, was geändert werden soll; Jesus betet „Dein Wille geschehe“ (Mt 6,10) und treibt die Händler aus dem Tempel (Mk 11,15).",
+        "open": "Wo verläuft die Grenze? Das naheliegende Gegenmittel, zu allem Nein zu sagen, was nicht recht ist, liegt selbst knapp daneben: Es wird zum Dauerkampf gegen die Wirklichkeit, „Anbinden ohne Vertrauen“. Die Traditionen antworten mit einer Reihenfolge. Buddhismus: erst den ersten Pfeil fühlen, ohne den zweiten, dann die rechte Anstrengung (AN 4.13). Christentum: „Dein Wille geschehe“ und „Dein Reich komme“ stehen im selben Gebet. Islam: Ergebung in das Bestimmte (qadar) und zugleich der Auftrag, das Rechte zu gebieten und das Verwerfliche zu verbieten (Sure 3,104). Nondualität: Ja zum Augenblick, Nein zum vermeidbaren Leid, wie im zehnten Ochsenbild: leer, absichtslos und gerade darum hilfreich, aber auch bereit, mit anzupacken. Offen bleibt, wer unterscheidet, wenn es keinen Handelnden gibt."
+      },
+      "en": {
+        "name": "Agreeing with everything",
+        "desc": "Accepting is confused with approving. Whoever truly accepts, so the assumption goes, agrees with everything that happens; every no counts as resistance to what is. In everyday life it shows as “it is what it is” in the face of injustice, in spiritual groups as “everything is perfect just as it is”, where criticism is dismissed as the ego resisting, and inwardly as anger or grief that are smiled away instead of felt.",
+        "kern": "Acceptance is real and wholesome: what is already here cannot be wished away, and inner fighting against the moment only adds a second arrow (SN 36.6). But acceptance concerns the that, not the what. The Buddha calls for abandoning the unwholesome (AN 3.65); Niebuhr asks for courage to change what should be changed; Jesus prays “Your will be done” (Matt 6:10) and drives the traders out of the temple (Mark 11:15).",
+        "open": "Where is the line? The obvious counter-move, saying no to everything that is not right, is itself a near miss: it becomes a permanent fight against reality, “tying without trust”. The traditions answer with a sequence. Buddhism: first feel the first arrow without the second, then right effort (AN 4.13). Christianity: “Your will be done” and “Your kingdom come” stand in the same prayer. Islam: surrender to what is decreed (qadar) together with the mandate to enjoin the right and forbid the wrong (Qur’an 3:104). Nonduality: yes to the moment, no to avoidable suffering, as in the tenth ox-herding picture: empty, without intent and helpful precisely for that, yet also ready to lend a hand. What stays open is who discerns when there is no doer."
+      },
+      "hits": {
+        "A": {
+          "level": "part",
+          "de": "Der gegenwärtige Zustand wird zur vollkommenen Ordnung erklärt: „Alles ist Gott, also ist alles gut“, „alles ist genau richtig, wie es ist“. Aus dem Sehen, wie es ist (yathābhūta), wird ein Urteil, dass es so sein soll.",
+          "en": "The present state is declared a perfect order: “Everything is God, so everything is good”, “everything is exactly right as it is”. Seeing things as they are (yathābhūta) becomes a verdict that they ought to be so."
+        },
+        "B": {
+          "level": "part",
+          "de": "Die Kehrseite: Nichts ist es wert, dass man widerspricht. Wo alles gleich gültig ist, wird es gleichgültig.",
+          "en": "The flip side: nothing is worth objecting to. Where everything is equally valid, it becomes a matter of indifference."
+        },
+        "C": {
+          "level": "yes",
+          "de": "Der Kern des Falls: „Aus absoluter Sicht ist alles vollkommen“ wird gegen die relative Ebene gewendet, gegen Ethik, Einspruch und Verantwortung. Wer Unrecht benennt, „hängt noch an Dualität“.",
+          "en": "The heart of the case: “from the absolute view everything is perfect” is turned against the relative level, against ethics, objection and responsibility. Whoever names a wrong “is still attached to duality”."
+        },
+        "D": {
+          "level": "part",
+          "de": "Akzeptanz wird zur Leistung, die man vorzeigen muss. Das eigene Nein wird unterdrückt, damit die Übung gelingt.",
+          "en": "Acceptance becomes an achievement to display. One’s own no is suppressed so that the practice succeeds."
+        },
+        "E": {
+          "level": "part",
+          "de": "Wer nicht mehr widerspricht, fühlt sich weiter als die, die sich noch aufregen. In Gruppen schützt der Satz die Autorität: Kritik am Lehrer gilt als Widerstand des Egos.",
+          "en": "Whoever no longer objects feels further along than those still getting upset. In groups the phrase protects authority: criticism of the teacher counts as the ego resisting."
+        },
+        "F": {
+          "level": "yes",
+          "de": "Der nahe Feind: Gleichgültigkeit gibt sich als Gleichmut aus (Vism IX). Zorn über Unrecht und Trauer über Verlust werden nicht gefühlt, sondern übergangen. Prüffrage: Ist mein Ja warm oder kalt?",
+          "en": "The near enemy: indifference poses as equanimity (Vism IX). Anger at injustice and grief over loss are not felt but bypassed. Test question: is my yes warm or cold?"
+        },
+        "G": {
+          "level": "yes",
+          "de": "Ein Stück herausgepickt: Vom Gelassenheitsgebet bleibt nur die erste Zeile, vom Vaterunser nur „Dein Wille geschehe“, vom Islam nur die Ergebung ins Bestimmte, vom Buddhismus nur Geduld (khanti) ohne rechte Anstrengung.",
+          "en": "A piece picked out: of the Serenity Prayer only the first line remains, of the Lord’s Prayer only “Your will be done”, of Islam only surrender to what is decreed, of Buddhism only patience (khanti) without right effort."
+        }
+      },
+      "points": {
+        "buddha": [
+          "einverstanden",
+          "hongaku",
+          "niemand",
+          "antinom",
+          "bypass",
+          "depers"
+        ],
+        "nonduality": [
+          "einverstanden",
+          "schon",
+          "niemand",
+          "regeln",
+          "vibes",
+          "taub",
+          "egal"
+        ],
+        "christ": [
+          "ruhen",
+          "kreuz",
+          "schon",
+          "freibrief"
+        ],
+        "islam": [
+          "geschrieben",
+          "allesgott",
+          "scheich",
+          "angekommen"
         ]
       }
     }
