@@ -66,7 +66,7 @@ async function loadIndex(){
   try{if(window.__indexP){const p=window.__indexP;window.__indexP=null;state.index=await p}else{if(!HTTP)throw 0;const r=await fetch("maps/index.json");if(!r.ok)throw 0;state.index=await r.json()}}catch(_){state.index=(window.__MAPS&&window.__MAPS.index)||[]}
   const sel=$("mapsel");sel.replaceChildren();
   for(const m of state.index){const o=document.createElement("option");o.value=m.id;o.textContent=(m.title&&(m.title[state.lang]||m.title.de))||m.id;sel.appendChild(o)}
-  if(state.ownName){const o=document.createElement("option");o.value="__own";o.textContent=S().own+": "+state.ownName;sel.appendChild(o)}
+  if(state.ownName){const o=document.createElement("option");o.value="__own";o.textContent=state.ownNew?S().newMapT:S().own+": "+state.ownName;sel.appendChild(o)}
   const n=document.createElement("option");n.value="__new";n.textContent=S().newMap;sel.appendChild(n);
 }
 /* New map: a scaffold from the current map (axes, centre, classes, layout, linking), entries emptied, one starter point. */
@@ -80,7 +80,7 @@ function newMap(){
   Object.assign(first,{id:"erster-punkt",k:(base.classes[0]||{}).id||"A",x:.5,y:-.5});
   const d=Object.assign(base,{id,version:0,modified:new Date().toISOString().slice(0,10),start:"erster-punkt",sections:[],entries:[first],glossary:{de:{},en:{}}});
   for(const l of d.langs||["de","en"]){const t=l==="en"?SHen:SHde;d.page[l]={title:t.newMapT,eyebrow:t.newMapEy,h1:t.newMapT,intro:[t.newMapIntro]}}
-  state.ownName=S().newMapT;state.id="__own";
+  state.ownName=S().newMapT;state.ownNew=true;state.id="__own";
   if(state.mode!=="edit"){state.mode="edit";store.set("lk-mode","edit");labels();fillCaseSel()}
   loadIndex().then(()=>{$("mapsel").value="__own"});useData(d);setDirty(true);
 }
@@ -89,7 +89,7 @@ async function loadMap(id){
   const m=state.index.find(x=>x.id===id)||state.index[0];if(!m)return;
   setStatus(S().loading);
   try{let d;try{if(!HTTP)throw 0;const r=await fetch(m.file);if(!r.ok)throw new Error(r.status);d=await r.json()}catch(e){const em=window.__MAPS&&window.__MAPS.files[m.file];if(!em)throw e;d=JSON.parse(JSON.stringify(em))}if(!validate(d))throw new Error("format");
-    state.id=m.id;state.ownName=null;useData(d);if(location.hash.slice(1)!==m.id)history.replaceState(null,"","#"+m.id);
+    state.id=m.id;state.ownName=null;state.ownNew=false;useData(d);if(location.hash.slice(1)!==m.id)history.replaceState(null,"","#"+m.id);
   }catch(e){setStatus(S().loadErr+" ("+m.file+").")}
   $("mapsel").value=state.id||"";
 }
@@ -480,7 +480,7 @@ $("f-open").addEventListener("change",ev=>{const f=ev.target.files&&ev.target.fi
   r.onload=()=>{let d;try{d=JSON.parse(r.result)}catch(_){setStatus(S().badFile);return}
     if(validateCases(d)){state.cases=d;state.casesDirty=false;setStatus(S().caseL+": "+f.name);setCase((d.cases[0]||{}).id||null);return}
     if(!validate(d)){setStatus(S().badFile);return}
-    state.ownName=f.name;state.id="__own";loadIndex().then(()=>{$("mapsel").value="__own"});useData(d)};r.readAsText(f);ev.target.value=""});
+    state.ownName=f.name;state.ownNew=false;state.id="__own";loadIndex().then(()=>{$("mapsel").value="__own"});useData(d)};r.readAsText(f);ev.target.value=""});
 function scrollToCase(){requestAnimationFrame(()=>{const t=document.querySelector("#lk-cases .case")||document.getElementById("lk-cases");if(!t)return;
   const smooth=!matchMedia("(prefers-reduced-motion: reduce)").matches;t.scrollIntoView({behavior:smooth?"smooth":"auto",block:"start"})})}
 $("casesel").addEventListener("change",()=>{const v=$("casesel").value;if(v==="__new")newCase();else setCase(v);scrollToCase()});
