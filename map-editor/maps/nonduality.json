@@ -1,7 +1,7 @@
 {
   "format": "landkarte/1",
   "id": "nonduality",
-  "version": 2,
+  "version": 3,
   "modified": "2026-12-08",
   "langs": [
     "de",
@@ -812,7 +812,7 @@
       "id": "einverstanden",
       "k": "C",
       "x": -0.25,
-      "y": -0.92,
+      "y": -0.85,
       "links": [
         {
           "tag": "base",
