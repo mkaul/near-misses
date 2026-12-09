@@ -56,6 +56,7 @@ img{max-width:100%;display:block}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 17px/1 var(--serif);letter-spacing:.01em}
 .brand svg{flex:none}
+.brand .ver{margin-left:-4px;font:500 11px/1 var(--sans);letter-spacing:.04em;opacity:.55;align-self:flex-start;margin-top:2px}
 .nav{display:flex;align-items:center;gap:22px}
 .nav a.lnk{text-decoration:none;font-size:14px;color:var(--muted);font-weight:500}
 .nav a.lnk:hover{color:var(--fg)}
@@ -209,7 +210,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--fg)}
         <circle cx="14" cy="14" r="13" fill="url(#bg-brand)"/><circle cx="14" cy="14" r="8.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
         <circle cx="14" cy="14" r="3.2" fill="#fff"/><circle cx="19.4" cy="9.6" r="2.1" fill="#fff" fill-opacity=".9"/>
       </svg>
-      <span>Near Misses</span>
+      <span>Near Misses</span><span class="ver" id="app-version" hidden></span>
     </a>
     <nav class="nav">
       <a class="lnk" href="#idea" data-i="navIdea">Die Idee</a>
@@ -482,6 +483,10 @@ function apply(l){
 document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){if(b.dataset.lang!==lang)apply(b.dataset.lang)})});
 apply(lang);
 })();
+</script>
+<script>
+/* Version aus manifest.webmanifest hinter „Near Misses“ anzeigen, z. B. „V6“. */
+fetch("manifest.webmanifest").then(function(r){return r.json()}).then(function(m){var e=document.getElementById("app-version");if(e&&m.version){e.textContent="V"+m.version;e.hidden=false}}).catch(function(){});
 </script>
 <script>
 /* Applications: render the cases from map-editor/maps/faelle.json (or the embedded copy when opened from file://). */
