@@ -1,8 +1,8 @@
 {
   "format": "landkarte-faelle/1",
   "id": "faelle",
-  "version": 4,
-  "modified": "2026-12-08",
+  "version": 5,
+  "modified": "2026-12-12",
   "langs": [
     "de",
     "en"
@@ -254,6 +254,90 @@
           "allesgott",
           "scheich",
           "angekommen"
+        ]
+      }
+    },
+    {
+      "id": "fesseln-abhaken",
+      "de": {
+        "name": "Fesseln abhaken",
+        "desc": "Die zehn Fesseln werden als Checkliste geführt. Man meldet „Fessel 1 bis 3 sind gefallen“ oder „ich arbeite gerade an Fessel 5“, datiert die eigenen Stufen, vergleicht sie mit denen anderer und lässt sie sich von einer Lehrerin bestätigen. Was abgehakt ist, wird nicht mehr geprüft, auch dann nicht, wenn Ärger, Kränkung oder Angst etwas anderes zeigen. Aus einer Karte, die zeigt, was sich lösen kann, wird ein Fortschrittsbalken, der zeigt, was man schon hat.",
+        "kern": "Die Fesseln sind ein echtes Prüfwerkzeug. Der Kanon zählt sie genau (AN 10.13) und ordnet sie den vier Stufen zu (MN 64). Er erlaubt auch die Selbsteinschätzung: Mit dem „Spiegel der Lehre“ kann ein edler Schüler von sich sagen, er sei in den Strom eingetreten, gemessen an geprüftem Vertrauen in Buddha, Dhamma und Saṅgha und an ungebrochener Sittlichkeit (DN 16). Khemaka benennt genau, was bei ihm noch nicht gefallen ist (SN 22.89). Wer sich prüfen will, braucht eine Karte; Paulus: „Prüft euch selbst, ob ihr im Glauben seid“ (2 Kor 13,5).",
+        "open": "Wo kippt Prüfen in Abhaken? Ein Hinweis steckt in der Liste selbst. Sich für besser, gleich oder geringer zu halten, ist Dünkel (Sn 4.9), und Dünkel (māna) ist die achte Fessel, die erst beim Arahant fällt. Jede Meldung „ich bin weiter als du“ nährt also gerade die Fessel, die zuletzt geht. Der Kanon kennt zwei Bremsen: Ein Mönch, der einem Nicht-Ordinierten eine tatsächliche Erreichung mitteilt, begeht ein Vergehen (Pācittiya 8), und wer die erste Versenkung erreicht, erhebt sich deshalb nicht über andere (MN 113). Das naheliegende Gegenmittel, Karten ganz zu meiden, liegt selbst knapp daneben: Dann fehlt das Werkzeug, mit dem man Selbsttäuschung bemerkt. Die anderen Traditionen kennen dieselbe Doppelbewegung. Christentum: „Prüft euch selbst“ neben „Wer meint, er stehe, sehe zu, dass er nicht falle“ (1 Kor 10,12). Islam: Ein Zustand (ḥāl) kommt und geht, eine Station (maqām) bleibt, und wer seine Station vorzeigt, ist schon bei der Augendienerei (riyāʾ). Nondualität: Das zehnte Ochsenbild endet nicht auf dem Gipfel, sondern auf dem Markt. Offen bleibt, wer prüft, solange die achte Fessel noch nicht gefallen ist."
+      },
+      "en": {
+        "name": "Ticking off fetters",
+        "desc": "The ten fetters are kept as a checklist. People report “fetters 1 to 3 have fallen” or “I’m working on fetter 5 right now”, date their own stages, compare them with other people’s and have a teacher confirm them. What has been ticked off is no longer tested, not even when anger, hurt or fear show otherwise. A map that shows what can come loose turns into a progress bar that shows what one already has.",
+        "kern": "The fetters are a real testing tool. The canon counts them precisely (AN 10.13) and assigns them to the four stages (MN 64). It also allows self-assessment: with the “mirror of the Dhamma” a noble disciple may declare of himself that he has entered the stream, measured by verified confidence in the Buddha, Dhamma and Saṅgha and by unbroken virtue (DN 16). Khemaka names exactly what has not yet fallen in him (SN 22.89). Whoever wants to test themselves needs a map; Paul: “Examine yourselves to see whether you are in the faith” (2 Cor 13:5).",
+        "open": "Where does testing tip over into ticking off? A clue lies in the list itself. Taking oneself to be better, equal or lesser is conceit (Sn 4.9), and conceit (māna) is the eighth fetter, which falls only with the arahant. So every report of “I’m further along than you” feeds precisely the fetter that goes last. The canon has two brakes: a monk who tells an unordained person of an actual attainment commits an offence (Pācittiya 8), and whoever reaches the first absorption does not exalt himself over others because of it (MN 113). The obvious counter-move, avoiding maps altogether, is itself a near miss: then the tool for noticing self-deception is missing. The other traditions know the same double movement. Christianity: “Examine yourselves” beside “If you think you are standing, watch out that you do not fall” (1 Cor 10:12). Islam: a state (ḥāl) comes and goes, a station (maqām) remains, and whoever displays their station is already at showing off (riyāʾ). Nonduality: the tenth ox-herding picture ends not on the summit but in the marketplace. What stays open is who does the testing while the eighth fetter has not yet fallen."
+      },
+      "hits": {
+        "A": {
+          "level": "part",
+          "de": "Die Stufe wird zum Besitz eines Ich, das durch alle Stufen hindurch dasselbe bleibt: „ich, Stromeingetretener“. Die Persönlichkeitsansicht, deren Fallen gemeldet wird, steckt in der Meldung.",
+          "en": "The stage becomes the possession of a self that stays the same through all the stages: “I, stream-enterer”. The identity view whose falling is reported sits inside the report."
+        },
+        "B": {
+          "level": "no",
+          "de": "Abhaken bestätigt jemanden, statt ihn aufzulösen. Nur selten wird jede gefallene Fessel als ein Stück weniger Ich gezählt, wie beim „Ego töten“.",
+          "en": "Ticking off confirms someone rather than dissolving them. Only rarely is each fallen fetter counted as a piece less of the self, as in “killing the ego”."
+        },
+        "C": {
+          "level": "part",
+          "de": "„Fessel 3 ist gefallen, also brauche ich keine Regeln mehr.“ Der Kanon sagt das Gegenteil: Der Stromeingetretene hat eine ungebrochene Sittlichkeit, an der er nicht haftet (SN 55.1). Ebenso: Wer „durch“ ist, muss sich nicht mehr prüfen lassen.",
+          "en": "“Fetter 3 has fallen, so I don’t need rules any more.” The canon says the opposite: the stream-enterer has an unbroken virtue that he does not cling to (SN 55.1). Likewise: whoever is “through” no longer needs to be tested."
+        },
+        "D": {
+          "level": "yes",
+          "de": "Die Karte wird zum Ziel. Zählen ersetzt Prüfen, Stufen werden gesammelt wie Medaillen. Gemessen wird an Erlebnissen und Zuständen, nicht daran, was unter Belastung zurückkommt.",
+          "en": "The map becomes the goal. Counting replaces testing; stages are collected like medals. The measure is experiences and states, not what comes back under strain."
+        },
+        "E": {
+          "level": "yes",
+          "de": "Der Kern des Falls: Wer hat die Fesseln abgelegt? Stufen werden zum Ausweis im Profil, Bestätigungen durch Lehrer zur Währung. Vergleichen in jeder Form, besser, gleich oder geringer, ist Dünkel (Sn 4.9), die achte Fessel. Die Checkliste füttert die Fessel, die zuletzt fällt; wer integer ist, erhebt sich nicht einmal wegen der ersten Versenkung über andere (MN 113).",
+          "en": "The heart of the case: who has shed the fetters? Stages become a badge on the profile, confirmations by teachers a currency. Comparing in any form, better, equal or lesser, is conceit (Sn 4.9), the eighth fetter. The checklist feeds the fetter that falls last; a person of integrity does not exalt himself over others even for the first absorption (MN 113)."
+        },
+        "F": {
+          "level": "part",
+          "de": "Abgeschaltetes Fühlen wird als Wegfall der vierten und fünften Fessel verbucht: kein Begehren, kein Ärger, weil nichts mehr ankommt. Prüffrage: Ist der Ärger gefallen, oder fühle ich ihn nicht mehr?",
+          "en": "Switched-off feeling is booked as the falling away of the fourth and fifth fetters: no desire, no anger, because nothing gets through any more. Test question: has the anger fallen, or do I no longer feel it?"
+        },
+        "G": {
+          "level": "yes",
+          "de": "Herausgelöst: die Fesseln ohne die vier Glieder des Stromeintritts (SN 55.1), ohne sīla und samādhi, oft vermischt mit Stufenmodellen anderer Herkunft. Übrig bleibt eine Liste innerer Zustände, die man an Erlebnissen abliest.",
+          "en": "Cut loose: the fetters without the four factors of stream-entry (SN 55.1), without sīla and samādhi, often mixed with stage models from elsewhere. What is left is a list of inner states read off from experiences."
+        }
+      },
+      "points": {
+        "buddha": [
+          "stufen",
+          "spirmat",
+          "inflation",
+          "jhana",
+          "depers",
+          "antinom"
+        ],
+        "nonduality": [
+          "sport",
+          "trophy",
+          "gott",
+          "gipfel",
+          "taub",
+          "regeln"
+        ],
+        "christ": [
+          "pharisaeer",
+          "freigeist",
+          "eingebung",
+          "buchstabe",
+          "freibrief"
+        ],
+        "islam": [
+          "zustaende",
+          "riya",
+          "wahrheit",
+          "angekommen",
+          "gesetz"
         ]
       }
     }
