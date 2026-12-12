@@ -1,5 +1,5 @@
 // Service Worker: Offline-Betrieb. Bei Änderungen an Dateien VERSION erhöhen: python3 bump-version.py
-const VERSION = "v6";
+const VERSION = "v7";
 const CACHE = "near-misses-" + VERSION;
 const PRECACHE = [
   "./", "index.html", "case-form.html", "manifest.webmanifest",
