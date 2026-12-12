@@ -2,6 +2,7 @@
 - 4 interactive maps of Near Misses
 - Editor to change existing maps and to create your own map
 - Cases laid over all four maps: a case (e.g. gratitude) is checked against the seven test questions A–G and highlights the points it touches (`map-editor/maps/faelle.json`)
+- Self-examination (prototype, `dialog.html?pruefen=buddha|nonduality`): write down a statement you hold, answer indirect probes; where something shows, the dialogue deepens with the map's test question and a counter-check; result is a profile A–G
 - Case exercise (prototype, `dialog.html`): assess a case yourself, class by class, through the lens of one map, then compare with the map’s assessment; disagreements can be submitted as a counter-reading
 
 ## A near miss is still a miss.
@@ -14,6 +15,9 @@ Before every commit that changes files the site serves, run `python3 bump-versio
 
 ## Case exercise
 `dialog.html` builds a Socratic dialogue from each case in `map-editor/maps/faelle.json` (`dialog/fallubung.js`) and runs it on the engine of [mkaul/fessel-dialog](https://github.com/mkaul/fessel-dialog), copied unchanged into `dialog/` (see `dialog/VENDOR.md`). New cases appear in the exercise automatically. The answers are compared with the map, not graded. Run `node dialog/test.mjs` after changing cases or the generator: it builds every case with every map, validates the dialogue graph and walks it at random.
+
+## Self-examination
+`dialog/diagnose.js` builds the dialogue from hand-written probes per map (`dialog/proben-buddha.js`, `dialog/proben-nonduality.js`): per class one screening probe, a second probe (only where the first one shows something), the map's own test question, a reading made from the class's "recognising" and "way back", and a counter-check that asks whether correcting the error tips over into another class. A new map gets the self-examination by adding `dialog/proben-<map>.js` and its id in `PROBE_MAPS` (`dialog/app.js`). The statement and answers stay in the browser's localStorage.
 
 ## Submissions
 Visitors can propose their own cases (`case-form.html`, button “Eigenen Fall hinzufügen” under Anwendungen) and maps (map editor, “Karte einreichen”). Drafts of cases are kept in the browser’s IndexedDB. Submitting opens GitHub, which turns the file into a fork and a pull request against `submissions/`; only a GitHub account is needed. After merging such a PR, run `python3 merge-submissions.py` to move the submissions into the maps. See `submissions/README.md`.

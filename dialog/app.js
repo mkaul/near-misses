@@ -1,9 +1,14 @@
-// Case exercise page (dialog.html). Without ?case= it lists the cases;
-// with ?case=…&map=… it runs the dialogue built by fallubung.js on the
-// vendored engine. State is kept per case and map in localStorage.
+// Dialogue page (dialog.html), two kinds of dialogue on the vendored engine:
+//   ?case=…&map=…  case exercise (fallubung.js): assess a case, compare with the map
+//   ?pruefen=<map> self-examination (diagnose.js + proben-<map>.js): probe one's own statement
+// Without parameters it lists both. State lives in localStorage only.
 import { newState, viewNode, choose, undo } from './engine.js';
 import { parseRich } from './richtext.js';
 import { buildCaseDialog, comparison, differing, counterReading, touchedEntries, KS, LEVELS, LEVEL_TEXT, VERDICT_TEXT } from './fallubung.js';
+import { buildDiagnosis, profile } from './diagnose.js';
+
+// Maps with hand-written probes for the self-examination (dialog/proben-<id>.js).
+const PROBE_MAPS = ['buddha', 'nonduality'];
 
 const REPO = 'mkaul/near-misses';
 const BRANCH = 'main';
@@ -18,8 +23,18 @@ const MAP_NAME = Object.fromEntries(MAPS);
 
 const T = {
   de: {
-    title: 'Fallübung', kicker: 'Prototyp', nav: 'Fallübung', apps: 'Anwendungen',
-    listH: 'Fallübung', listSub: 'Nimm einen Fall der Karten und schätze ihn selbst ein, Klasse für Klasse. Danach siehst du, wie die Karte ihn einschätzt und warum. Wähle die Karte, durch deren Brille du prüfen willst: Die Klassen A–G heißen in jeder Tradition anders und fragen anders.',
+    title: 'Dialoge', kicker: 'Prototyp', nav: 'Dialoge', apps: 'Anwendungen',
+    selfH: 'Eigene Aussage prüfen', selfSub: 'Schreib einen Satz auf, den du für wahr hältst oder nach dem du übst. Sieben indirekte Fragen tasten ihn ab, wo etwas anschlägt, geht der Dialog tiefer, und jede Klasse endet mit einer Gegenprüfung. Am Ende steht ein Profil A–G. Was du schreibst, bleibt in diesem Browser.',
+    selfWith: 'Prüfen mit der Karte:', selfLbl: 'Selbstprüfung', yourStatement: 'Dein Satz', statementPh: 'Zum Beispiel: „Ich bin das Gewahrsein, in dem alles erscheint.“',
+    statementNeed: 'Schreib zuerst deinen Satz auf.', holds: 'Hält die Mitte', tips: 'Kippt',
+    profH: 'Profil A–G', profLegend: { strong: 'deutlich', hint: 'Hinweis', none: 'unauffällig' },
+    probeLbl: 'Signal der Fragen', selfAns: 'eigene Einschätzung', tippedFrom: ks => `Gekippt aus ${ks.join(', ')}`, blind: 'Die Fragen sehen hier mehr als du: möglicher blinder Fleck.',
+    noneFlag: 'Keine Klasse schlägt an. Das kann heißen, dass dein Satz trägt, oder dass die Fragen ihn nicht treffen. Probier dieselbe Prüfung mit der anderen Karte.',
+    recog: 'Erkennen', back: 'Der Weg zurück', entriesH: 'Einträge der Karte zu dieser Klasse',
+    otherMap: 'Mit der anderen Karte prüfen', copy: 'Ergebnis als Text kopieren', copied: 'In die Zwischenablage kopiert.', copyFail: 'Kopieren ging nicht. Markiere den Text und kopiere ihn von Hand.',
+    restartSelfQ: 'Die Prüfung neu beginnen? Deine Antworten werden gelöscht, dein Satz bleibt stehen.',
+    casesH: 'Fälle üben', listH: 'Sokratische Dialoge', listSub: 'Zwei Arten, die Karten nicht nur zu lesen, sondern an sich selbst zu prüfen.',
+    casesSub: 'Nimm einen Fall der Karten und schätze ihn selbst ein, Klasse für Klasse. Danach siehst du, wie die Karte ihn einschätzt und warum. Wähle die Karte, durch deren Brille du prüfen willst: Die Klassen A–G heißen in jeder Tradition anders und fragen anders.',
     lens: 'Prüfen mit:', resume: 'fortsetzen', next: 'Weiter', begin: 'Beginnen', undo: '↶ Zurück', restart: 'Neu beginnen',
     restartQ: 'Diese Übung neu beginnen? Deine bisherigen Antworten zu diesem Fall und dieser Karte werden gelöscht.',
     visit: n => `Du bist zum ${n}. Mal hier.`, previous: 'zuletzt gewählt', caseLbl: 'Fall', with: 'Karte',
@@ -37,8 +52,18 @@ const T = {
     notFound: 'Diesen Fall oder diese Karte gibt es nicht.', loadErr: 'Die Daten konnten nicht geladen werden. Die Fallübung braucht einen Webserver (http/https).',
   },
   en: {
-    title: 'Case exercise', kicker: 'Prototype', nav: 'Case exercise', apps: 'Applications',
-    listH: 'Case exercise', listSub: 'Take a case from the maps and assess it yourself, class by class. Then you see how the map assesses it and why. Choose the map whose lens you want to test with: the classes A–G have different names and ask differently in each tradition.',
+    title: 'Dialogues', kicker: 'Prototype', nav: 'Dialogues', apps: 'Applications',
+    selfH: 'Examine your own statement', selfSub: 'Write down a statement you hold to be true or practise by. Seven indirect questions probe it; where something shows, the dialogue goes deeper, and each class ends with a counter-check. At the end there is a profile A–G. What you write stays in this browser.',
+    selfWith: 'Examine with the map:', selfLbl: 'Self-examination', yourStatement: 'Your statement', statementPh: 'For example: “I am the awareness in which everything appears.”',
+    statementNeed: 'First write down your statement.', holds: 'Holds the middle', tips: 'Tips over',
+    profH: 'Profile A–G', profLegend: { strong: 'clear', hint: 'hint', none: 'nothing notable' },
+    probeLbl: 'signal from the questions', selfAns: 'own assessment', tippedFrom: ks => `Tipped over from ${ks.join(', ')}`, blind: 'The questions see more here than you do: a possible blind spot.',
+    noneFlag: 'No class shows. That may mean your statement holds, or that the questions miss it. Try the same examination with the other map.',
+    recog: 'Recognising', back: 'The way back', entriesH: 'Entries of the map for this class',
+    otherMap: 'Examine with the other map', copy: 'Copy result as text', copied: 'Copied to the clipboard.', copyFail: 'Copying failed. Select the text and copy it by hand.',
+    restartSelfQ: 'Start the examination again? Your answers will be deleted; your statement stays.',
+    casesH: 'Practise with cases', listH: 'Socratic dialogues', listSub: 'Two ways not only to read the maps but to test them on yourself.',
+    casesSub: 'Take a case from the maps and assess it yourself, class by class. Then you see how the map assesses it and why. Choose the map whose lens you want to test with: the classes A–G have different names and ask differently in each tradition.',
     lens: 'Test with:', resume: 'continue', next: 'Continue', begin: 'Begin', undo: '↶ Back', restart: 'Start again',
     restartQ: 'Start this exercise again? Your answers for this case and map so far will be deleted.',
     visit: n => `This is your visit no. ${n} here.`, previous: 'chosen last time', caseLbl: 'Case', with: 'Map',
@@ -122,6 +147,15 @@ function renderList() {
     h('p', { class: 'kicker' }, t.kicker),
     h('h1', {}, t.listH),
     h('p', { class: 'sub' }, t.listSub),
+    h('article', { class: 'card case-pick', style: 'margin-bottom:28px' },
+      h('p', { class: 'eyebrow' }, t.selfLbl),
+      h('h2', {}, t.selfH),
+      h('p', {}, t.selfSub),
+      h('div', { class: 'lenses' }, h('span', {}, t.selfWith), ...MAPS.filter(([id]) => PROBE_MAPS.includes(id) && data.maps[id]).map(([id, n]) =>
+        h('a', { class: 'btn lens', 'data-map': id, href: `dialog.html?pruefen=${id}&lang=${lang}` },
+          n[lang], get(diagKey(id)) ? h('small', {}, `· ${t.resume}`) : null)))),
+    h('h2', {}, t.casesH),
+    h('p', { class: 'sub' }, t.casesSub),
     h('div', { class: 'cases' }, ...data.cases.map(c => {
       const name = pick({ de: c.de?.name, en: c.en?.name || c.de?.name }, lang) || c.id;
       return h('article', { class: 'card case-pick' },
@@ -154,9 +188,49 @@ function openCase(caseId, mapId) {
   return true;
 }
 
-function save() { put(ctx.key, JSON.stringify(ctx.state)); }
+const diagKey = mapId => `selbstpruefung:${mapId}`;
+const LAST_STATEMENT = 'selbstpruefung:satz';
+
+async function openDiag(mapId) {
+  const map = data.maps[mapId];
+  if (!map || !PROBE_MAPS.includes(mapId)) return false;
+  const probes = (await import(`./proben-${mapId}.js`)).default;
+  const meta = { id: mapId, name: MAP_NAME[mapId] || { de: mapId, en: mapId } };
+  const dialog = buildDiagnosis(probes, map, meta);
+  const key = diagKey(mapId);
+  let saved = null;
+  try { saved = JSON.parse(get(key) || 'null'); } catch { saved = null; }
+  let state = saved?.state;
+  if (!state || !dialog.nodes[state.current]) state = newState(dialog);
+  const statement = saved?.statement ?? get(LAST_STATEMENT) ?? '';
+  ctx = { mode: 'diag', map, meta, dialog, state, key, statement, feedback: null, before: null };
+  document.body.dataset.map = mapId;
+  return true;
+}
+
+function save() {
+  if (ctx.mode === 'diag') {
+    put(ctx.key, JSON.stringify({ statement: ctx.statement, state: ctx.state }));
+    put(LAST_STATEMENT, ctx.statement);
+  } else {
+    put(ctx.key, JSON.stringify(ctx.state));
+  }
+}
 
 function renderSteps(view) {
+  if (ctx.mode === 'diag') {
+    // Screening: numbered, class letters hidden. Afterwards: letters, filled once the class is done.
+    if (view.id.startsWith('s-') || view.id === 'start') {
+      const i = view.id === 'start' ? -1 : KS.indexOf(view.section);
+      return h('div', { class: 'steps', 'aria-hidden': 'true' }, ...KS.map((_, j) => h('span', { class: `step${j === i ? ' cur' : j < i ? ' done' : ''}` }, String(j + 1))));
+    }
+    const prof = profile(ctx.dialog, ctx.state);
+    return h('div', { class: 'steps', 'aria-hidden': 'true' }, ...KS.map(k => {
+      const done = Boolean(ctx.state.visits[`q-${k}`]) && view.section !== k;
+      const cls = ['step', view.section === k ? 'cur' : done ? `lv-${prof[k].level}` : ''].filter(Boolean).join(' ');
+      return h('span', { class: cls, title: pick(ctx.dialog.sections[k].name, lang) }, k);
+    }));
+  }
   const cmp = comparison(ctx.theCase, ctx.state);
   return h('div', { class: 'steps', 'aria-hidden': 'true' }, ...KS.map(k => {
     const cls = ['step', view.section === k ? 'cur' : (cmp[k].verdict || '')].filter(Boolean).join(' ');
@@ -168,12 +242,18 @@ function renderDialog() {
   const t = T[lang];
   const shown = ctx.feedback ? ctx.before : ctx.state;
   const view = viewNode(ctx.dialog, shown, lang);
-  const caseName = pick({ de: ctx.theCase.de?.name, en: ctx.theCase.en?.name || ctx.theCase.de?.name }, lang);
+  const diag = ctx.mode === 'diag';
+  const eyebrow = diag
+    ? `${t.selfLbl} · ${t.with}: ${ctx.meta.name[lang]}`
+    : `${t.caseLbl}: ${pick({ de: ctx.theCase.de?.name, en: ctx.theCase.en?.name || ctx.theCase.de?.name }, lang)} · ${t.with}: ${ctx.meta.name[lang]}`;
   document.title = `${view.title} · ${t.title}`;
 
   const card = h('article', { class: 'card node' },
-    h('p', { class: 'eyebrow' }, `${t.caseLbl}: ${caseName} · ${t.with}: ${ctx.meta.name[lang]}`),
+    h('p', { class: 'eyebrow' }, eyebrow),
     h('h1', { tabindex: '-1' }, view.title));
+  if (diag && view.kind !== 'end' && view.id !== 'start' && ctx.statement) {
+    card.append(h('blockquote', { class: 'statement' }, h('span', {}, t.yourStatement), ctx.statement));
+  }
 
   if (view.mirror || view.lead) {
     card.append(h('aside', { class: 'mirror' },
@@ -181,6 +261,12 @@ function renderDialog() {
       view.lead ? h('div', { class: 'lead' }, ...rich(view.lead, lang)) : null));
   }
   if (view.text) card.append(h('div', { class: 'text' }, ...rich(view.text, lang)));
+  let statementBox = null;
+  if (diag && view.id === 'start') {
+    statementBox = h('textarea', { id: 'statement', rows: '3', placeholder: t.statementPh, 'aria-label': t.yourStatement,
+      oninput: e => { ctx.statement = e.target.value; const b = document.getElementById('btn-next'); if (b) b.disabled = !ctx.statement.trim(); } }, ctx.statement);
+    card.append(h('label', { class: 'statement-input' }, h('strong', {}, t.yourStatement), statementBox));
+  }
 
   if (view.kind === 'question') {
     card.append(h('p', { class: 'q' }, richInline(view.question, lang)));
@@ -194,19 +280,26 @@ function renderDialog() {
     if (ctx.feedback) {
       const v = ctx.feedback.verdict;
       card.append(h('div', { class: 'fb', role: 'status' },
-        h('span', { class: `badge ${v}` }, pick(VERDICT_TEXT[v], lang) || (lang === 'de' ? 'Notiert' : 'Noted')),
+        diag
+          ? h('span', { class: `badge ${v === 'right' ? 'match' : 'near'}` }, v === 'right' ? t.holds : t.tips)
+          : h('span', { class: `badge ${v}` }, pick(VERDICT_TEXT[v], lang) || (lang === 'de' ? 'Notiert' : 'Noted')),
         ...rich(pick(ctx.dialog.nodes[view.id].options.find(o => o.id === chosen)?.fb, lang), lang)));
     }
   }
 
   const nodes = [renderSteps(view), card];
-  if (view.kind === 'end') nodes.push(...renderEnd());
+  if (view.kind === 'end') nodes.push(...(diag ? renderProfile() : renderEnd()));
 
   const actions = h('div', { class: 'actions' });
   if (ctx.feedback) actions.append(h('button', { type: 'button', class: 'btn pri', id: 'btn-next', onclick: () => { ctx.feedback = null; ctx.before = null; renderDialog(); focusTitle(); } }, t.next));
-  else if (view.kind === 'info') actions.append(h('button', { type: 'button', class: 'btn pri', id: 'btn-next', onclick: () => answer('next') }, view.id === 'start' ? t.begin : t.next));
+  else if (view.kind === 'info') {
+    const begin = diag && view.id === 'start';
+    actions.append(h('button', { type: 'button', class: 'btn pri', id: 'btn-next', disabled: begin && !ctx.statement.trim(),
+      onclick: () => { if (begin) { ctx.statement = ctx.statement.trim(); if (!ctx.statement) return; } answer('next'); } }, view.id === 'start' ? t.begin : t.next));
+  }
   if (!ctx.feedback && ctx.state.history.length) actions.append(h('button', { type: 'button', class: 'btn quiet', onclick: back }, t.undo));
   if (view.kind === 'end') actions.append(h('a', { class: 'btn', href: `dialog.html?lang=${lang}` }, t.toList));
+  if (statementBox && !ctx.state.history.length) queueMicrotask(() => statementBox.focus());
   if (ctx.state.history.length) actions.append(h('button', { type: 'button', class: 'btn quiet', onclick: restart }, t.restart));
   nodes.push(actions);
 
@@ -223,7 +316,7 @@ function answer(optionId) {
   const r = choose(ctx.dialog, before, optionId, new Date().toISOString(), lang);
   ctx.state = r.state;
   save();
-  if (r.feedback) {
+  if (r.feedback && (ctx.mode !== 'diag' || r.feedback.text)) {
     ctx.feedback = { ...r.feedback, optionId };
     ctx.before = before;
     renderDialog();
@@ -243,9 +336,10 @@ function back() {
 }
 
 function restart() {
-  if (!confirm(T[lang].restartQ)) return;
+  if (!confirm(ctx.mode === 'diag' ? T[lang].restartSelfQ : T[lang].restartQ)) return;
   del(ctx.key);
   ctx.state = newState(ctx.dialog);
+  if (ctx.mode === 'diag') save();
   ctx.reasons = {};
   renderDialog();
   focusTitle();
@@ -329,6 +423,63 @@ function renderEnd() {
   ];
 }
 
+// ── end of the self-examination: profile ─────────────────────────────────────
+function renderProfile() {
+  const t = T[lang];
+  const prof = profile(ctx.dialog, ctx.state);
+  const max = Math.max(4, ...KS.map(k => prof[k].score));
+  const flagged = KS.filter(k => prof[k].level !== 'none').sort((a, b) => prof[b].score - prof[a].score);
+  const cls = Object.fromEntries(ctx.map.classes.map(c => [c.id, c]));
+  const ct = (k, f) => cls[k]?.[lang]?.[f] ?? cls[k]?.de?.[f] ?? '';
+  const selfText = v => (v ? pick({ yes: { de: 'ja', en: 'yes' }, part: { de: 'teilweise', en: 'partly' }, no: { de: 'nein', en: 'no' } }[v], lang) : '–');
+
+  const bars = h('div', { class: 'profile' }, ...KS.map(k => {
+    const p = prof[k];
+    return h('div', { class: `prow lv-${p.level}` },
+      h('span', { class: 'pk' }, pick(ctx.dialog.sections[k].name, lang)),
+      h('span', { class: 'pbar' }, h('i', { style: `width:${Math.round(100 * p.score / max)}%` })),
+      h('span', { class: 'plv' }, t.profLegend[p.level]),
+      h('small', { class: 'pdet' }, `${t.probeLbl}: ${p.probe} · ${t.selfAns}: ${selfText(p.self)}${p.tippedFrom.length ? ` · ${t.tippedFrom(p.tippedFrom)}` : ''}`));
+  }));
+
+  const details = flagged.map(k => {
+    const p = prof[k];
+    const entries = ctx.map.entries.filter(e => e.k === k);
+    return h('section', { class: 'card' },
+      h('p', { class: 'eyebrow' }, t.profLegend[p.level]),
+      h('h2', {}, pick(ctx.dialog.sections[k].name, lang)),
+      h('p', { class: 'sub', style: 'margin-bottom:8px' }, h('strong', {}, ct(k, 'q'))),
+      p.blind ? h('p', { class: 'note' }, t.blind) : null,
+      ct(k, 'erk') ? h('div', { class: 'text' }, ...rich(`**${t.recog}:** ${ct(k, 'erk')}`, lang)) : null,
+      ct(k, 'bew') ? h('div', { class: 'text' }, ...rich(`**${t.back}:** ${ct(k, 'bew')}`, lang)) : null,
+      entries.length ? h('p', { class: 'note' }, t.entriesH) : null,
+      entries.length ? h('ul', { class: 'entries' }, ...entries.map(e => h('li', {},
+        h('a', { href: `map-${ctx.meta.id}.html?lang=${lang}#${e.id}` }, pick({ de: e.de?.label || e.de?.name, en: e.en?.label || e.en?.name || e.de?.label }, lang) || e.id)))) : null);
+  });
+
+  const note = h('p', { class: 'note', role: 'status' });
+  const asText = () => [
+    `${t.selfLbl} · ${ctx.meta.name[lang]} · ${new Date().toLocaleDateString(lang)}`,
+    '', `${t.yourStatement}: „${ctx.statement}“`, '',
+    ...KS.map(k => `${pick(ctx.dialog.sections[k].name, lang)}: ${t.profLegend[prof[k].level]} (${t.probeLbl} ${prof[k].probe}, ${t.selfAns} ${selfText(prof[k].self)}${prof[k].tippedFrom.length ? `, ${t.tippedFrom(prof[k].tippedFrom)}` : ''})`),
+  ].join('\n');
+  const others = PROBE_MAPS.filter(id => id !== ctx.meta.id && data.maps[id]);
+
+  return [
+    h('section', { class: 'card' },
+      h('blockquote', { class: 'statement' }, h('span', {}, t.yourStatement), ctx.statement),
+      h('h2', {}, t.profH), bars,
+      flagged.length ? null : h('p', { class: 'note' }, t.noneFlag),
+      h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn', onclick: () => {
+        (navigator.clipboard ? navigator.clipboard.writeText(asText()) : Promise.reject())
+          .then(() => { note.textContent = t.copied; }, () => { note.textContent = t.copyFail; });
+      } }, t.copy)), note),
+    ...details,
+    others.length ? h('section', { class: 'card' }, h('h2', {}, t.otherMap), h('div', { class: 'lenses' },
+      ...others.map(id => h('a', { class: 'btn lens', 'data-map': id, href: `dialog.html?pruefen=${id}&lang=${lang}` }, MAP_NAME[id][lang])))) : null,
+  ].filter(Boolean);
+}
+
 // ── start ───────────────────────────────────────────────────────────────────
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 fetch('manifest.webmanifest').then(r => r.json()).then(m => {
@@ -340,7 +491,8 @@ try {
   data = await load();
   const caseId = params.get('case');
   const mapId = params.get('map') || 'buddha';
-  if (caseId && !openCase(caseId, mapId)) {
+  const diagMap = params.get('pruefen');
+  if (diagMap ? !(await openDiag(diagMap)) : (caseId && !openCase(caseId, mapId))) {
     $app.replaceChildren(h('p', {}, T[lang].notFound), h('a', { class: 'btn', href: 'dialog.html' }, T[lang].toList));
   } else {
     setLang(lang);

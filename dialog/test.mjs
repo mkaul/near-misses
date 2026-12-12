@@ -131,5 +131,71 @@ await test('Berührte Einträge der gewählten Karte', async () => {
   assert.ok(t.every(e => e.label.de && e.label.en));
 });
 
+// ── Selbstprüfung ───────────────────────────────────────────────────────────
+const { buildDiagnosis, profile } = await import('./diagnose.js');
+for (const id of ['buddha', 'nonduality']) {
+  const probes = (await import(`./proben-${id}.js`)).default;
+  const d = buildDiagnosis(probes, maps[id], { id, name: NAMES[id] });
+
+  await test(`Selbstprüfung ${id}: Proben vollständig (DE/EN, Gewichte, Gegenprüfung)`, async () => {
+    for (const k of KS) {
+      const c = probes.classes[k];
+      for (const pr of [c.s, c.p]) {
+        assert.ok(pr.de && pr.en, `${k}: Frage ohne de/en`);
+        assert.deepEqual(pr.options.map(o => o.w).sort(), [0, 1, 2], `${k}: Gewichte 0/1/2 je einmal`);
+        assert.ok(pr.options.every(o => o.de && o.en && o.id));
+      }
+      assert.ok(KS.includes(c.g.to), `${k}: Ziel der Gegenprüfung`);
+      assert.ok(c.g.text.de && c.g.text.en && c.g.q.de && c.g.q.en);
+      assert.ok(c.g.options.some(o => o.kipp === 2) && c.g.options.some(o => o.kipp === 0));
+      assert.ok(c.g.options.every(o => o.fb.de && o.fb.en));
+    }
+  });
+
+  await test(`Selbstprüfung ${id}: gültiger Dialog, alle Knoten erreichbar, Läufe enden`, async () => {
+    const { errors, warnings } = validateDialog(d);
+    assert.deepEqual(errors, []);
+    assert.deepEqual(warnings, []);
+    const seen = new Set();
+    for (let seed = 1; seed <= 300; seed++) {
+      const r = rng(seed);
+      const { state, seen: views } = walk(d, v => v.options[Math.floor(r() * v.options.length)].id);
+      assert.ok(state.finished);
+      views.forEach(v => seen.add(v.id));
+    }
+    assert.deepEqual(Object.keys(d.nodes).filter(n => n !== 'profil' && !seen.has(n)), []);
+  });
+
+  await test(`Selbstprüfung ${id}: ohne Signal kurz, mit Signal Vertiefung und Gegenprüfung`, async () => {
+    const zero = k => probes.classes[k].s.options.find(o => o.w === 0).id;
+    // No signals anywhere, "no" to every test question: only the screening and the test questions.
+    let { state, seen } = walk(d, v => (v.id.startsWith('s-') ? zero(v.section) : 'no'));
+    assert.deepEqual(seen.filter(v => v.kind === 'question').map(v => v.id), [...KS.map(k => `s-${k}`), ...KS.map(k => `q-${k}`)]);
+    assert.ok(Object.values(profile(d, state)).every(p => p.level === 'none'));
+    // A clear signal for A only, then tip over in the counter-check.
+    const strongA = probes.classes.A.s.options.find(o => o.w === 2).id;
+    const tipA = probes.classes.A.g.options.find(o => o.kipp === 2).id;
+    ({ state, seen } = walk(d, v => {
+      if (v.id === 's-A') return strongA;
+      if (v.id.startsWith('s-')) return zero(v.section);
+      if (v.id === 'p-A') return probes.classes.A.p.options.find(o => o.w === 2).id;
+      if (v.id === 'g-A') return tipA;
+      if (v.id.startsWith('g-')) return probes.classes[v.section].g.options.find(o => !o.kipp).id;
+      if (v.id.startsWith('p-')) return probes.classes[v.section].p.options.find(o => o.w === 0).id;
+      return 'no';
+    }));
+    const ids = seen.map(v => v.id);
+    assert.ok(['p-A', 'q-A', 'e-A', 'g-A'].every(n => ids.includes(n)));
+    const to = probes.classes.A.g.to;
+    assert.ok(ids.includes(`p-${to}`), 'die Zielklasse des Kippens wird vertieft');
+    assert.ok(seen.find(v => v.id === 'q-A').lead, 'Prüffrage mit Hinweis auf die Proben');
+    assert.match(seen.find(v => v.id === 'e-A').text, /blinder Fleck/);
+    const p = profile(d, state);
+    assert.equal(p.A.level, 'strong');
+    assert.ok(p.A.blind);
+    assert.deepEqual(p[to].tippedFrom, ['A']);
+  });
+}
+
 console.log(`\n${passed}/${passed + failed} bestanden.`);
 process.exit(failed ? 1 : 0);
