@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fallübung · Near Misses</title>
+<meta name="theme-color" content="#D63A86">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Near Misses">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/favicon.ico" sizes="any">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<script>if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script>
+<meta name="description" content="Fallübung: einen Fall der Near-Misses-Karten selbst einschätzen und mit der Karte vergleichen. / Case exercise: assess a case yourself and compare with the map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#FBF8F3; --bg2:#F3EEE6; --card:#FFFFFF; --fg:#1C1828; --muted:#5F5970; --line:#E6DFD3;
+  --buddha:#E8642C; --christ:#3B5BDB; --islam:#12937A; --nondual:#C9348A;
+  --match:#0F7B5A; --near:#A16207; --far:#3B5BDB;
+  --shadow:0 1px 2px rgba(28,24,40,.06),0 8px 28px rgba(28,24,40,.08);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --accent:var(--nondual);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#110F19; --bg2:#18151F; --card:#1D1A27; --fg:#F2EFF8; --muted:#A9A3B8; --line:#2E2A3A;
+  --buddha:#FF8A4C; --christ:#7D9BFF; --islam:#3CCBA6; --nondual:#F06AB4;
+  --match:#3CCBA6; --near:#FACC15; --far:#7D9BFF;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.35);
+  color-scheme:dark;
+}}
+body[data-map="buddha"]{--accent:var(--buddha)} body[data-map="christ"]{--accent:var(--christ)}
+body[data-map="islam"]{--accent:var(--islam)} body[data-map="nonduality"]{--accent:var(--nondual)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans)}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
+/* top bar (as on index.html) */
+.top{position:sticky;top:0;z-index:10;backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);
+  background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px;max-width:1160px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 17px/1 var(--serif);letter-spacing:.01em}
+.brand .ver{margin-left:-4px;font:500 11px/1 var(--sans);letter-spacing:.04em;opacity:.55;align-self:flex-start;margin-top:2px}
+.nav{display:flex;align-items:center;gap:18px}
+.nav a.lnk{text-decoration:none;font-size:14px;color:var(--muted);font-weight:500}
+.nav a.lnk:hover{color:var(--fg)}
+@media (max-width:520px){.nav a.lnk{display:none}}
+.lang{display:inline-flex;padding:3px;border-radius:999px;background:var(--bg2);border:1px solid var(--line)}
+.lang button{appearance:none;border:0;background:none;color:var(--muted);font:600 13px/1 var(--sans);letter-spacing:.06em;
+  padding:8px 13px;border-radius:999px;cursor:pointer;min-width:44px;min-height:36px}
+.lang button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+main.wrap{padding-top:28px;padding-bottom:64px}
+.kicker{margin:0 0 4px;font:600 12px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font:600 clamp(26px,4vw,34px)/1.15 var(--serif);margin:0 0 10px}
+h2{font:600 22px/1.25 var(--serif);margin:0 0 8px}
+h3{font:600 17px/1.3 var(--serif);margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px}
+@media (max-width:520px){.card{padding:18px 16px}}
+/* case list */
+.cases{display:grid;gap:14px}
+.case-pick p{margin:0 0 12px;color:var(--muted)}
+.lenses{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lenses span{font-size:14px;color:var(--muted);margin-right:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 16px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);color:var(--fg);font:600 14px/1 var(--sans);text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.quiet{background:none;border-color:transparent;color:var(--muted)}
+.btn.lens{border-width:2px}
+.btn.lens[data-map="buddha"]{border-color:var(--buddha)} .btn.lens[data-map="christ"]{border-color:var(--christ)}
+.btn.lens[data-map="islam"]{border-color:var(--islam)} .btn.lens[data-map="nonduality"]{border-color:var(--nondual)}
+/* progress A–G */
+.steps{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+.step{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:999px;border:1px solid var(--line);background:var(--card);
+  font:600 13px/1 var(--sans);color:var(--muted)}
+.step.cur{background:var(--accent);border-color:var(--accent);color:#fff}
+.step.match{border:2px solid var(--match);color:var(--match)} .step.near{border:2px solid var(--near);color:var(--near)} .step.far{border:2px solid var(--far);color:var(--far)}
+/* node */
+.eyebrow{margin:0 0 4px;font:600 12px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.node h1{outline:none}
+.text p,.q,.fb p,.lead p{font-family:var(--serif);font-size:17px;line-height:1.6}
+.text p{margin:0 0 12px}
+.q{font-weight:600;margin:18px 0 10px}
+.options{display:grid;gap:10px}
+.opt{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:12px 14px;text-align:left;
+  font:16px/1.45 var(--serif);color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default;opacity:.55}
+.opt.chosen{opacity:1;border-width:2px}
+.opt.chosen.match{border-color:var(--match)} .opt.chosen.near{border-color:var(--near)} .opt.chosen.far{border-color:var(--far)} .opt.chosen.open{border-color:var(--muted)}
+.opt.prev{border-style:dashed}
+.opt small{flex:none;font:12px/1.4 var(--sans);color:var(--muted);padding-top:3px}
+.mirror{margin:0 0 16px;padding:12px 14px;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:color-mix(in srgb,var(--accent) 8%,var(--card))}
+.mirror .lead p{margin:0 0 6px}
+.mirror .visit{margin:0 0 4px;font:600 12px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg2)}
+.fb p{margin:6px 0 0}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font:700 12px/1.6 var(--sans);letter-spacing:.03em;color:#fff}
+.badge.match{background:var(--match)} .badge.near{background:var(--near)} .badge.far{background:var(--far)} .badge.open{background:var(--muted)}
+@media (prefers-color-scheme:dark){.badge{color:#110F19}}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.actions .quiet{margin-left:auto}
+/* comparison */
+table.cmp{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:15px}
+.cmp th,.cmp td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp th{font:600 12px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cmp td.k{font-weight:600;width:44%}
+.cmp{table-layout:fixed} .cmp td{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:baseline}
+.dot.match{background:var(--match)} .dot.near{background:var(--near)} .dot.far{background:var(--far)}
+.cmp .why{color:var(--muted);font-size:14px}
+.cmp details summary{cursor:pointer;color:var(--muted);font-size:13px}
+.dissent{display:grid;gap:14px;margin-top:10px}
+.dissent label{display:grid;gap:6px}
+.dissent textarea{width:100%;min-height:96px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:16px/1.5 var(--sans)}
+.dissent select{font:16px var(--sans);min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+.entries{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}
+.entries a{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-size:14px}
+.entries a:hover{border-color:var(--accent)}
+.note{font-size:14px;color:var(--muted);margin:8px 0 0}
+section+section{margin-top:22px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Near Misses">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+        <defs><linearGradient id="bg-brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0702C"/><stop offset=".5" stop-color="#C9348A"/><stop offset="1" stop-color="#3B5BDB"/></linearGradient></defs>
+        <circle cx="14" cy="14" r="13" fill="url(#bg-brand)"/><circle cx="14" cy="14" r="8.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
+        <circle cx="14" cy="14" r="3.2" fill="#fff"/><circle cx="19.4" cy="9.6" r="2.1" fill="#fff" fill-opacity=".9"/>
+      </svg>
+      <span>Near Misses</span><span class="ver" id="app-version" hidden></span>
+    </a>
+    <nav class="nav">
+      <a class="lnk" id="nav-cases" href="dialog.html">Fallübung</a>
+      <a class="lnk" id="nav-apps" href="index.html#apps">Anwendungen</a>
+      <div class="lang" role="group" aria-label="Sprache / Language">
+        <button type="button" data-lang="de" lang="de" aria-pressed="true">DE</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="app" aria-live="polite">
+  <noscript>Die Fallübung braucht JavaScript. / The case exercise needs JavaScript.</noscript>
+</main>
+<script type="module" src="dialog/app.js"></script>
+</body>
+</html>
