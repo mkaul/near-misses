@@ -60,7 +60,12 @@ svg text{font-family:var(--ui)}
 .node{cursor:pointer}
 .node text{font-size:15px;fill:var(--fg);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round}
 .node.dim{opacity:.18}
-.node.sel circle{stroke:var(--fg);stroke-width:3}
+.node.sel circle.dot{stroke:var(--fg);stroke-width:3}
+.node .halo{opacity:0;transition:opacity .2s}
+.node.sel .halo{opacity:.3}
+#map.focus .node:not(.sel){opacity:.35}
+#map.focus .node.sel .halo{opacity:.45}
+#h-karte{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 76px)}
 .node.sel text{font-weight:600}
 .axis{stroke:var(--line);stroke-width:1.5}
 .ring{fill:none;stroke:var(--line)}
@@ -500,10 +505,11 @@ function drawMap(){
   E.forEach(e=>{
     const [cx,cy]=P(e.x,e.y);const left=cx>760;
     const g=el("g",{class:"node",tabindex:0,role:"button","data-id":e.id,"aria-label":T(e).label});
-    g.appendChild(el("circle",{cx,cy,r:8,fill:`var(--c${e.k})`,stroke:"var(--surface)","stroke-width":2}));
+    g.appendChild(el("circle",{class:"halo",cx,cy,r:18,fill:`var(--c${e.k})`}));
+    g.appendChild(el("circle",{class:"dot",cx,cy,r:8,fill:`var(--c${e.k})`,stroke:"var(--surface)","stroke-width":2}));
     g.appendChild(el("text",{x:left?cx-14:cx+14,y:cy+5,"text-anchor":left?"end":"start"},T(e).label));
-    g.addEventListener("click",()=>select(e.id));
-    g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();select(e.id)}});
+    g.addEventListener("click",()=>chooseEntry(e.id));
+    g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();chooseEntry(e.id)}});
     svg.appendChild(g);
   });
   svgTitles();refresh();
@@ -548,8 +554,8 @@ function renderStatic(){
 function renderLists(){
   const S=STR[lang],D=S.dt;
   const f=$("filters");f.innerHTML="";
-  const all=document.createElement("button");all.className="chip";all.dataset.k="";all.textContent=S.all;all.onclick=()=>{active=null;refresh()};f.appendChild(all);
-  Object.keys(CLASSES).forEach(k=>{const b=document.createElement("button");b.className="chip";b.dataset.k=k;b.innerHTML=`<i style="background:var(--c${k})"></i>${k} · ${C(k).name}`;b.onclick=()=>{active=active===k?null:k;refresh()};f.appendChild(b)});
+  const all=document.createElement("button");all.className="chip";all.dataset.k="";all.textContent=S.all;all.onclick=()=>{active=null;svg.classList.remove("focus");refresh()};f.appendChild(all);
+  Object.keys(CLASSES).forEach(k=>{const b=document.createElement("button");b.className="chip";b.dataset.k=k;b.innerHTML=`<i style="background:var(--c${k})"></i>${k} · ${C(k).name}`;b.onclick=()=>{active=active===k?null:k;svg.classList.remove("focus");refresh()};f.appendChild(b)});
   const cl=$("classes");cl.innerHTML="";
   Object.keys(CLASSES).forEach(k=>{const c=C(k);const d=document.createElement("div");d.className="klass";d.style.setProperty("--c",`var(--c${k})`);
     d.innerHTML=`<div class="tag">${k} · ${c.sub}</div><h3>${c.name}</h3><p>${c.mech}</p><dl class="dl"><div><dt>${D.q}</dt><dd><i>${c.q}</i></dd></div><div><dt>${D.erk}</dt><dd>${c.erk}</dd></div><div><dt>${D.bew}</dt><dd>${c.bew}</dd></div></dl><p class="meta">${S.canon}: ${c.kanon} · ${E.filter(e=>e.k===k).length} ${S.entries}</p>`;cl.appendChild(d)});
@@ -569,10 +575,35 @@ function render(){
 }
 function setLang(l){if(l===lang)return;lang=l;try{localStorage.setItem("lang",l)}catch(_){}render()}
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
-$("catalog").addEventListener("click",ev=>{const b=ev.target.closest("button[data-id]");if(!b)return;active=null;select(b.dataset.id);$("h-karte").scrollIntoView({behavior:"smooth"})});
+$("catalog").addEventListener("click",ev=>{const b=ev.target.closest("button[data-id]");if(!b)return;active=null;chooseEntry(b.dataset.id);$("h-karte").scrollIntoView({behavior:"smooth"})});
 try{const s=localStorage.getItem("lang");if(s==="en"||s==="de")lang=s}catch(_){}
 document.body.appendChild(tip);
+// An entry chosen by the user: select it and keep its id in the address,
+// so the URL can be shared and a reload returns to it.
+function chooseEntry(id){svg.classList.remove("focus");select(id);try{history.replaceState(null,"","#"+encodeURIComponent(id))}catch(_){}}
+// Deep link map-….html#<entry id>: select the entry, set the others back
+// (until the next click) and scroll to the map. The entry is an SVG node
+// without its own id, so the browser cannot jump there by itself.
+function fromHash(){
+  let id="";try{id=decodeURIComponent(location.hash.slice(1))}catch(_){return false}
+  if(!E.some(e=>e.id===id))return false;
+  active=null;select(id);svg.classList.add("focus");
+  let y=-1;
+  const go=()=>{
+    $("h-karte").scrollIntoView({block:"start"});y=window.scrollY;
+    // On narrow screens the map scrolls sideways: bring the entry into the middle.
+    const box=svg.parentElement,g=svg.querySelector(`.node[data-id="${CSS.escape(id)}"] circle.dot`);
+    if(g&&box.scrollWidth>box.clientWidth){const r=g.getBoundingClientRect(),b=box.getBoundingClientRect();box.scrollLeft+=r.left+r.width/2-b.left-box.clientWidth/2}
+  };
+  requestAnimationFrame(go);
+  // Web fonts can shift the layout after the first jump; jump again unless the reader has scrolled meanwhile.
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(y<0||Math.abs(window.scrollY-y)<4)requestAnimationFrame(go)});
+  return true;
+}
+if("scrollRestoration" in history&&location.hash)history.scrollRestoration="manual";
 render();
+fromHash();
+addEventListener("hashchange",fromHash);
 </script>
 
 </body></html>
