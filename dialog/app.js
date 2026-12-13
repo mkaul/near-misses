@@ -8,7 +8,7 @@ import { buildCaseDialog, comparison, differing, counterReading, touchedEntries,
 import { buildDiagnosis, profile } from './diagnose.js';
 
 // Maps with hand-written probes for the self-examination (dialog/proben-<id>.js).
-const PROBE_MAPS = ['buddha', 'christ', 'nonduality'];
+const PROBE_MAPS = ['buddha', 'christ', 'islam', 'nonduality'];
 
 const REPO = 'mkaul/near-misses';
 const BRANCH = 'main';
