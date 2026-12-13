@@ -8,7 +8,7 @@ import { buildCaseDialog, comparison, differing, counterReading, touchedEntries,
 import { buildDiagnosis, profile } from './diagnose.js';
 
 // Maps with hand-written probes for the self-examination (dialog/proben-<id>.js).
-const PROBE_MAPS = ['buddha', 'nonduality'];
+const PROBE_MAPS = ['buddha', 'christ', 'nonduality'];
 
 const REPO = 'mkaul/near-misses';
 const BRANCH = 'main';
@@ -29,9 +29,9 @@ const T = {
     statementNeed: 'Schreib zuerst deinen Satz auf.', holds: 'Hält die Mitte', tips: 'Kippt',
     profH: 'Profil A–G', profLegend: { strong: 'deutlich', hint: 'Hinweis', none: 'unauffällig' },
     probeLbl: 'Signal der Fragen', selfAns: 'eigene Einschätzung', tippedFrom: ks => `Gekippt aus ${ks.join(', ')}`, blind: 'Die Fragen sehen hier mehr als du: möglicher blinder Fleck.',
-    noneFlag: 'Keine Klasse schlägt an. Das kann heißen, dass dein Satz trägt, oder dass die Fragen ihn nicht treffen. Probier dieselbe Prüfung mit der anderen Karte.',
+    noneFlag: 'Keine Klasse schlägt an. Das kann heißen, dass dein Satz trägt, oder dass die Fragen ihn nicht treffen. Probier dieselbe Prüfung mit einer anderen Karte.',
     recog: 'Erkennen', back: 'Der Weg zurück', entriesH: 'Einträge der Karte zu dieser Klasse',
-    otherMap: 'Mit der anderen Karte prüfen', copy: 'Ergebnis als Text kopieren', copied: 'In die Zwischenablage kopiert.', copyFail: 'Kopieren ging nicht. Markiere den Text und kopiere ihn von Hand.',
+    otherMap: 'Mit einer anderen Karte prüfen', copy: 'Ergebnis als Text kopieren', copied: 'In die Zwischenablage kopiert.', copyFail: 'Kopieren ging nicht. Markiere den Text und kopiere ihn von Hand.',
     restartSelfQ: 'Die Prüfung neu beginnen? Deine Antworten werden gelöscht, dein Satz bleibt stehen.',
     casesH: 'Fälle üben', listH: 'Sokratische Dialoge', listSub: 'Zwei Arten, die Karten nicht nur zu lesen, sondern an sich selbst zu prüfen.',
     casesSub: 'Nimm einen Fall der Karten und schätze ihn selbst ein, Klasse für Klasse. Danach siehst du, wie die Karte ihn einschätzt und warum. Wähle die Karte, durch deren Brille du prüfen willst: Die Klassen A–G heißen in jeder Tradition anders und fragen anders.',
@@ -58,9 +58,9 @@ const T = {
     statementNeed: 'First write down your statement.', holds: 'Holds the middle', tips: 'Tips over',
     profH: 'Profile A–G', profLegend: { strong: 'clear', hint: 'hint', none: 'nothing notable' },
     probeLbl: 'signal from the questions', selfAns: 'own assessment', tippedFrom: ks => `Tipped over from ${ks.join(', ')}`, blind: 'The questions see more here than you do: a possible blind spot.',
-    noneFlag: 'No class shows. That may mean your statement holds, or that the questions miss it. Try the same examination with the other map.',
+    noneFlag: 'No class shows. That may mean your statement holds, or that the questions miss it. Try the same examination with another map.',
     recog: 'Recognising', back: 'The way back', entriesH: 'Entries of the map for this class',
-    otherMap: 'Examine with the other map', copy: 'Copy result as text', copied: 'Copied to the clipboard.', copyFail: 'Copying failed. Select the text and copy it by hand.',
+    otherMap: 'Examine with another map', copy: 'Copy result as text', copied: 'Copied to the clipboard.', copyFail: 'Copying failed. Select the text and copy it by hand.',
     restartSelfQ: 'Start the examination again? Your answers will be deleted; your statement stays.',
     casesH: 'Practise with cases', listH: 'Socratic dialogues', listSub: 'Two ways not only to read the maps but to test them on yourself.',
     casesSub: 'Take a case from the maps and assess it yourself, class by class. Then you see how the map assesses it and why. Choose the map whose lens you want to test with: the classes A–G have different names and ask differently in each tradition.',

@@ -133,7 +133,7 @@ await test('Berührte Einträge der gewählten Karte', async () => {
 
 // ── Selbstprüfung ───────────────────────────────────────────────────────────
 const { buildDiagnosis, profile } = await import('./diagnose.js');
-for (const id of ['buddha', 'nonduality']) {
+for (const id of ['buddha', 'christ', 'nonduality']) {
   const probes = (await import(`./proben-${id}.js`)).default;
   const d = buildDiagnosis(probes, maps[id], { id, name: NAMES[id] });
 
