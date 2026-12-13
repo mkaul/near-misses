@@ -197,5 +197,80 @@ for (const id of ['buddha', 'christ', 'islam', 'nonduality']) {
   });
 }
 
+// ── Unterscheiden ───────────────────────────────────────────────────────────
+const { buildPairDialog, pairResult, SAME } = await import('./unterscheidung.js');
+const { PAIRS } = await import('./paare.js');
+
+await test('Paare: Auswahl und Daten vollständig', async () => {
+  assert.equal(PAIRS.filter(p => p.kind === 'innen').length, 9);
+  assert.equal(PAIRS.filter(p => p.kind === 'quer').length, 4);
+  assert.equal(new Set(PAIRS.map(p => p.id)).size, PAIRS.length, 'ids eindeutig');
+  for (const p of PAIRS) {
+    if (p.kind === 'innen') {
+      assert.ok(maps[p.map].entries.some(e => e.id === p.entry), `${p.id}: Eintrag fehlt`);
+      const is = p.items.map(i => i.is);
+      assert.ok(is.includes('miss') && is.includes('real') && is.includes('open'), `${p.id}: miss, real und open nötig`);
+      assert.equal(p.crit.options.filter(o => o.right).length, 1, `${p.id}: genau ein Kriterium`);
+      for (const x of [p.real, p.intro, p.source, p.crit.q, ...p.items.map(i => i.fb), ...p.crit.options.map(o => o.fb)]) assert.ok(x.de && x.en, `${p.id}: de/en`);
+      assert.ok(p.items.every(i => i.de && i.en));
+    } else {
+      assert.ok(SAME.some(o => o.id === p.answer), `${p.id}: answer`);
+      assert.ok(p.sentences.length >= 4 && new Set(p.sentences.map(x => x.map)).size === 4, `${p.id}: alle vier Karten`);
+      for (const x of p.sentences) {
+        assert.ok(maps[x.map].entries.some(e => e.id === x.entry), `${p.id}: ${x.map}#${x.entry} fehlt`);
+        assert.ok(p.kinds.some(k => k.id === x.right) && (x.half || []).every(hh => p.kinds.some(k => k.id === hh)));
+        assert.ok(x.fb.de && x.fb.en);
+      }
+      assert.ok(p.close.de && p.close.en && p.title.de && p.title.en);
+    }
+  }
+});
+
+for (const p of PAIRS) {
+  await test(`Paar ${p.id}: gültiger Dialog, alle Knoten erreichbar, Läufe enden`, async () => {
+    const d = buildPairDialog(p, maps);
+    const { errors, warnings } = validateDialog(d);
+    assert.deepEqual(errors, []);
+    assert.deepEqual(warnings, []);
+    const seen = new Set();
+    for (let seed = 1; seed <= 120; seed++) {
+      const r = rng(seed);
+      const { state, seen: views } = walk(d, v => v.options[Math.floor(r() * v.options.length)].id);
+      assert.ok(state.finished);
+      views.forEach(v => seen.add(v.id));
+    }
+    assert.deepEqual(Object.keys(d.nodes).filter(n => n !== 'ende' && !seen.has(n)), []);
+  });
+}
+
+await test('Paar innen: falsches Kriterium kehrt mit Spiegel zurück, richtige Antworten werden erkannt', async () => {
+  const p = PAIRS.find(x => x.id === 'zeuge');
+  const d = buildPairDialog(p, maps);
+  const wrong = p.crit.options.find(o => !o.right).id;
+  const right = p.crit.options.find(o => o.right).id;
+  let visits = 0;
+  const { state, seen } = walk(d, v => {
+    if (v.id.startsWith('i-')) return p.items.find(i => `i-${i.id}` === v.id).is;
+    if (v.id === 'krit') return ++visits === 1 ? wrong : right;
+    return v.options[0].id;
+  });
+  const second = seen.filter(v => v.id === 'krit')[1];
+  assert.ok(second.lead.includes('Zweiter Versuch'));
+  const res = pairResult(d, state);
+  assert.ok(res.filter(r => r.id.startsWith('i-')).every(r => r.verdict === 'right'));
+  assert.equal(res.find(r => r.id === 'krit').verdict, 'right');
+  assert.ok(seen.some(v => v.id === 'quelle'));
+});
+
+await test('Paar quer: Schlussfrage spiegelt die erste Antwort', async () => {
+  const p = PAIRS.find(x => x.id === 'ichbin');
+  const d = buildPairDialog(p, maps);
+  const { seen, state } = walk(d, v => (v.id === 'erst' ? 'gleich' : v.id === 'zweit' ? p.answer : v.options[0].id));
+  const z = seen.find(v => v.id === 'zweit');
+  assert.ok(z.lead.includes(SAME.find(o => o.id === 'gleich').de));
+  assert.equal(pairResult(d, state).find(r => r.id === 'zweit').verdict, 'right');
+  assert.equal(d.entries.length, 5);
+});
+
 console.log(`\n${passed}/${passed + failed} bestanden.`);
 process.exit(failed ? 1 : 0);

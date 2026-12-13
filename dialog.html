@@ -149,6 +149,21 @@ section+section{margin-top:22px}
 .prow.lv-hint .pbar i{opacity:.5} .prow.lv-none .pbar i{opacity:.25}
 .prow.lv-strong .plv{color:var(--accent);font-weight:600}
 .prow .pdet{grid-column:1/-1;color:var(--muted);font-size:13px}
+/* discrimination dialogues */
+.pairs h3{margin:18px 0 10px}
+.pair-list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.pair-link{display:grid;gap:2px;min-height:44px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);border-left:4px solid var(--nondual);background:var(--card);text-decoration:none}
+.pair-link[data-map="buddha"]{border-left-color:var(--buddha)} .pair-link[data-map="christ"]{border-left-color:var(--christ)} .pair-link[data-map="islam"]{border-left-color:var(--islam)}
+.pair-link:not([data-map]){border-left-color:var(--fg)}
+.pair-link strong{font:600 16px/1.35 var(--serif)}
+.pair-link small{color:var(--muted);font-size:13px}
+.pair-link:hover{border-color:var(--accent)}
+.pres-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:12px}
+.pres{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+.pres .dot{margin-top:7px}
+.pres small{color:var(--muted)}
+.dot.open{background:var(--muted)}
+.step.match{border:2px solid var(--match);color:var(--match)} .step.near{border:2px solid var(--near);color:var(--near)} .step.far{border:2px solid var(--far);color:var(--far)}
 </style>
 </head>
 <body>
