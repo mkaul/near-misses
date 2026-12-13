@@ -1,11 +1,14 @@
 // Dialogue page (dialog.html), two kinds of dialogue on the vendored engine:
 //   ?case=…&map=…  case exercise (fallubung.js): assess a case, compare with the map
 //   ?pruefen=<map> self-examination (diagnose.js + proben-<map>.js): probe one's own statement
-// Without parameters it lists both. State lives in localStorage only.
+//   ?paar=<id>     discrimination dialogue (unterscheidung.js + paare.js): near miss vs. the genuine, or one wording across maps
+// Without parameters it lists all three. State lives in localStorage only.
 import { newState, viewNode, choose, undo } from './engine.js';
 import { parseRich } from './richtext.js';
 import { buildCaseDialog, comparison, differing, counterReading, touchedEntries, KS, LEVELS, LEVEL_TEXT, VERDICT_TEXT } from './fallubung.js';
 import { buildDiagnosis, profile } from './diagnose.js';
+import { buildPairDialog, pairResult, MAP_NAMES } from './unterscheidung.js';
+import { PAIRS } from './paare.js';
 
 // Maps with hand-written probes for the self-examination (dialog/proben-<id>.js).
 const PROBE_MAPS = ['buddha', 'christ', 'islam', 'nonduality'];
@@ -37,6 +40,10 @@ const T = {
     casesSub: 'Nimm einen Fall der Karten und schätze ihn selbst ein, Klasse für Klasse. Danach siehst du, wie die Karte ihn einschätzt und warum. Wähle die Karte, durch deren Brille du prüfen willst: Die Klassen A–G heißen in jeder Tradition anders und fragen anders.',
     lens: 'Prüfen mit:', resume: 'fortsetzen', next: 'Weiter', begin: 'Beginnen', undo: '↶ Zurück', restart: 'Neu beginnen',
     restartQ: 'Diese Übung neu beginnen? Deine bisherigen Antworten zu diesem Fall und dieser Karte werden gelöscht.',
+    pairsH: 'Unterscheiden', pairsSub: 'Ausgewählte Paare, an denen sich die Karten schärfen: der Near Miss gegen das Echte, das er nachahmt, und dieselbe Formulierung auf mehreren Karten.',
+    innenH: 'Near Miss oder das Echte?', querH: 'Quer durch die Karten: dieselbe Bewegung?', pairLbl: 'Unterscheiden', acrossLbl: 'quer durch die Karten',
+    pv: { right: 'Getroffen', partial: 'Halb', miss: 'Daneben', open: 'Notiert' },
+    pairResH: 'Deine Antworten', pairMaps: 'Auf den Karten ansehen', otherPairs: 'Weitere Paare', restartPairQ: 'Dieses Paar neu beginnen? Deine Antworten werden gelöscht.',
     visit: n => `Du bist zum ${n}. Mal hier.`, previous: 'zuletzt gewählt', caseLbl: 'Fall', with: 'Karte',
     cmpH: 'Deine Sicht und die der Karte', cls: 'Klasse', mine: 'Du', map: 'Karte', why: 'warum?',
     notAnswered: '–', convinced: 'überzeugt', dissented: 'Widerspruch',
@@ -48,7 +55,7 @@ const T = {
     clipFail: 'Die Zwischenablage ließ sich nicht beschreiben; die Datei wird stattdessen heruntergeladen.',
     needReason: 'Schreib bei mindestens einer Klasse eine Begründung, die von der Karte abweicht. Klassen ohne Begründung behalten die Sicht der Karte.',
     seeH: 'Auf der Karte', seeSub: 'Diese Einträge der Karte berührt der Fall:', seeCase: 'Fall auf der Karte hervorheben',
-    otherH: 'Mit einer anderen Karte prüfen', toList: 'Alle Fälle',
+    otherH: 'Mit einer anderen Karte prüfen', toList: 'Zur Übersicht',
     notFound: 'Diesen Fall oder diese Karte gibt es nicht.', loadErr: 'Die Daten konnten nicht geladen werden. Die Fallübung braucht einen Webserver (http/https).',
   },
   en: {
@@ -66,6 +73,10 @@ const T = {
     casesSub: 'Take a case from the maps and assess it yourself, class by class. Then you see how the map assesses it and why. Choose the map whose lens you want to test with: the classes A–G have different names and ask differently in each tradition.',
     lens: 'Test with:', resume: 'continue', next: 'Continue', begin: 'Begin', undo: '↶ Back', restart: 'Start again',
     restartQ: 'Start this exercise again? Your answers for this case and map so far will be deleted.',
+    pairsH: 'Telling apart', pairsSub: 'Selected pairs on which the maps sharpen: the near miss against the genuine thing it imitates, and the same wording on several maps.',
+    innenH: 'Near miss or the genuine thing?', querH: 'Across the maps: the same movement?', pairLbl: 'Telling apart', acrossLbl: 'across the maps',
+    pv: { right: 'Spot on', partial: 'Halfway', miss: 'Missed', open: 'Noted' },
+    pairResH: 'Your answers', pairMaps: 'See them on the maps', otherPairs: 'More pairs', restartPairQ: 'Start this pair again? Your answers will be deleted.',
     visit: n => `This is your visit no. ${n} here.`, previous: 'chosen last time', caseLbl: 'Case', with: 'Map',
     cmpH: 'Your view and the map’s', cls: 'Class', mine: 'You', map: 'Map', why: 'why?',
     notAnswered: '–', convinced: 'convinced', dissented: 'disagreement',
@@ -77,7 +88,7 @@ const T = {
     clipFail: 'The clipboard could not be written; the file is downloaded instead.',
     needReason: 'Write a reasoning for at least one class that differs from the map. Classes without a reasoning keep the map’s view.',
     seeH: 'On the map', seeSub: 'The case touches these entries of the map:', seeCase: 'Highlight the case on the map',
-    otherH: 'Test with another map', toList: 'All cases',
+    otherH: 'Test with another map', toList: 'Overview',
     notFound: 'This case or map does not exist.', loadErr: 'The data could not be loaded. The case exercise needs a web server (http/https).',
   },
 };
@@ -154,7 +165,26 @@ function renderList() {
       h('div', { class: 'lenses' }, h('span', {}, t.selfWith), ...MAPS.filter(([id]) => PROBE_MAPS.includes(id) && data.maps[id]).map(([id, n]) =>
         h('a', { class: 'btn lens', 'data-map': id, href: `dialog.html?pruefen=${id}&lang=${lang}` },
           n[lang], get(diagKey(id)) ? h('small', {}, `· ${t.resume}`) : null)))),
-    h('h2', {}, t.casesH),
+    h('h2', {}, t.pairsH),
+    h('p', { class: 'sub' }, t.pairsSub),
+    ...[['innen', t.innenH], ['quer', t.querH]].map(([kind, head]) => h('section', { class: 'pairs' },
+      h('h3', {}, head),
+      h('div', { class: 'pair-list' }, ...PAIRS.filter(p => p.kind === kind).map(p => {
+        let title, sub;
+        try {
+          if (kind === 'innen') {
+            const e = data.maps[p.map].entries.find(x => x.id === p.entry);
+            title = `${pick({ de: e.de.label, en: e.en?.label || e.de.label }, lang)} ↔ ${pick(p.real, lang)}`;
+            sub = pick(MAP_NAMES[p.map], lang);
+          } else {
+            title = pick(p.title, lang);
+            sub = [...new Set(p.sentences.map(x => pick(MAP_NAMES[x.map], lang)))].join(' · ');
+          }
+        } catch { return null; }
+        return h('a', { class: 'pair-link', 'data-map': kind === 'innen' ? p.map : null, href: `dialog.html?paar=${p.id}&lang=${lang}` },
+          h('strong', {}, title), h('small', {}, sub, get(pairKey(p.id)) ? ` · ${t.resume}` : ''));
+      })))),
+    h('h2', { style: 'margin-top:28px' }, t.casesH),
     h('p', { class: 'sub' }, t.casesSub),
     h('div', { class: 'cases' }, ...data.cases.map(c => {
       const name = pick({ de: c.de?.name, en: c.en?.name || c.de?.name }, lang) || c.id;
@@ -208,7 +238,24 @@ async function openDiag(mapId) {
   return true;
 }
 
+const pairKey = id => `unterscheiden:${id}`;
+
+function openPair(id) {
+  const pair = PAIRS.find(p => p.id === id);
+  if (!pair) return false;
+  let dialog;
+  try { dialog = buildPairDialog(pair, data.maps); } catch (err) { console.error(err); return false; }
+  const key = pairKey(id);
+  let state = null;
+  try { state = JSON.parse(get(key) || 'null'); } catch { state = null; }
+  if (!state || !dialog.nodes[state.current]) state = newState(dialog);
+  ctx = { mode: 'pair', pair, dialog, state, key, feedback: null, before: null };
+  if (pair.kind === 'innen') document.body.dataset.map = pair.map; else document.body.removeAttribute('data-map');
+  return true;
+}
+
 function save() {
+  if (ctx.mode === 'pair') { put(ctx.key, JSON.stringify(ctx.state)); return; }
   if (ctx.mode === 'diag') {
     put(ctx.key, JSON.stringify({ statement: ctx.statement, state: ctx.state }));
     put(LAST_STATEMENT, ctx.statement);
@@ -218,6 +265,12 @@ function save() {
 }
 
 function renderSteps(view) {
+  if (ctx.mode === 'pair') {
+    const res = pairResult(ctx.dialog, ctx.state);
+    const cls = { right: 'match', partial: 'near', miss: 'far', open: 'done' };
+    return h('div', { class: 'steps', 'aria-hidden': 'true' }, ...res.map((r, i) =>
+      h('span', { class: ['step', view.id === r.id ? 'cur' : r.verdict ? cls[r.verdict] : ''].filter(Boolean).join(' ') }, String(i + 1))));
+  }
   if (ctx.mode === 'diag') {
     // Screening: numbered, class letters hidden. Afterwards: letters, filled once the class is done.
     if (view.id.startsWith('s-') || view.id === 'start') {
@@ -243,7 +296,10 @@ function renderDialog() {
   const shown = ctx.feedback ? ctx.before : ctx.state;
   const view = viewNode(ctx.dialog, shown, lang);
   const diag = ctx.mode === 'diag';
-  const eyebrow = diag
+  const pairMode = ctx.mode === 'pair';
+  const eyebrow = pairMode
+    ? `${t.pairLbl} · ${ctx.pair.kind === 'innen' ? pick(MAP_NAMES[ctx.pair.map], lang) : t.acrossLbl}`
+    : diag
     ? `${t.selfLbl} · ${t.with}: ${ctx.meta.name[lang]}`
     : `${t.caseLbl}: ${pick({ de: ctx.theCase.de?.name, en: ctx.theCase.en?.name || ctx.theCase.de?.name }, lang)} · ${t.with}: ${ctx.meta.name[lang]}`;
   document.title = `${view.title} · ${t.title}`;
@@ -280,7 +336,9 @@ function renderDialog() {
     if (ctx.feedback) {
       const v = ctx.feedback.verdict;
       card.append(h('div', { class: 'fb', role: 'status' },
-        diag
+        pairMode
+          ? h('span', { class: `badge ${{ right: 'match', partial: 'near', miss: 'far', open: 'open' }[v] || 'open'}` }, t.pv[v] || t.pv.open)
+          : diag
           ? h('span', { class: `badge ${v === 'right' ? 'match' : 'near'}` }, v === 'right' ? t.holds : t.tips)
           : h('span', { class: `badge ${v}` }, pick(VERDICT_TEXT[v], lang) || (lang === 'de' ? 'Notiert' : 'Noted')),
         ...rich(pick(ctx.dialog.nodes[view.id].options.find(o => o.id === chosen)?.fb, lang), lang)));
@@ -288,7 +346,7 @@ function renderDialog() {
   }
 
   const nodes = [renderSteps(view), card];
-  if (view.kind === 'end') nodes.push(...(diag ? renderProfile() : renderEnd()));
+  if (view.kind === 'end') nodes.push(...(pairMode ? renderPairEnd() : diag ? renderProfile() : renderEnd()));
 
   const actions = h('div', { class: 'actions' });
   if (ctx.feedback) actions.append(h('button', { type: 'button', class: 'btn pri', id: 'btn-next', onclick: () => { ctx.feedback = null; ctx.before = null; renderDialog(); focusTitle(); } }, t.next));
@@ -336,7 +394,7 @@ function back() {
 }
 
 function restart() {
-  if (!confirm(ctx.mode === 'diag' ? T[lang].restartSelfQ : T[lang].restartQ)) return;
+  if (!confirm(ctx.mode === 'diag' ? T[lang].restartSelfQ : ctx.mode === 'pair' ? T[lang].restartPairQ : T[lang].restartQ)) return;
   del(ctx.key);
   ctx.state = newState(ctx.dialog);
   if (ctx.mode === 'diag') save();
@@ -480,6 +538,39 @@ function renderProfile() {
   ].filter(Boolean);
 }
 
+// ── end of a discrimination dialogue ────────────────────────────────────────
+function renderPairEnd() {
+  const t = T[lang];
+  const d = ctx.dialog;
+  const res = pairResult(d, ctx.state);
+  const cls = { right: 'match', partial: 'near', miss: 'far', open: 'open' };
+  const rows = res.map((r, i) => {
+    const node = d.nodes[r.id];
+    const opt = node.options.find(o => o.id === r.option);
+    const right = node.options.filter(o => o.verdict === 'right').map(o => pick(o.text, lang));
+    const view = viewNode(d, { ...ctx.state, current: r.id }, lang);
+    return h('li', { class: 'pres' },
+      h('span', { class: `dot ${cls[r.verdict] || ''}` }),
+      h('div', {},
+        h('strong', {}, `${i + 1}. ${view.title}`),
+        h('div', {}, opt ? pick(opt.text, lang) : '–'),
+        r.verdict && r.verdict !== 'right' && r.verdict !== 'open' && right.length ? h('small', {}, `${lang === 'de' ? 'Gemeint' : 'Intended'}: ${right.join(' / ')}`) : null));
+  });
+  const links = d.entries.map(e => h('li', {}, h('a', { href: `map-${e.map}.html?lang=${lang}#${e.id}` },
+    `${pick(MAP_NAMES[e.map], lang)} · ${e.k} · ${pick(e.label, lang)}`)));
+  const others = PAIRS.filter(p => p.id !== ctx.pair.id && p.kind === ctx.pair.kind).slice(0, 4);
+  return [
+    h('section', { class: 'card' }, h('h2', {}, t.pairResH), h('ul', { class: 'pres-list' }, ...rows)),
+    h('section', { class: 'card' }, h('h2', {}, t.pairMaps), h('ul', { class: 'entries' }, ...links)),
+    h('section', { class: 'card' }, h('h2', {}, t.otherPairs), h('div', { class: 'pair-list' }, ...others.map(p => {
+      const title = p.kind === 'innen'
+        ? `${pick({ de: data.maps[p.map].entries.find(x => x.id === p.entry)?.de?.label, en: data.maps[p.map].entries.find(x => x.id === p.entry)?.en?.label }, lang)} ↔ ${pick(p.real, lang)}`
+        : pick(p.title, lang);
+      return h('a', { class: 'pair-link', 'data-map': p.kind === 'innen' ? p.map : null, href: `dialog.html?paar=${p.id}&lang=${lang}` }, h('strong', {}, title));
+    }))),
+  ];
+}
+
 // ── start ───────────────────────────────────────────────────────────────────
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 fetch('manifest.webmanifest').then(r => r.json()).then(m => {
@@ -492,7 +583,8 @@ try {
   const caseId = params.get('case');
   const mapId = params.get('map') || 'buddha';
   const diagMap = params.get('pruefen');
-  if (diagMap ? !(await openDiag(diagMap)) : (caseId && !openCase(caseId, mapId))) {
+  const pairId = params.get('paar');
+  if (pairId ? !openPair(pairId) : diagMap ? !(await openDiag(diagMap)) : (caseId && !openCase(caseId, mapId))) {
     $app.replaceChildren(h('p', {}, T[lang].notFound), h('a', { class: 'btn', href: 'dialog.html' }, T[lang].toList));
   } else {
     setLang(lang);
