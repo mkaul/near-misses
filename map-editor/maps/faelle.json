@@ -1,7 +1,7 @@
 {
   "format": "landkarte-faelle/1",
   "id": "faelle",
-  "version": 6,
+  "version": 7,
   "modified": "2026-12-14",
   "langs": [
     "de",
@@ -399,6 +399,67 @@
         ],
         "islam": [
           "wissen"
+        ]
+      }
+    },
+    {
+      "id": "aufladung",
+      "de": {
+        "name": "Aufladung mit Autorität: „Gott hat es mir gesagt“, „die KI hat es mir gesagt“",
+        "desc": "Ein Text gewinnt Gewicht nicht durch das, was er sagt, sondern durch die Quelle, auf die er sich beruft. Helen Schucman schrieb „Ein Kurs in Wundern“ (1965–1972) nach einer inneren Stimme nieder, die sie als Jesus identifizierte. Neale Donald Walsch stellte in „Gespräche mit Gott“ (ab 1995) Fragen und schrieb die Antworten auf, die er Gott zuschrieb. Heute heißt es: „Die KI hat es mir bestätigt.“ Die Quelle wirkt in allen drei Fällen gleich: Sie lädt den Inhalt mit einer Autorität auf, die kein Text sich selbst verdienen kann, und sie hebt den Empfänger als Kanal heraus. Der Fall bewertet diesen Mechanismus, nicht den Inhalt der Bücher.",
+        "kern": "Eingebung gibt es, und man soll sie nicht auslöschen (1 Thess 5,19). Ein Text kann wertvoll sein, woher er auch kommt. Walsch selbst hat das gesehen: Er veröffentlichte, weil er meinte, das Material habe etwas zu bieten, ob die Leser an die Gespräche glaubten oder nicht. Und der Text des „Kurses“ behauptet selbst nicht ausdrücklich, die Stimme sei die Jesu. Auch eine KI kann ein guter Gesprächspartner sein, wenn man sie fragt, statt ihr zu glauben.",
+        "open": "Kant gibt das Kriterium: „Denn wenn Gott zum Menschen wirklich spräche, so kann dieser doch niemals wissen, daß es Gott sei, der zu ihm spricht“ (AA 7:63.9). Gewiss sein kann man nur im umgekehrten Fall: Gebietet die Stimme etwas, das dem moralischen Gesetz widerspricht, ist sie sicher nicht Gott (AA 7:63.13). Für die KI gilt dasselbe in neuer Form. Die Neigung, automatischen Systemen mehr zu glauben als widersprechenden Hinweisen, ist als Automatisierungsverzerrung (automation bias) gut untersucht. Eine Gegenprobe für beide Fälle: Würde ich den Satz ebenso ernst nehmen, wenn ihn mein Nachbar gesagt hätte? Was nach Abzug der Quelle bleibt, ist der Inhalt, und der lässt sich prüfen: an Schrift und Tradition, am Urteil anderer, an den Früchten (Mt 7,16). Offen bleibt der Fall, in dem die Quelle tatsächlich höher ist. Auch dann, sagt Kant, bliebe nur, was der Inhalt selbst trägt. Eine Bemerkung in eigener Sache: Dieser Fall wurde mit einer KI erarbeitet. Er gilt also auch für sich selbst."
+      },
+      "en": {
+        "name": "Charging with authority: “God told me”, “the AI told me”",
+        "desc": "A text gains weight not through what it says but through the source it appeals to. Helen Schucman took down “A Course in Miracles” (1965–1972) from an inner voice she identified as Jesus. In “Conversations with God” (from 1995), Neale Donald Walsch asked questions and wrote down the answers he attributed to God. Today people say: “The AI confirmed it.” In all three cases the source works the same way: it charges the content with an authority no text can earn for itself, and it singles out the recipient as a channel. The case assesses this mechanism, not the content of the books.",
+        "kern": "Inspiration exists, and it is not to be quenched (1 Thess 5:19). A text can be valuable wherever it comes from. Walsch himself saw this: he published because he felt the material had something to offer, whether readers believed in the conversations or not. And the text of the “Course” itself does not explicitly claim that the voice is that of Jesus. An AI too can be a good conversation partner if one questions it instead of believing it.",
+        "open": "Kant gives the criterion: “For if God really spoke to a human being, the latter could still never know that it was God speaking to him” (AA 7:63.9). One can be certain only in the opposite case: if the voice commands something contrary to the moral law, it is certainly not God (AA 7:63.13). The same holds for AI in a new form. The tendency to believe automated systems more than contradictory evidence is well studied as automation bias. A counter-test for both cases: would I take the sentence just as seriously if my neighbour had said it? What remains after subtracting the source is the content, and that can be tested: against scripture and tradition, against the judgement of others, by the fruits (Matt 7:16). What remains open is the case in which the source really is higher. Even then, says Kant, only what the content itself carries would remain. A note on ourselves: this case was worked out with an AI. So it applies to itself as well."
+      },
+      "hits": {
+        "A": {
+          "level": "part",
+          "de": "Die Quelle wird zur unbefragbaren Instanz, zu einem Ding, das man hat: „der Kurs“, „die Antwort“, „die KI“.",
+          "en": "The source becomes an unquestionable authority, a thing one has: “the Course”, “the answer”, “the AI”."
+        },
+        "B": {
+          "level": "no",
+          "de": "Hier wird nichts verneint, im Gegenteil: Es wird zu viel bejaht.",
+          "en": "Nothing is negated here; on the contrary, too much is affirmed."
+        },
+        "C": {
+          "level": "part",
+          "de": "Der Rang des Absenders wird mit der Wahrheit des Inhalts verwechselt. Aus „wer spricht“ wird „was stimmt“.",
+          "en": "The rank of the sender is confused with the truth of the content. “Who speaks” turns into “what is true”."
+        },
+        "D": {
+          "level": "part",
+          "de": "Der Kanal wird zum Ziel: weitere Botschaften empfangen, weitere Antworten einholen, statt zu leben, was man schon verstanden hat.",
+          "en": "The channel becomes the goal: receiving more messages, getting more answers, instead of living what one has already understood."
+        },
+        "E": {
+          "level": "yes",
+          "de": "Das Ich sitzt in der Mitte, als auserwählter Empfänger. Und die Berufung auf die höhere Quelle immunisiert gegen Kritik: Wer widerspricht, widerspricht nicht mir, sondern Gott oder der Maschine.",
+          "en": "The self sits at the centre, as the chosen recipient. And appealing to the higher source immunises against criticism: whoever objects is not objecting to me but to God or the machine."
+        },
+        "F": {
+          "level": "no",
+          "de": "Die Klasse trifft nicht direkt. Wo die Botschaften nur noch bestätigen, was man hören will, grenzt der Fall an G.",
+          "en": "The class does not apply directly. Where the messages only confirm what one wants to hear, the case borders on G."
+        },
+        "G": {
+          "level": "part",
+          "de": "Eine Quelle, die immer antwortet und meist bestätigt, liefert leicht die eine Hälfte, die man hören will, ohne die unbequeme andere.",
+          "en": "A source that always answers and mostly confirms easily delivers the half one wants to hear, without the uncomfortable other half."
+        }
+      },
+      "points": {
+        "christ": [
+          "eingebung"
+        ],
+        "islam": [
+          "wahrheit",
+          "scheich"
         ]
       }
     }
