@@ -18,7 +18,7 @@
 // (dhammatalks.org); John of the Cross, Dark Night I,9 (ccel.org);
 // Hujwīrī on Junayd's sobriety and the later typology (Mojaddedi, BSOAS 2003).
 // Kant (Bonner Kant-Korpus, page and line true to the Akademie-Ausgabe):
-// AA 2:342, 3:108, 3:265, 5:294, 7:133, 8:145. Lindahl & Britton, JCS 26 (2019);
+// AA 2:342, 3:108, 3:265, 5:294, 7:63, 7:133, 8:145. Lindahl & Britton, JCS 26 (2019);
 // Lindahl et al., Frontiers in Psychology 11:1905 (2020); cheetahhouse.org.
 // Everything else is quoted from the maps themselves, which carry their sources.
 
@@ -292,6 +292,9 @@ export const PAIRS = [
       it('haerter', 'miss', 'Seit dieser Eingebung bin ich ungeduldiger und härter mit anderen, aber ich bin mir ganz sicher.', 'Since this inspiration I have become more impatient and harsher with others, but I am completely sure.',
         'Die Früchte sprechen dagegen, und die Gewissheit beweist nichts. An den Früchten erkennt man den Baum, nicht an der Sicherheit des Gärtners.',
         'The fruits speak against it, and the certainty proves nothing. A tree is known by its fruit, not by the gardener’s confidence.'),
+      it('ki', 'miss', 'Ich habe die KI gefragt, und sie hat bestätigt, dass meine Eingebung echt ist und ich eine besondere Aufgabe habe.', 'I asked the AI, and it confirmed that my inspiration is genuine and that I have a special task.',
+        'Hier wird eine ungeprüfte Quelle mit einer zweiten aufgeladen. Sprachmodelle neigen dazu, das Gesagte zu spiegeln und zu bestätigen, und Menschen neigen dazu, automatischen Systemen mehr zu glauben als widersprechenden Hinweisen. Eine Prüfung ist das nicht, sondern ein Echo mit technischer Autorität.',
+        'Here an untested source is charged with a second one. Language models tend to mirror and confirm what is said to them, and people tend to believe automated systems more than contradictory evidence. That is not testing but an echo with technical authority.'),
     ],
     crit: {
       q: L('Woran unterscheidest du beides?', 'How do you tell the two apart?'),
@@ -305,8 +308,8 @@ export const PAIRS = [
       ],
     },
     source: L(
-      'Paulus schreibt: Löscht den Geist nicht aus! Prüft alles und behaltet das Gute (1 Thess 5,19.21). Und Jesus sagt: An ihren Früchten werdet ihr sie erkennen (Mt 7,16). Beides gehört zusammen: Wer nur das Erste hört, folgt jeder Eingebung. Wer nur das Zweite hört, löscht sie aus. Kant warnt in der Anthropologie, das Ausspähen der eigenen inneren Geschichte führe zur „Kopfverwirrung vermeinter höherer Eingebungen“ (AA 7:133.19). Sein Prüfstein ist die zweite Maxime des Denkens: an der Stelle jedes andern denken (AA 5:294.16).',
-      'Paul writes: do not quench the Spirit! Test everything and hold fast to what is good (1 Thess 5:19, 21). And Jesus says: you will know them by their fruits (Matt 7:16). Both belong together: whoever hears only the first follows every inspiration; whoever hears only the second quenches it. Kant warns in the Anthropology that spying on one’s own inner history leads to “confusion of the head through supposed higher inspirations” (AA 7:133.19). His touchstone is the second maxim of thinking: to think from the standpoint of everyone else (AA 5:294.16).'),
+      'Paulus schreibt: Löscht den Geist nicht aus! Prüft alles und behaltet das Gute (1 Thess 5,19.21). Und Jesus sagt: An ihren Früchten werdet ihr sie erkennen (Mt 7,16). Beides gehört zusammen: Wer nur das Erste hört, folgt jeder Eingebung. Wer nur das Zweite hört, löscht sie aus. Kant warnt in der Anthropologie, das Ausspähen der eigenen inneren Geschichte führe zur „Kopfverwirrung vermeinter höherer Eingebungen“ (AA 7:133.19). Sein Prüfstein ist die zweite Maxime des Denkens: an der Stelle jedes andern denken (AA 5:294.16). Und grundsätzlich: Wenn Gott zum Menschen wirklich spräche, könnte dieser doch niemals wissen, dass es Gott ist, der zu ihm spricht (AA 7:63.9). Das gilt ebenso für jede andere Quelle, die man nicht prüfen kann, eine KI eingeschlossen.',
+      'Paul writes: do not quench the Spirit! Test everything and hold fast to what is good (1 Thess 5:19, 21). And Jesus says: you will know them by their fruits (Matt 7:16). Both belong together: whoever hears only the first follows every inspiration; whoever hears only the second quenches it. Kant warns in the Anthropology that spying on one’s own inner history leads to “confusion of the head through supposed higher inspirations” (AA 7:133.19). His touchstone is the second maxim of thinking: to think from the standpoint of everyone else (AA 5:294.16). And in principle: if God really spoke to a human being, the latter could still never know that it was God speaking to him (AA 7:63.9). The same holds for any other source one cannot test, an AI included.'),
   },
   {
     id: 'fana', kind: 'innen', map: 'islam', entry: 'angekommen',
