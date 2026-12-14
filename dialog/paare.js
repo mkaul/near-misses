@@ -9,9 +9,17 @@
 //   right / half per sentence; answer = the intended answer to
 //   "same movement?" (gleich | worte | teils).
 //
+// kind 'schutz': a protective pair. Same shape as 'innen', but the question is
+//   not "near miss or genuine" but "does this need support?", because progress
+//   and pathology are not mutually exclusive (Lindahl et al. 2020). Has its own
+//   labels, several linked entries and a final node with where to get help.
+//
 // Sources checked before entering: Ud 1.10, MN 21, AN 2.19, MN 36
 // (dhammatalks.org); John of the Cross, Dark Night I,9 (ccel.org);
 // Hujwīrī on Junayd's sobriety and the later typology (Mojaddedi, BSOAS 2003).
+// Kant (Bonner Kant-Korpus, page and line true to the Akademie-Ausgabe):
+// AA 2:342, 3:108, 3:265, 5:294, 7:133, 8:145. Lindahl & Britton, JCS 26 (2019);
+// Lindahl et al., Frontiers in Psychology 11:1905 (2020); cheetahhouse.org.
 // Everything else is quoted from the maps themselves, which carry their sources.
 
 const L = (de, en) => ({ de, en });
@@ -52,8 +60,8 @@ export const PAIRS = [
       ],
     },
     source: L(
-      'Der Buddha zu Bāhiya: Im Gesehenen soll nur das Gesehene sein, im Gehörten nur das Gehörte, im Empfundenen nur das Empfundene, im Erkannten nur das Erkannte. Wenn es dann kein Du in Bezug darauf gibt, bist du weder hier noch dort noch dazwischen (Ud 1.10). Der Zeuge hat ein Hier. Bei Bāhiya fällt auch das Hier weg.',
-      'The Buddha to Bāhiya: in the seen there should be only the seen, in the heard only the heard, in the sensed only the sensed, in the cognised only the cognised. When there is then no you in connection with that, you are neither here nor yonder nor between the two (Ud 1.10). The witness has a here. With Bāhiya the here falls away too.'),
+      'Der Buddha zu Bāhiya: Im Gesehenen soll nur das Gesehene sein, im Gehörten nur das Gehörte, im Empfundenen nur das Empfundene, im Erkannten nur das Erkannte. Wenn es dann kein Du in Bezug darauf gibt, bist du weder hier noch dort noch dazwischen (Ud 1.10). Der Zeuge hat ein Hier. Bei Bāhiya fällt auch das Hier weg. Kant kommt von anderer Seite zum selben Punkt: Das „Ich denke“ muss alle meine Vorstellungen begleiten können (AA 3:108.19), aber es ist eine für sich leere Vorstellung, eine Form, kein Ding und kein Ort (AA 3:265.15). Der Zeuge macht aus dieser Form einen Standort.',
+      'The Buddha to Bāhiya: in the seen there should be only the seen, in the heard only the heard, in the sensed only the sensed, in the cognised only the cognised. When there is then no you in connection with that, you are neither here nor yonder nor between the two (Ud 1.10). The witness has a here. With Bāhiya the here falls away too. Kant reaches the same point from another side: the “I think” must be able to accompany all my representations (AA 3:108.19), but it is a representation empty in itself, a form, not a thing and not a place (AA 3:265.15). The witness turns this form into a standpoint.'),
   },
   {
     id: 'einverstanden', kind: 'innen', map: 'buddha', entry: 'einverstanden',
@@ -157,8 +165,8 @@ export const PAIRS = [
       ],
     },
     source: L(
-      'Die Karte hält fest: Vieles geschieht tatsächlich ohne einen kleinen Chef im Kopf. Aber auch ohne Chef im Kopf wird weiter entschieden, versprochen und verletzt. Ein Satz über das Ich entbindet nicht von dem, was getan wurde.',
-      'The map states: much really does happen without a little boss in the head. But even without a boss in the head, decisions are made, promises given and people hurt. A statement about the self does not release one from what was done.'),
+      'Die Karte hält fest: Vieles geschieht tatsächlich ohne einen kleinen Chef im Kopf. Aber auch ohne Chef im Kopf wird weiter entschieden, versprochen und verletzt. Ein Satz über das Ich entbindet nicht von dem, was getan wurde. Kant würde ergänzen: Auch wer „da ist niemand“ sagt, urteilt, und das „Ich denke“ begleitet den Satz (AA 3:108.19). Verantwortung hängt nicht an einem Chef im Kopf, sondern am Urteilen und Handeln, das weitergeht.',
+      'The map states: much really does happen without a little boss in the head. But even without a boss in the head, decisions are made, promises given and people hurt. A statement about the self does not release one from what was done. Kant would add: whoever says “there is no one here” is judging, and the “I think” accompanies the sentence (AA 3:108.19). Responsibility does not depend on a boss in the head but on the judging and acting that go on.'),
   },
   {
     id: 'taub', kind: 'innen', map: 'nonduality', entry: 'taub',
@@ -297,8 +305,8 @@ export const PAIRS = [
       ],
     },
     source: L(
-      'Paulus schreibt: Löscht den Geist nicht aus! Prüft alles und behaltet das Gute (1 Thess 5,19.21). Und Jesus sagt: An ihren Früchten werdet ihr sie erkennen (Mt 7,16). Beides gehört zusammen: Wer nur das Erste hört, folgt jeder Eingebung. Wer nur das Zweite hört, löscht sie aus.',
-      'Paul writes: do not quench the Spirit! Test everything and hold fast to what is good (1 Thess 5:19, 21). And Jesus says: you will know them by their fruits (Matt 7:16). Both belong together: whoever hears only the first follows every inspiration; whoever hears only the second quenches it.'),
+      'Paulus schreibt: Löscht den Geist nicht aus! Prüft alles und behaltet das Gute (1 Thess 5,19.21). Und Jesus sagt: An ihren Früchten werdet ihr sie erkennen (Mt 7,16). Beides gehört zusammen: Wer nur das Erste hört, folgt jeder Eingebung. Wer nur das Zweite hört, löscht sie aus. Kant warnt in der Anthropologie, das Ausspähen der eigenen inneren Geschichte führe zur „Kopfverwirrung vermeinter höherer Eingebungen“ (AA 7:133.19). Sein Prüfstein ist die zweite Maxime des Denkens: an der Stelle jedes andern denken (AA 5:294.16).',
+      'Paul writes: do not quench the Spirit! Test everything and hold fast to what is good (1 Thess 5:19, 21). And Jesus says: you will know them by their fruits (Matt 7:16). Both belong together: whoever hears only the first follows every inspiration; whoever hears only the second quenches it. Kant warns in the Anthropology that spying on one’s own inner history leads to “confusion of the head through supposed higher inspirations” (AA 7:133.19). His touchstone is the second maxim of thinking: to think from the standpoint of everyone else (AA 5:294.16).'),
   },
   {
     id: 'fana', kind: 'innen', map: 'islam', entry: 'angekommen',
@@ -336,6 +344,57 @@ export const PAIRS = [
       'Hujwīrī reports that Junayd and his followers prefer sobriety (ṣaḥw) to intoxication (sukr), unlike the followers of Bāyazīd. Research shows, however, that this sharp opposition of the two men is partly a later typology of the manuals. In substance, what the map states remains: passing away is followed by abiding, and whoever does not find the world again after the intoxication has half a path.'),
   },
 
+  // ── protective pair ───────────────────────────────────────────────────────
+  {
+    id: 'depersonalisation', kind: 'schutz',
+    title: L('Depersonalisation oder Nicht-Selbst?', 'Depersonalisation or not-self?'),
+    links: [['buddha', 'depers'], ['nonduality', 'taub'], ['buddha', 'zeuge']],
+    labels: {
+      miss: L('Warnzeichen: Unterstützung holen', 'Warning sign: get support'),
+      real: L('Kann zum Weg gehören', 'Can belong to the path'),
+    },
+    intro: L(
+      'Meditation kann das Selbsterleben verändern. Die Forschung von Lindahl und Britton unterscheidet sechs solche Veränderungen: im erzählten Selbst, im Gefühl, dass Gedanken und Körper mir gehören, im Gefühl, Urheber meines Tuns zu sein, in der Verkörperung, in den Grenzen zwischen mir und der Welt und im Grundgefühl, überhaupt ein Selbst zu sein. Manche Meditierende erleben das als Einsicht in Nicht-Selbst, andere als Depersonalisation, und manche beides nacheinander.\n\nDiese Übung stellt nicht die Frage „Fortschritt oder Krankheit?“. Beides schließt sich nicht aus. Sie fragt: Woran erkenne ich, dass ich Unterstützung brauche? Sie ersetzt keine ärztliche oder psychotherapeutische Abklärung.',
+      'Meditation can change the sense of self. Research by Lindahl and Britton distinguishes six such changes: in the narrative self, in the sense that thoughts and body belong to me, in the sense of being the author of my actions, in embodiment, in the boundaries between me and the world, and in the basic sense of being a self at all. Some meditators experience this as insight into not-self, others as depersonalisation, and some both, one after the other.\n\nThis exercise does not ask “progress or illness?”. The two do not exclude each other. It asks: how do I recognise that I need support? It does not replace a medical or psychotherapeutic assessment.'),
+    items: [
+      it('glas', 'miss', 'Seit dem Retreat fühlt sich alles unwirklich an, wie hinter Glas. Ich kann es nicht abstellen, es macht mir Angst, und ich schlafe kaum.', 'Since the retreat everything has felt unreal, as if behind glass. I cannot switch it off, it frightens me, and I hardly sleep.',
+        'Hier treffen mehrere Kriterien zusammen, die in der Forschung für Unterstützung sprechen: kein Einfluss mehr auf das Erleben, Angst, Beeinträchtigung des Alltags. Ob es zugleich eine Stufe des Weges ist, ändert daran nichts.',
+        'Several criteria that research names as calling for support come together here: no more control over the experience, fear, impairment of daily life. Whether it is also a stage of the path changes nothing about that.'),
+      it('besitzen', 'real', 'Gedanken kommen und gehen, ohne dass ich sie besitze. Ich kann darüber sprechen, arbeiten, und wenn ich will, bin ich ganz in meinem Alltag.', 'Thoughts come and go without my owning them. I can talk about it, work, and when I want to, I am fully in my everyday life.',
+        'Die Kriterien, die für Unterstützung sprechen, fehlen hier: Das Erleben ist steuerbar, der Alltag geht weiter, und ein kritischer Blick auf das eigene Erleben ist da. Ein Beweis für Einsicht ist das nicht, aber kein Warnzeichen.',
+        'The criteria that call for support are absent here: the experience can be modulated, daily life goes on, and a critical look at one’s own experience is there. That is no proof of insight, but no warning sign either.'),
+      it('satz', 'open', '„Ich habe kein Ich-Gefühl mehr.“', '“I no longer have a sense of self.”',
+        'Der Satz allein entscheidet nichts. Er kann beides beschreiben. Entscheidend sind die Umstände: Steuerbarkeit, Leid, Dauer, Alltag, Vorgeschichte und ob man noch kritisch darauf schauen kann.',
+        'The sentence alone decides nothing. It can describe either. What decides are the circumstances: control, distress, duration, daily life, history, and whether one can still look at it critically.'),
+      it('lehrer', 'miss', 'Mein Lehrer sagt, das sei die Einsicht in Nicht-Selbst und ich solle weiterüben. Aber seit Monaten schaffe ich meine Arbeit nicht mehr.', 'My teacher says this is insight into not-self and I should keep practising. But for months I have not managed my work.',
+        'Das ist der Kern der Forschung: Auch eine erwartete Stufe des Weges kann Unterstützung brauchen. Monatelange Beeinträchtigung ist ein Kriterium für sich, ganz gleich, wie die Erfahrung gedeutet wird.',
+        'This is the core of the research: even an expected stage of the path can need support. Months of impairment are a criterion in themselves, however the experience is interpreted.'),
+      it('figur', 'miss', 'Ich sehe mich von außen wie eine Figur in einem Traum, und ich bin sicher, dass das die Wahrheit über das Selbst ist.', 'I see myself from outside like a character in a dream, and I am certain that this is the truth about the self.',
+        'Zwei Dinge fallen auf. Wer sich von außen sieht, hat noch einen Standort, den Beobachter. Und die Gewissheit lässt keinen kritischen Blick mehr zu. Die Forschung nennt die erhaltene kritische Haltung gegenüber dem eigenen Erleben als eigenes Kriterium.',
+        'Two things stand out. Whoever sees themselves from outside still has a standpoint, the observer. And the certainty leaves no room for a critical look. Research names a preserved critical attitude towards one’s own experience as a criterion of its own.'),
+    ],
+    crit: {
+      q: L('Was entscheidet, ob du Unterstützung suchen solltest?', 'What decides whether you should look for support?'),
+      options: [
+        c('texte', false, 'Ob die Erfahrung in den Lehrtexten als Stufe beschrieben ist.', 'Whether the experience is described as a stage in the teachings.',
+          'Auch beschriebene Stufen können Unterstützung brauchen. Fortschritt und Pathologie schließen sich nach der Forschung nicht aus.', 'Described stages can need support too. According to research, progress and pathology do not exclude each other.'),
+        c('kriterien', true, 'Leid, Kontrollverlust, Dauer, Beeinträchtigung im Alltag, die eigene Vorgeschichte und ob ich noch kritisch auf mein Erleben schauen kann, ganz gleich, ob es als Fortschritt gilt.', 'Distress, loss of control, duration, impairment of daily life, one’s own history, and whether I can still look critically at my experience, whether or not it counts as progress.',
+          'Genau das. Diese Kriterien stammen aus Gesprächen mit Lehrerinnen und Meditierenden, von denen manche auch Kliniker waren.', 'Exactly. These criteria come from interviews with teachers and meditators, some of whom were also clinicians.'),
+        c('lehrer', false, 'Ob mein Lehrer es für Fortschritt hält.', 'Whether my teacher considers it progress.',
+          'Auch ein guter Lehrer kann Fortschritt richtig erkennen und trotzdem übersehen, dass Hilfe nötig ist. Die Forschung nennt auch die Fähigkeiten und Möglichkeiten des Lehrers als Kriterium.', 'Even a good teacher can rightly recognise progress and still overlook that help is needed. Research also names the teacher’s skills and resources as a criterion.'),
+      ],
+    },
+    source: L(
+      'Lindahl und Britton fanden, dass Veränderungen im Grundgefühl, überhaupt ein Selbst zu sein, am häufigsten belastend (64 %) und beeinträchtigend (50 %) waren. Sie setzen die Einsicht in Nicht-Selbst nicht mit Depersonalisation gleich, betonen aber, dass beide sich überschneiden können, besonders beim Verlust des Urhebergefühls und des Grundgefühls. Ein abgeschwächtes Selbst sei, auch wenn es angestrebt wird, kein Allheilmittel (Journal of Consciousness Studies 26, 2019).\n\nEine Folgestudie sammelte die Kriterien, nach denen Lehrerinnen und Meditierende über Unterstützung entscheiden: Steuerbarkeit, kritische Haltung, Leid, Dauer, Beeinträchtigung, Vorgeschichte, Umstände des Beginns, Wirkung danach und die Möglichkeiten des Lehrers. Fortschritt und Pathologie schließen sich dort nicht aus. Das DSM-5 betrachtet willentlich in der Meditation herbeigeführte Depersonalisation nicht als Störung, außer wenn man die Kontrolle darüber verliert und Angst und Abneigung gegen die Übung entwickelt (Frontiers in Psychology 11, 2020).\n\nKant hilft bei der Frage, was hier eigentlich verloren geht. Das „Ich denke“, das alle Vorstellungen begleiten können muss (AA 3:108.19), bleibt: Wer sagt „ich fühle mich unwirklich“, urteilt noch. Was in der Depersonalisation zerfällt, ist das erlebte Selbst. Der Dünkel „ich bin“, den die buddhistische Lehre für tilgbar hält (SN 22.89), ist noch etwas Drittes, und eine Depersonalisation tilgt ihn nicht.',
+      'Lindahl and Britton found that changes in the basic sense of being a self at all were most often distressing (64%) and impairing (50%). They do not equate insight into not-self with depersonalisation, but stress that the two can overlap, especially in the loss of agency and of the basic sense of self. An attenuated self, even when it is aimed at, is no panacea (Journal of Consciousness Studies 26, 2019).\n\nA follow-up study collected the criteria by which teachers and meditators decide about support: control, critical attitude, distress, duration, impairment, history, circumstances of onset, impact afterwards, and the teacher’s resources. Progress and pathology do not exclude each other there. The DSM-5 does not regard depersonalisation voluntarily induced in meditation as a disorder, unless one loses control over it and develops fear and aversion towards the practice (Frontiers in Psychology 11, 2020).\n\nKant helps with the question of what is actually lost here. The “I think” that must be able to accompany all representations (AA 3:108.19) remains: whoever says “I feel unreal” is still judging. What falls apart in depersonalisation is the experienced self. The conceit “I am”, which Buddhist teaching holds to be eradicable (SN 22.89), is something third, and depersonalisation does not eradicate it.'),
+    help: L(
+      'Wenn du so etwas erlebst und es dich belastet, lange anhält oder deinen Alltag beeinträchtigt: Übe nicht allein im Stillen weiter. Sprich mit einer Ärztin oder einem Psychotherapeuten, und sag dazu, dass es mit Meditation zusammenhängt. Sprich auch mit einer erfahrenen Lehrerin.\n\nCheetah House ist eine gemeinnützige Organisation, gegründet von Willoughby Britton. Sie bietet forschungsgestützte Informationen über Schwierigkeiten mit Meditation, Einzelberatung und Selbsthilfegruppen, auf Englisch: [cheetahhouse.org](https://www.cheetahhouse.org).\n\nWenn Gedanken dazukommen, dir das Leben zu nehmen, hol sofort Hilfe: in Deutschland die Telefonseelsorge unter 0800 111 0 111 oder 0800 111 0 222, im Notfall 112.',
+      'If you experience something like this and it distresses you, lasts long or impairs your daily life: do not keep practising alone in silence. Talk to a doctor or psychotherapist, and tell them it is connected with meditation. Talk to an experienced teacher too.\n\nCheetah House is a non-profit founded by Willoughby Britton. It offers research-based information about meditation-related difficulties, individual consultations and support groups, in English: [cheetahhouse.org](https://www.cheetahhouse.org).\n\nIf thoughts of ending your life come up, get help immediately: contact your local emergency number or a crisis line.'),
+    end: L(
+      'Nicht-Selbst und Depersonalisation können sich ähneln und sogar ineinander übergehen. Darum hilft hier kein Etikett, sondern ein Blick auf die Folgen: Kann ich steuern, ist der Alltag da, kann ich noch kritisch auf mein Erleben schauen, und bin ich den Menschen zugewandt?',
+      'Not-self and depersonalisation can resemble each other and even pass into each other. That is why no label helps here, only a look at the consequences: can I modulate it, is daily life there, can I still look critically at my experience, and am I turned towards people?'),
+  },
+
   // ── across the traditions ─────────────────────────────────────────────────
   {
     id: 'ichbin', kind: 'quer', answer: 'teils',
@@ -350,8 +409,8 @@ export const PAIRS = [
     ],
     sentences: [
       { map: 'buddha', entry: 'glas', right: 'ding',
-        fb: L('Die Karte führt diesen Satz in Klasse A, Verdinglichung. Aus „keine Grenze gefunden“ wird ein großes Bewusstsein, das man ist. Hier eignet sich nicht das Ich etwas an, sondern es macht ein Ding aus dem Grenzenlosen.',
-          'The map places this sentence in class A, reification. “No boundary found” turns into a great consciousness one is. Here the self does not appropriate something; it makes a thing of the boundless.') },
+        fb: L('Die Karte führt diesen Satz in Klasse A, Verdinglichung. Aus „keine Grenze gefunden“ wird ein großes Bewusstsein, das man ist. Hier eignet sich nicht das Ich etwas an, sondern es macht ein Ding aus dem Grenzenlosen. Kant hat diesen Schluss als Paralogismus beschrieben: Aus dem leeren Ich, das alle Begriffe begleitet, wird eine denkende Substanz (AA 3:265.15).',
+          'The map places this sentence in class A, reification. “No boundary found” turns into a great consciousness one is. Here the self does not appropriate something; it makes a thing of the boundless. Kant described this inference as a paralogism: the empty I that accompanies all concepts becomes a thinking substance (AA 3:265.15).') },
       { map: 'buddha', entry: 'inflation', right: 'aneignung',
         fb: L('Klasse E: Das Ich, das den Satz ausspricht, ist genau das Ich, um das es geht. Im Kanon heißt das der Dünkel „ich bin“ (asmimāna).',
           'Class E: the self that speaks the sentence is exactly the self in question. In the canon this is the conceit “I am” (asmimāna).') },

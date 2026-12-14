@@ -9,6 +9,7 @@ import { buildCaseDialog, comparison, differing, counterReading, touchedEntries,
 import { buildDiagnosis, profile } from './diagnose.js';
 import { buildPairDialog, pairResult, MAP_NAMES } from './unterscheidung.js';
 import { PAIRS } from './paare.js';
+import { splitKant } from './kant.js';
 
 // Maps with hand-written probes for the self-examination (dialog/proben-<id>.js).
 const PROBE_MAPS = ['buddha', 'christ', 'islam', 'nonduality'];
@@ -42,6 +43,7 @@ const T = {
     restartQ: 'Diese Übung neu beginnen? Deine bisherigen Antworten zu diesem Fall und dieser Karte werden gelöscht.',
     pairsH: 'Unterscheiden', pairsSub: 'Ausgewählte Paare, an denen sich die Karten schärfen: der Near Miss gegen das Echte, das er nachahmt, und dieselbe Formulierung auf mehreren Karten.',
     innenH: 'Near Miss oder das Echte?', querH: 'Quer durch die Karten: dieselbe Bewegung?', pairLbl: 'Unterscheiden', acrossLbl: 'quer durch die Karten',
+    schutzH: 'Zum Schutz: Fortschritt oder Warnzeichen?', schutzLbl: 'zum Schutz',
     pv: { right: 'Getroffen', partial: 'Halb', miss: 'Daneben', open: 'Notiert' },
     pairResH: 'Deine Antworten', pairMaps: 'Auf den Karten ansehen', otherPairs: 'Weitere Paare', restartPairQ: 'Dieses Paar neu beginnen? Deine Antworten werden gelöscht.',
     visit: n => `Du bist zum ${n}. Mal hier.`, previous: 'zuletzt gewählt', caseLbl: 'Fall', with: 'Karte',
@@ -75,6 +77,7 @@ const T = {
     restartQ: 'Start this exercise again? Your answers for this case and map so far will be deleted.',
     pairsH: 'Telling apart', pairsSub: 'Selected pairs on which the maps sharpen: the near miss against the genuine thing it imitates, and the same wording on several maps.',
     innenH: 'Near miss or the genuine thing?', querH: 'Across the maps: the same movement?', pairLbl: 'Telling apart', acrossLbl: 'across the maps',
+    schutzH: 'For protection: progress or warning sign?', schutzLbl: 'for protection',
     pv: { right: 'Spot on', partial: 'Halfway', miss: 'Missed', open: 'Noted' },
     pairResH: 'Your answers', pairMaps: 'See them on the maps', otherPairs: 'More pairs', restartPairQ: 'Start this pair again? Your answers will be deleted.',
     visit: n => `This is your visit no. ${n} here.`, previous: 'chosen last time', caseLbl: 'Case', with: 'Map',
@@ -105,9 +108,12 @@ function h(tag, attrs = {}, ...kids) {
   for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid);
   return el;
 }
+// Plain text with Kant references (AA Band:Seite.Zeile) linked to Kant Atlas.
+const withKant = text => splitKant(text).map(p => (typeof p === 'string' ? p
+  : h('a', { href: p.href, target: '_blank', rel: 'noopener', title: 'Kant Atlas' }, p.text)));
 function inline(tokens) {
   return tokens.map(t => (t.type === 'link' ? h('a', { href: t.href, target: '_blank', rel: 'noopener' }, t.text)
-    : t.type === 'em' ? h('i', {}, t.text) : t.type === 'strong' ? h('strong', {}, t.text) : t.text));
+    : t.type === 'em' ? h('i', {}, t.text) : t.type === 'strong' ? h('strong', {}, t.text) : withKant(t.text)));
 }
 const rich = (text, lang) => parseRich(text, lang).map(p => h('p', {}, ...inline(p)));
 const richInline = (text, lang) => h('span', {}, ...parseRich(text, lang).flatMap((p, i) => (i ? [' ', ...inline(p)] : inline(p))));
@@ -167,7 +173,7 @@ function renderList() {
           n[lang], get(diagKey(id)) ? h('small', {}, `· ${t.resume}`) : null)))),
     h('h2', {}, t.pairsH),
     h('p', { class: 'sub' }, t.pairsSub),
-    ...[['innen', t.innenH], ['quer', t.querH]].map(([kind, head]) => h('section', { class: 'pairs' },
+    ...[['schutz', t.schutzH], ['innen', t.innenH], ['quer', t.querH]].map(([kind, head]) => h('section', { class: 'pairs' },
       h('h3', {}, head),
       h('div', { class: 'pair-list' }, ...PAIRS.filter(p => p.kind === kind).map(p => {
         let title, sub;
@@ -178,7 +184,7 @@ function renderList() {
             sub = pick(MAP_NAMES[p.map], lang);
           } else {
             title = pick(p.title, lang);
-            sub = [...new Set(p.sentences.map(x => pick(MAP_NAMES[x.map], lang)))].join(' · ');
+            sub = [...new Set((p.sentences || p.links.map(([m]) => ({ map: m }))).map(x => pick(MAP_NAMES[x.map], lang)))].join(' · ');
           }
         } catch { return null; }
         return h('a', { class: 'pair-link', 'data-map': kind === 'innen' ? p.map : null, href: `dialog.html?paar=${p.id}&lang=${lang}` },
@@ -298,7 +304,7 @@ function renderDialog() {
   const diag = ctx.mode === 'diag';
   const pairMode = ctx.mode === 'pair';
   const eyebrow = pairMode
-    ? `${t.pairLbl} · ${ctx.pair.kind === 'innen' ? pick(MAP_NAMES[ctx.pair.map], lang) : t.acrossLbl}`
+    ? `${t.pairLbl} · ${ctx.pair.kind === 'innen' ? pick(MAP_NAMES[ctx.pair.map], lang) : ctx.pair.kind === 'schutz' ? t.schutzLbl : t.acrossLbl}`
     : diag
     ? `${t.selfLbl} · ${t.with}: ${ctx.meta.name[lang]}`
     : `${t.caseLbl}: ${pick({ de: ctx.theCase.de?.name, en: ctx.theCase.en?.name || ctx.theCase.de?.name }, lang)} · ${t.with}: ${ctx.meta.name[lang]}`;
@@ -558,7 +564,8 @@ function renderPairEnd() {
   });
   const links = d.entries.map(e => h('li', {}, h('a', { href: `map-${e.map}.html?lang=${lang}#${e.id}` },
     `${pick(MAP_NAMES[e.map], lang)} · ${e.k} · ${pick(e.label, lang)}`)));
-  const others = PAIRS.filter(p => p.id !== ctx.pair.id && p.kind === ctx.pair.kind).slice(0, 4);
+  const sameKind = PAIRS.filter(p => p.id !== ctx.pair.id && p.kind === ctx.pair.kind);
+  const others = (sameKind.length ? sameKind : PAIRS.filter(p => p.kind === 'innen')).slice(0, 4);
   return [
     h('section', { class: 'card' }, h('h2', {}, t.pairResH), h('ul', { class: 'pres-list' }, ...rows)),
     h('section', { class: 'card' }, h('h2', {}, t.pairMaps), h('ul', { class: 'entries' }, ...links)),

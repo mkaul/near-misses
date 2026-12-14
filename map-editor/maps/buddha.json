@@ -1,8 +1,8 @@
 {
   "format": "landkarte/1",
   "id": "buddha",
-  "version": 3,
-  "modified": "2026-12-08",
+  "version": 4,
+  "modified": "2026-12-14",
   "langs": [
     "de",
     "en"
@@ -1821,6 +1821,11 @@
         "lang": "en",
         "pattern": "Tania Singer and Olga Klimecki",
         "url": "https://en.wikipedia.org/w/index.php?search=Tania%20Singer&go=Go"
+      },
+      {
+        "lang": "*",
+        "pattern": "(?<![\\p{L}\\d])AA (\\d{1,2}):(\\d{1,4})(?:\\.(\\d{1,3}))?(?![\\p{L}\\d])",
+        "url": "https://kantatlas.com/{1}:{2}[.{3}]"
       }
     ]
   }

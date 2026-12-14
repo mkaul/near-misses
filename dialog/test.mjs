@@ -204,14 +204,19 @@ const { PAIRS } = await import('./paare.js');
 await test('Paare: Auswahl und Daten vollständig', async () => {
   assert.equal(PAIRS.filter(p => p.kind === 'innen').length, 9);
   assert.equal(PAIRS.filter(p => p.kind === 'quer').length, 4);
+  assert.equal(PAIRS.filter(p => p.kind === 'schutz').length, 1);
   assert.equal(new Set(PAIRS.map(p => p.id)).size, PAIRS.length, 'ids eindeutig');
   for (const p of PAIRS) {
-    if (p.kind === 'innen') {
-      assert.ok(maps[p.map].entries.some(e => e.id === p.entry), `${p.id}: Eintrag fehlt`);
+    if (p.kind === 'innen' || p.kind === 'schutz') {
+      if (p.kind === 'innen') assert.ok(maps[p.map].entries.some(e => e.id === p.entry), `${p.id}: Eintrag fehlt`);
+      else {
+        for (const [m, id] of p.links) assert.ok(maps[m].entries.some(e => e.id === id), `${p.id}: ${m}#${id} fehlt`);
+        for (const x of [p.title, p.labels.miss, p.labels.real, p.help, p.end]) assert.ok(x.de && x.en, `${p.id}: de/en`);
+      }
       const is = p.items.map(i => i.is);
       assert.ok(is.includes('miss') && is.includes('real') && is.includes('open'), `${p.id}: miss, real und open nötig`);
       assert.equal(p.crit.options.filter(o => o.right).length, 1, `${p.id}: genau ein Kriterium`);
-      for (const x of [p.real, p.intro, p.source, p.crit.q, ...p.items.map(i => i.fb), ...p.crit.options.map(o => o.fb)]) assert.ok(x.de && x.en, `${p.id}: de/en`);
+      for (const x of [p.real || p.title, p.intro, p.source, p.crit.q, ...p.items.map(i => i.fb), ...p.crit.options.map(o => o.fb)]) assert.ok(x.de && x.en, `${p.id}: de/en`);
       assert.ok(p.items.every(i => i.de && i.en));
     } else {
       assert.ok(SAME.some(o => o.id === p.answer), `${p.id}: answer`);
@@ -270,6 +275,57 @@ await test('Paar quer: Schlussfrage spiegelt die erste Antwort', async () => {
   assert.ok(z.lead.includes(SAME.find(o => o.id === 'gleich').de));
   assert.equal(pairResult(d, state).find(r => r.id === 'zweit').verdict, 'right');
   assert.equal(d.entries.length, 5);
+});
+
+await test('Schutzpaar: jeder Weg führt über die Hilfe-Seite, Links auf beide Karten', async () => {
+  const p = PAIRS.find(x => x.kind === 'schutz');
+  const d = buildPairDialog(p, maps);
+  for (let seed = 1; seed <= 60; seed++) {
+    const r = rng(seed);
+    const { seen } = walk(d, v => v.options[Math.floor(r() * v.options.length)].id);
+    assert.ok(seen.some(v => v.id === 'hilfe'), 'Hilfe-Seite fehlt in einem Lauf');
+  }
+  assert.deepEqual([...new Set(d.entries.map(e => e.map))].sort(), ['buddha', 'nonduality']);
+  assert.match(d.nodes.hilfe.text.de, /cheetahhouse\.org/);
+  assert.match(d.nodes.hilfe.text.de, /0800 111 0 111/);
+});
+
+await test('Fall „Selbstdenken“: Kants drei Maximen, gültige Punkte, Fallübung auf allen Karten', async () => {
+  const c = faelle.cases.find(x => x.id === 'selbstdenken');
+  assert.ok(c, 'Fall fehlt');
+  assert.match(c.de.open, /An der Stelle jedes andern denken/);
+  assert.match(c.de.open, /AA 5:294/);
+  for (const [m, ids] of Object.entries(c.points)) for (const id of ids) assert.ok(maps[m].entries.some(e => e.id === id), `${m}#${id}`);
+  assert.equal(c.hits.G.level, 'yes');
+});
+
+// ── Kant Atlas ──────────────────────────────────────────────────────────────
+const { splitKant, kantURL } = await import('./kant.js');
+
+await test('Kant-Verweise: Format AA Band:Seite.Zeile wird zu Kant Atlas', async () => {
+  assert.equal(kantURL('8', '134', '27'), 'https://kantatlas.com/8:134.27');
+  const parts = splitKant('Kant (AA 3:108.19) und AA 5:294.16. Nicht: BAA 3:1, AA 3:108x');
+  const links = parts.filter(x => typeof x !== 'string');
+  assert.deepEqual(links.map(l => l.href), ['https://kantatlas.com/3:108.19', 'https://kantatlas.com/5:294.16']);
+  assert.equal(parts.map(x => (typeof x === 'string' ? x : x.text)).join(''), 'Kant (AA 3:108.19) und AA 5:294.16. Nicht: BAA 3:1, AA 3:108x');
+});
+
+await test('Kant-Verweise in Paaren und Fällen haben alle eine Zeilennummer', async () => {
+  const texts = [JSON.stringify(PAIRS), JSON.stringify(faelle)];
+  for (const p of PAIRS) texts.push(JSON.stringify(buildPairDialog(p, maps).nodes));
+  const refs = texts.flatMap(t => [...t.matchAll(/AA \d+:\d+(\.\d+)?/g)]);
+  assert.ok(refs.length > 10);
+  assert.deepEqual(refs.filter(m => !m[1]).map(m => m[0]), []);
+});
+
+await test('Kartendateien: Verlinkungsregel für Kant Atlas', async () => {
+  for (const m of index) {
+    const rule = maps[m.id].linking.rules.find(r => r.url.startsWith('https://kantatlas.com/'));
+    assert.ok(rule, `${m.id}: Regel fehlt`);
+    const rx = new RegExp(rule.pattern, 'gu');
+    const hit = rx.exec('siehe AA 7:133.19.');
+    assert.deepEqual([hit[1], hit[2], hit[3]], ['7', '133', '19']);
+  }
 });
 
 console.log(`\n${passed}/${passed + failed} bestanden.`);
