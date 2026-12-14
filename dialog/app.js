@@ -9,6 +9,7 @@ import { buildCaseDialog, comparison, differing, counterReading, touchedEntries,
 import { buildDiagnosis, profile } from './diagnose.js';
 import { buildPairDialog, pairResult, MAP_NAMES } from './unterscheidung.js';
 import { PAIRS } from './paare.js';
+import { splitKant } from './kant.js';
 
 // Maps with hand-written probes for the self-examination (dialog/proben-<id>.js).
 const PROBE_MAPS = ['buddha', 'christ', 'islam', 'nonduality'];
@@ -107,9 +108,12 @@ function h(tag, attrs = {}, ...kids) {
   for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid);
   return el;
 }
+// Plain text with Kant references (AA Band:Seite.Zeile) linked to Kant Atlas.
+const withKant = text => splitKant(text).map(p => (typeof p === 'string' ? p
+  : h('a', { href: p.href, target: '_blank', rel: 'noopener', title: 'Kant Atlas' }, p.text)));
 function inline(tokens) {
   return tokens.map(t => (t.type === 'link' ? h('a', { href: t.href, target: '_blank', rel: 'noopener' }, t.text)
-    : t.type === 'em' ? h('i', {}, t.text) : t.type === 'strong' ? h('strong', {}, t.text) : t.text));
+    : t.type === 'em' ? h('i', {}, t.text) : t.type === 'strong' ? h('strong', {}, t.text) : withKant(t.text)));
 }
 const rich = (text, lang) => parseRich(text, lang).map(p => h('p', {}, ...inline(p)));
 const richInline = (text, lang) => h('span', {}, ...parseRich(text, lang).flatMap((p, i) => (i ? [' ', ...inline(p)] : inline(p))));

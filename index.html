@@ -510,17 +510,21 @@ fetch("manifest.webmanifest").then(function(r){return r.json()}).then(function(m
   var data=null,list=document.getElementById("case-list");
   function e(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n}
   function strip(s){var d=document.createElement("div");d.innerHTML=s||"";return d.textContent}
+  /* Kant references "AA Band:Seite.Zeile" link to Kant Atlas (same pattern as dialog/kant.js). */
+  function kantText(el,s){var rx=/(?<![\p{L}\d])AA (\d{1,2}):(\d{1,4})(?:\.(\d{1,3}))?(?![\p{L}\d])/gu,last=0,m;
+    while((m=rx.exec(s))){el.append(s.slice(last,m.index));var x=e("a",null,m[0]);x.href="https://kantatlas.com/"+m[1]+":"+m[2]+(m[3]?"."+m[3]:"");x.target="_blank";x.rel="noopener";x.title="Kant Atlas";el.appendChild(x);last=m.index+m[0].length}
+    el.append(s.slice(last))}
   function render(){
     if(!list)return;var l=document.documentElement.lang==="en"?"en":"de",T=TX[l];list.replaceChildren();
     if(!data||!data.cases||!data.cases.length){list.appendChild(e("p","sub",T.none));return}
     data.cases.forEach(function(c){
       var t=c[l]||c.de||{},a=e("article","case-card");
       a.appendChild(e("span","ey",T.ey));a.appendChild(e("h3",null,t.name||c.id));
-      if(t.desc)a.appendChild(e("p",null,strip(t.desc)));
+      if(t.desc){var pd=e("p");kantText(pd,strip(t.desc));a.appendChild(pd)}
       /* Case exercise (dialog.html) needs a web server; shown before the map's profile so it can be done unspoiled. */
       if(/^https?:$/.test(location.protocol)){var tr=e("div","case-links practice");tr.appendChild(e("span",null,T.try));
         MAPS.forEach(function(m){var x=e("a",null,m[1][l]);x.href="dialog.html?case="+encodeURIComponent(c.id)+"&map="+m[0]+"&lang="+l;tr.appendChild(x)});a.appendChild(tr)}
-      if(t.kern){var p=e("p");p.appendChild(e("b",null,T.kern+" "));p.append(strip(t.kern));a.appendChild(p)}
+      if(t.kern){var p=e("p");p.appendChild(e("b",null,T.kern+" "));kantText(p,strip(t.kern));a.appendChild(p)}
       var prof=e("div","prof"),ks=e("div","ks"),by={yes:[],part:[],no:[]};
       ["A","B","C","D","E","F","G"].forEach(function(k){var lv=((c.hits||{})[k]||{}).level||"no";by[lv].push(k);var b=e("span","k "+lv,k);b.title=k+": "+T.lv[lv];ks.appendChild(b)});
       prof.appendChild(ks);

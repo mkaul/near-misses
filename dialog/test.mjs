@@ -299,5 +299,34 @@ await test('Fall „Selbstdenken“: Kants drei Maximen, gültige Punkte, Fallü
   assert.equal(c.hits.G.level, 'yes');
 });
 
+// ── Kant Atlas ──────────────────────────────────────────────────────────────
+const { splitKant, kantURL } = await import('./kant.js');
+
+await test('Kant-Verweise: Format AA Band:Seite.Zeile wird zu Kant Atlas', async () => {
+  assert.equal(kantURL('8', '134', '27'), 'https://kantatlas.com/8:134.27');
+  const parts = splitKant('Kant (AA 3:108.19) und AA 5:294.16. Nicht: BAA 3:1, AA 3:108x');
+  const links = parts.filter(x => typeof x !== 'string');
+  assert.deepEqual(links.map(l => l.href), ['https://kantatlas.com/3:108.19', 'https://kantatlas.com/5:294.16']);
+  assert.equal(parts.map(x => (typeof x === 'string' ? x : x.text)).join(''), 'Kant (AA 3:108.19) und AA 5:294.16. Nicht: BAA 3:1, AA 3:108x');
+});
+
+await test('Kant-Verweise in Paaren und Fällen haben alle eine Zeilennummer', async () => {
+  const texts = [JSON.stringify(PAIRS), JSON.stringify(faelle)];
+  for (const p of PAIRS) texts.push(JSON.stringify(buildPairDialog(p, maps).nodes));
+  const refs = texts.flatMap(t => [...t.matchAll(/AA \d+:\d+(\.\d+)?/g)]);
+  assert.ok(refs.length > 10);
+  assert.deepEqual(refs.filter(m => !m[1]).map(m => m[0]), []);
+});
+
+await test('Kartendateien: Verlinkungsregel für Kant Atlas', async () => {
+  for (const m of index) {
+    const rule = maps[m.id].linking.rules.find(r => r.url.startsWith('https://kantatlas.com/'));
+    assert.ok(rule, `${m.id}: Regel fehlt`);
+    const rx = new RegExp(rule.pattern, 'gu');
+    const hit = rx.exec('siehe AA 7:133.19.');
+    assert.deepEqual([hit[1], hit[2], hit[3]], ['7', '133', '19']);
+  }
+});
+
 console.log(`\n${passed}/${passed + failed} bestanden.`);
 process.exit(failed ? 1 : 0);
