@@ -7,6 +7,8 @@
 //   krit     the deciding criterion; a wrong answer loops back once (mirror)
 //   quelle   the source that carries the criterion
 //   ende
+// kind 'schutz' (protective pair): like 'innen', with its own labels, several
+//   linked entries and a 'hilfe' node (where to get help) before the end
 // kind 'quer' (across traditions)
 //   start    the sentences from the maps
 //   erst     "same movement or same wording?" — held, not graded
@@ -59,8 +61,10 @@ function verdictFor(is, chosen) {
 }
 
 function buildInner(pair, maps) {
-  const e = entryOf(maps, pair.map, pair.entry);
-  const mapName = MAP_NAMES[pair.map];
+  const schutz = pair.kind === 'schutz';
+  const e = schutz ? null : entryOf(maps, pair.map, pair.entry);
+  const links = schutz ? pair.links.map(([m, id]) => entryOf(maps, m, id)) : [e];
+  const mapName = schutz ? null : MAP_NAMES[pair.map];
   const nodes = {};
   const order = [];
   const tags = {};
@@ -73,12 +77,20 @@ function buildInner(pair, maps) {
   // Show the map's words only where they add something to the name of the genuine thing.
   const norm = x => String(x).toLowerCase().replace(/[.\s]+$/, '');
   const realLine = l => {
+    if (schutz) return '';
     const r = pair.real[l]; const core = e.core[l];
     if (!core) return `${r}.`;
     if (norm(core).includes(norm(r))) return core.replace(/\.?$/, '.');
     return l === 'de' ? `${r}. Die Karte sagt dazu: ${core}` : `${r}. The map says: ${core}`;
   };
-  nodes.start = {
+  nodes.start = schutz ? {
+    kind: 'info',
+    title: pair.title,
+    text: both(
+      `${pair.intro.de}\n\nGleich kommen ${pair.items.length} Aussagen. Ordne jede zu: ${pair.labels.miss.de}, ${pair.labels.real.de}, oder ohne mehr zu wissen nicht zu entscheiden.`,
+      `${pair.intro.en}\n\nNext come ${pair.items.length} statements. Sort each one: ${pair.labels.miss.en}, ${pair.labels.real.en}, or cannot be decided without knowing more.`),
+    next: `i-${pair.items[0].id}`,
+  } : {
     kind: 'info',
     title: both(`${e.label.de} oder ${pair.real.de}?`, `${e.label.en} or ${pair.real.en}?`),
     text: both(
@@ -97,8 +109,8 @@ function buildInner(pair, maps) {
       text: both(qt(item.de, 'de'), qt(item.en, 'en')),
       q: both('Was ist das?', 'What is this?'),
       options: [
-        { id: 'miss', text: both(`Near Miss: ${e.label.de}`, `Near miss: ${e.label.en}`) },
-        { id: 'real', text: both(`Das Echte: ${pair.real.de}`, `The genuine thing: ${pair.real.en}`) },
+        { id: 'miss', text: schutz ? pair.labels.miss : both(`Near Miss: ${e.label.de}`, `Near miss: ${e.label.en}`) },
+        { id: 'real', text: schutz ? pair.labels.real : both(`Das Echte: ${pair.real.de}`, `The genuine thing: ${pair.real.en}`) },
         { id: 'open', text: both('Ohne mehr zu wissen nicht zu entscheiden', 'Cannot be decided without knowing more') },
       ].map(o => {
         const v = verdictFor(item.is, o.id);
@@ -129,20 +141,28 @@ function buildInner(pair, maps) {
     kind: 'info',
     title: both('Woher das Kriterium kommt', 'Where the criterion comes from'),
     text: pair.source,
-    next: 'ende',
+    next: schutz ? 'hilfe' : 'ende',
   };
+  if (schutz) {
+    nodes.hilfe = {
+      kind: 'info',
+      title: both('Wo du Unterstützung findest', 'Where to find support'),
+      text: pair.help,
+      next: 'ende',
+    };
+  }
   nodes.ende = {
     kind: 'end',
     title: both('Unterschieden', 'Told apart'),
-    text: both(
+    text: pair.end ?? both(
       'Der Near Miss lebt von dem Echten, das er nachahmt. Darum sieht er ihm so ähnlich, und darum hilft kein Verbot, sondern nur ein Kriterium.',
       'The near miss lives off the genuine thing it imitates. That is why it looks so similar, and why no prohibition helps, only a criterion.'),
   };
 
   return {
     format: 'fessel-dialog/1', version: 1, langs: ['de', 'en'], start: 'start',
-    pairId: pair.id, kind: 'innen', order, sections: {}, classes: {}, verdicts: [], tags, nodes,
-    entries: [e],
+    pairId: pair.id, kind: pair.kind, order, sections: {}, classes: {}, verdicts: [], tags, nodes,
+    entries: links,
   };
 }
 
@@ -213,8 +233,8 @@ function buildCross(pair, maps) {
     kind: 'end',
     title: L('Bewegung und Formulierung', 'Movement and wording'),
     text: L(
-      'Gleiche Worte beweisen nicht dieselbe Bewegung, und verschiedene Worte schließen sie nicht aus. Vergleichen heißt hier nicht gleichsetzen. Das ist selbst ein Near Miss, den die Karten als „Alle Wege sind gleich“ führen.',
-      'The same words do not prove the same movement, and different words do not exclude it. Comparing here does not mean equating. That itself is a near miss the maps list as “All paths are the same”.'),
+      'Gleiche Worte beweisen nicht dieselbe Bewegung, und verschiedene Worte schließen sie nicht aus. Vergleichen heißt hier nicht gleichsetzen. Das ist selbst ein Near Miss, den die Karten als „Alle Wege sind gleich“ führen.\n\nKant gibt für alle diese Paare ein Kriterium. Er stellt die „Träumer der Vernunft“ neben die „Träumer der Empfindung“ und prüft beide an einem Satz, den er Aristoteles zuschreibt und der auf Heraklit zurückgeht: Wenn wir wachen, haben wir eine gemeinschaftliche Welt, träumen wir, hat jeder seine eigene (AA 2:342). Welche Lesart eines Satzes in die gemeinsame Welt führt und welche in eine eigene, ist eine Frage, die auf jeder Karte gestellt werden kann.',
+      'The same words do not prove the same movement, and different words do not exclude it. Comparing here does not mean equating. That itself is a near miss the maps list as “All paths are the same”.\n\nKant gives a criterion for all these pairs. He puts the “dreamers of reason” beside the “dreamers of sensation” and tests both by a saying he attributes to Aristotle and which goes back to Heraclitus: when we are awake we have a common world; when we dream, each has his own (AA 2:342). Which reading of a sentence leads into the common world and which into a world of one’s own is a question that can be asked on every map.'),
   };
 
   return {
