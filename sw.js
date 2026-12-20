@@ -1,5 +1,5 @@
 // Service Worker: Offline-Betrieb. Bei Änderungen an Dateien VERSION erhöhen: python3 bump-version.py
-const VERSION = "v16";
+const VERSION = "v17";
 const CACHE = "near-misses-" + VERSION;
 const PRECACHE = [
   "./", "index.html", "case-form.html", "manifest.webmanifest",
@@ -8,8 +8,9 @@ const PRECACHE = [
   "map-editor/index.html", "map-editor/app.js", "map-editor/landkarte.js", "map-editor/maps-embedded.js",
   "map-editor/maps/index.json", "map-editor/maps/faelle.json", "map-editor/maps/buddha.json",
   "map-editor/maps/christ.json", "map-editor/maps/islam.json", "map-editor/maps/nonduality.json",
+  "map-editor/maps/software.json",
   "assets/thumb-buddha.svg", "assets/thumb-christ.svg", "assets/thumb-editor.svg",
-  "assets/thumb-islam.svg", "assets/thumb-nonduality.svg",
+  "assets/thumb-islam.svg", "assets/thumb-nonduality.svg", "assets/thumb-software.svg",
   "icons/icon.svg", "icons/favicon.ico", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"
 ];
 

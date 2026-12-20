@@ -1,0 +1,1319 @@
+{
+ "format": "landkarte/1",
+ "id": "software",
+ "version": 1,
+ "modified": "2026-12-20",
+ "langs": [
+  "de",
+  "en"
+ ],
+ "start": "laeuft",
+ "page": {
+  "de": {
+   "title": "Landkarte der Evolvierbarkeit",
+   "eyebrow": "Die Software-Karte des Knapp-daneben",
+   "h1": "Landkarte der Evolvierbarkeit",
+   "intro": [
+    "Auch die Softwareentwicklung kennt das „Knapp daneben“: Praktiken, die etwas Richtiges treffen und es dann verfehlen. „Läuft doch“ ist wahr und wird zur Ausrede. „Sauberer Code“ ist ein gutes Ziel und wird zum Dogma. Diese Karte ordnet 21 solche Fehlformen, von Extreme Programming über das Agile Manifest bis zum Programmieren mit KI.",
+    "Die Mitte ist hier kein Zustand, sondern eine Fähigkeit über die Zeit: Software, die heute läuft und morgen noch geändert werden kann."
+   ]
+  },
+  "en": {
+   "title": "Map of Evolvability",
+   "eyebrow": "The software map of near misses",
+   "h1": "Map of Evolvability",
+   "intro": [
+    "Software development knows the near miss too: practices that hit something right and then miss it. “It works” is true and becomes an excuse. “Clean code” is a good goal and becomes dogma. This map arranges 21 such near misses, from Extreme Programming through the Agile Manifesto to programming with AI.",
+    "The middle here is not a state but a capacity over time: software that runs today and can still be changed tomorrow."
+   ]
+  }
+ },
+ "sections": [
+  {
+   "type": "prose",
+   "style": "centre",
+   "de": {
+    "h": "Die Mitte: Evolvierbarkeit",
+    "p": [
+     "Kent Beck hat es in einen Satz gefasst: „Für jede gewünschte Änderung: Mach die Änderung leicht (Achtung: das kann schwer sein), dann mach die leichte Änderung.“ Evolvierbar ist Software, die heute funktioniert und so gebaut ist, dass die nächste Änderung leicht bleibt. Das ist kein Zustand, den man einmal erreicht, sondern eine Pflege, die nie aufhört.",
+     "Daraus ergeben sich die beiden Achsen. Waagrecht geht es um das Verhältnis zur Zukunft. Links wird die Zukunft verbraucht: schnell liefern, Schulden machen, später zahlen. Rechts wird die Zukunft vorweggenommen: perfekt planen, auf Vorrat bauen, nie fertig werden. Senkrecht geht es um Rückmeldung. Oben fehlt sie: Blindflug ohne Tests und ohne Nutzer. Unten ersetzt sie den Sinn: Kennzahlen, Rituale und Dauerlauf, eine Tretmühle.",
+     "Woran man die Mitte erkennt: an kleinen Schritten, die jederzeit auslieferbar sind; an Tests, denen man traut; daran, dass eine neue Person den Code versteht; daran, dass Änderungen mit der Zeit nicht teurer werden."
+    ]
+   },
+   "en": {
+    "h": "The middle: evolvability",
+    "p": [
+     "Kent Beck put it in one sentence: “For each desired change, make the change easy (warning: this may be hard), then make the easy change.” Software is evolvable when it works today and is built so that the next change stays easy. That is not a state you reach once but care that never ends.",
+     "The two axes follow from this. Horizontally it is about the relation to the future. On the left the future is used up: ship fast, take on debt, pay later. On the right the future is anticipated: plan perfectly, build in stock, never finish. Vertically it is about feedback. At the top it is missing: flying blind, without tests and without users. At the bottom it replaces meaning: metrics, rituals and nonstop running, a treadmill.",
+     "How to recognise the middle: small steps that can be shipped at any time; tests you trust; a new person understanding the code; changes not getting more expensive over time."
+    ]
+   }
+  },
+  {
+   "type": "sources",
+   "de": {
+    "h": "Die Zunft hat diese Karte selbst gezeichnet",
+    "items": [
+     {
+      "b": "Cunningham, OOPSLA 1992",
+      "t": "Die Metapher der technischen Schulden: Eine Abkürzung ist ein Kredit, jede spätere Änderung zahlt Zinsen."
+     },
+     {
+      "b": "Lehman, 1974–1980",
+      "t": "Gesetze der Software-Evolution: Ein genutztes System muss sich ständig ändern, und seine Komplexität wächst, wenn niemand dagegen arbeitet."
+     },
+     {
+      "b": "Beck, Extreme Programming Explained (1999, 2004)",
+      "t": "Kleine Schritte, Tests zuerst, fortlaufendes Refactoring, einfaches Design, nachhaltiges Tempo. Die Praktiken stützen sich gegenseitig."
+     },
+     {
+      "b": "Fowler, Refactoring (1999)",
+      "t": "Die Struktur verbessern, ohne das Verhalten zu ändern, in kleinen, sicheren Schritten. Die „Code-Smells“ sind ein Katalog von Fehlformen."
+     },
+     {
+      "b": "Manifest für Agile Softwareentwicklung (2001)",
+      "t": "Vier Werte und zwölf Prinzipien, darunter: Funktionierende Software ist das wichtigste Fortschrittsmaß (7), nachhaltiges Tempo (8), Einfachheit (10)."
+     },
+     {
+      "b": "Hunt/Subramaniam, Practices of an Agile Developer (2006)",
+      "t": "45 Praktiken, jede mit dem „Teufel“, der zur Abkürzung rät, und dem „Engel“, der widerspricht: eine Karte des Knapp-daneben in Buchform."
+     },
+     {
+      "b": "Beck, Tidy First? (2023)",
+      "t": "Software hat zwei Werte: was sie heute tut, und die Möglichkeiten, die sie für morgen offen hält."
+     }
+    ],
+    "hint": "Die Achsen sind meine Zusammenstellung. Die Quellen beschreiben die Fehlformen, ordnen sie aber nicht auf zwei Achsen an."
+   },
+   "en": {
+    "h": "The craft drew this map itself",
+    "items": [
+     {
+      "b": "Cunningham, OOPSLA 1992",
+      "t": "The technical debt metaphor: a shortcut is a loan, every later change pays interest."
+     },
+     {
+      "b": "Lehman, 1974–1980",
+      "t": "Laws of software evolution: a system in use must keep changing, and its complexity grows unless someone works against it."
+     },
+     {
+      "b": "Beck, Extreme Programming Explained (1999, 2004)",
+      "t": "Small steps, tests first, continuous refactoring, simple design, sustainable pace. The practices support each other."
+     },
+     {
+      "b": "Fowler, Refactoring (1999)",
+      "t": "Improve the structure without changing the behaviour, in small, safe steps. The “code smells” are a catalogue of near misses."
+     },
+     {
+      "b": "Manifesto for Agile Software Development (2001)",
+      "t": "Four values and twelve principles, among them: working software is the primary measure of progress (7), sustainable pace (8), simplicity (10)."
+     },
+     {
+      "b": "Hunt/Subramaniam, Practices of an Agile Developer (2006)",
+      "t": "45 practices, each with the “devil” who suggests the shortcut and the “angel” who objects: a map of near misses in book form."
+     },
+     {
+      "b": "Beck, Tidy First? (2023)",
+      "t": "Software has two values: what it does today, and the options it keeps open for tomorrow."
+     }
+    ],
+    "hint": "The axes are my arrangement. The sources describe the near misses but do not place them on two axes."
+   }
+  },
+  {
+   "type": "map",
+   "de": {
+    "h": "Die Karte",
+    "hint": "Punkt antippen, um Details zu sehen. Abstand von der Mitte heißt: deutlichere Schlagseite. Die Platzierungen sind Urteile, keine Messungen."
+   },
+   "en": {
+    "h": "The map",
+    "hint": "Tap a point for details. Distance from the middle means a stronger tilt. Placements are judgements, not measurements."
+   }
+  },
+  {
+   "type": "classes",
+   "de": {
+    "h": "Sieben Klassen von Fehlformen",
+    "p": [
+     "Die sieben Klassen sind dieselben wie auf den anderen Karten, hier in der Sprache der Softwareentwicklung. Zu jeder gehören eine Prüffrage, das, was übersehen wird, und eine Bewegung zur Mitte. Die Bewegung führt zur Mitte, nicht zum Gegenpol: Wer aus dem Quick Fix in die Analyse-Paralyse springt, hat nur die Seite gewechselt."
+    ]
+   },
+   "en": {
+    "h": "Seven classes of near miss",
+    "p": [
+     "The seven classes are the same as on the other maps, here in the language of software development. Each comes with a test question, what gets overlooked, and a movement to the middle. The movement leads to the middle, not to the opposite pole: whoever jumps from the quick fix into analysis paralysis has only changed sides."
+    ]
+   }
+  },
+  {
+   "type": "catalog",
+   "de": {
+    "h": "Katalog"
+   },
+   "en": {
+    "h": "Catalogue"
+   }
+  },
+  {
+   "type": "prose",
+   "style": "tension",
+   "de": {
+    "h": "Die Spannung, die ich stehen lassen will",
+    "p": [
+     "Fast jede Fehlform auf dieser Karte ist in einem bestimmten Zusammenhang richtig. Ein Prototyp, der weggeworfen wird, darf schnell und schmutzig sein. Ein Flugzeug-Steuerprogramm braucht mehr Entwurf vorab als eine Website. Die Karte zeigt Schlagseiten, keine Verbote; ob etwas daneben liegt, entscheidet der Zusammenhang.",
+     "Becks Satz hat eine Klammer: „Achtung: das kann schwer sein.“ Das Leichtmachen ist die eigentliche Arbeit, und gerade sie taucht in keiner Kennzahl auf. Wer nur misst, was ausgeliefert wird, belohnt die linke Seite der Karte.",
+     "Offen bleibt, wohin das Programmieren mit KI führt. Es kann die Mitte stärken, weil Aufräumen und Testen billiger werden. Es kann aber auch kognitive Schulden in einem Tempo aufhäufen, für das es noch keine Praktiken gibt. Die Studie dazu ist jung, und die Karte wird hier wohl nachgezeichnet werden müssen."
+    ]
+   },
+   "en": {
+    "h": "The tension I want to leave standing",
+    "p": [
+     "Almost every near miss on this map is right in a particular context. A prototype that will be thrown away may be quick and dirty. Flight-control software needs more design up front than a website. The map shows tilts, not prohibitions; context decides whether something misses.",
+     "Beck’s sentence has a parenthesis: “warning: this may be hard.” Making the change easy is the real work, and it is exactly what shows up in no metric. Whoever measures only what ships rewards the left side of the map.",
+     "It remains open where programming with AI leads. It can strengthen the middle because tidying and testing get cheaper. But it can also pile up cognitive debt at a pace for which there are no practices yet. The study on it is young, and the map will probably have to be redrawn here."
+    ]
+   }
+  },
+  {
+   "type": "footer",
+   "de": {
+    "p": [
+     "Die Praktiken aus <a href=\"https://pragprog.com/titles/pad/practices-of-an-agile-developer/\" target=\"_blank\" rel=\"noopener\">Practices of an Agile Developer</a> sind mit ihren englischen Titeln angegeben, wie sie auf der Übersichtskarte des Verlags stehen, aus dem Gedächtnis zitiert und nicht gegen das Buch geprüft. Martin Fowlers Artikel verlinken auf <a href=\"https://martinfowler.com/bliki/\" target=\"_blank\" rel=\"noopener\">martinfowler.com</a>. Begriffe und Werke verlinken auf eine Wikipedia-Suche, die bei eindeutigem Treffer direkt zum Artikel führt.",
+     "Die anderen Karten stehen auf der <a href=\"../index.html\" target=\"_blank\" rel=\"noopener\">Startseite</a>."
+    ]
+   },
+   "en": {
+    "p": [
+     "Practices from <a href=\"https://pragprog.com/titles/pad/practices-of-an-agile-developer/\" target=\"_blank\" rel=\"noopener\">Practices of an Agile Developer</a> are given by their titles as on the publisher’s pull-out card, cited from memory and not checked against the book. Martin Fowler’s articles link to <a href=\"https://martinfowler.com/bliki/\" target=\"_blank\" rel=\"noopener\">martinfowler.com</a>. Terms and works link to a Wikipedia search that goes straight to the article when there is a clear match.",
+     "The other maps are on the <a href=\"../index.html\" target=\"_blank\" rel=\"noopener\">start page</a>."
+    ]
+   }
+  }
+ ],
+ "ui": {
+  "de": {
+   "filterLabel": "Nach Klasse filtern",
+   "mapLabel": "Karte von 21 Fehlformen rund um die Mitte „Evolvierbarkeit“",
+   "all": "Alle",
+   "show": "Auf der Karte zeigen",
+   "entries": "Einträge",
+   "cls": "Klasse",
+   "dt": {
+    "wahr": "Was daran stimmt",
+    "kippt": "Wo es kippt",
+    "stellen": "Quellen",
+    "bsp": "Woran man es erkennt",
+    "q": "Prüffrage",
+    "erk": "Was übersehen wird",
+    "bew": "Bewegung zur Mitte",
+    "vert": "Senkrechte Komponente",
+    "links": "Zum Nachlesen"
+   },
+   "own": "eigen",
+   "canon": "Quellen"
+  },
+  "en": {
+   "filterLabel": "Filter by class",
+   "mapLabel": "Map of 21 near misses around the middle “evolvability”",
+   "all": "All",
+   "show": "Show on map",
+   "entries": "entries",
+   "cls": "Class",
+   "dt": {
+    "wahr": "What’s right about it",
+    "kippt": "Where it tips over",
+    "stellen": "Sources",
+    "bsp": "How to spot it",
+    "q": "Test question",
+    "erk": "What gets overlooked",
+    "bew": "Movement to the middle",
+    "vert": "Vertical component",
+    "links": "Further reading"
+   },
+   "own": "own",
+   "canon": "Sources"
+  }
+ },
+ "layout": {
+  "title": "label",
+  "quote": true,
+  "fields": [
+   "wahr",
+   "kippt",
+   "stellen",
+   "bsp"
+  ],
+  "question": "row",
+  "movement": [
+   "bew"
+  ],
+  "movementSeparate": false,
+  "chipLetters": true,
+  "catalogLetters": true,
+  "catalogQuestion": true,
+  "classQuestion": "row",
+  "classMeta": "canon"
+ },
+ "map": {
+  "axisLine": [
+   64,
+   936
+  ],
+  "axes": {
+   "de": {
+    "l": "← Schnell liefern",
+    "ls": "Schulden machen · Quick Fix",
+    "r": "Perfekt planen →",
+    "rs": "auf Vorrat bauen · nie fertig",
+    "t": "↑ Blindflug",
+    "ts": "ohne Tests · ohne Rückmeldung",
+    "b": "↓ Tretmühle",
+    "bs": "Kennzahlen · Rituale · Dauerlauf"
+   },
+   "en": {
+    "l": "← Ship fast",
+    "ls": "take on debt · quick fix",
+    "r": "Plan perfectly →",
+    "rs": "build in stock · never done",
+    "t": "↑ Flying blind",
+    "ts": "no tests · no feedback",
+    "b": "↓ Treadmill",
+    "bs": "metrics · rituals · nonstop"
+   }
+  },
+  "centre": {
+   "r": 92,
+   "underlay": true,
+   "size": 18,
+   "y": 500,
+   "gap": 23,
+   "subY": 530,
+   "subSize": 12,
+   "halo": false,
+   "de": {
+    "lines": [
+     "Evolvierbarkeit"
+    ],
+    "sub": "läuft und bleibt änderbar"
+   },
+   "en": {
+    "lines": [
+     "Evolvability"
+    ],
+    "sub": "runs and stays changeable"
+   }
+  },
+  "vertical": {
+   "de": [
+    "Rückmeldung einbauen: Tests, Demos, kurze Iterationen, echte Nutzer.",
+    "Aus der Tretmühle zum Nutzen: weniger zählen, öfter fragen, was es den Nutzern bringt.",
+    "Senkrecht etwa im Gleichgewicht; die Bewegung ist vor allem waagrecht."
+   ],
+   "en": [
+    "Build in feedback: tests, demos, short iterations, real users.",
+    "From the treadmill to value: count less, ask more often what it does for users.",
+    "Roughly balanced vertically; the movement is mainly horizontal."
+   ]
+  }
+ },
+ "classes": [
+  {
+   "id": "A",
+   "de": {
+    "name": "Das Design einfrieren",
+    "sub": "Bauplan statt Wachstum",
+    "q": "Halte ich einen Entwurf, ein Framework oder eine Architektur für endgültig?",
+    "mech": "Eine Entscheidung von gestern wird zum Gesetz: der große Entwurf vorab, das System, das niemand anfassen darf, die Flexibilität für jede denkbare Zukunft.",
+    "erk": "Design ist ein Vorgang, kein Zustand. Es entsteht fortlaufend, im Gespräch mit dem laufenden Code und seinen Nutzern.",
+    "bew": "Entscheidungen so spät treffen, wie es verantwortbar ist, und umkehrbar halten. Den Entwurf führen lassen, nicht befehlen.",
+    "kanon": "Beck, XP: Incremental Design · Hunt/Subramaniam: Let Design Guide, Not Dictate · Fowler: Is Design Dead?"
+   },
+   "en": {
+    "name": "Freezing the design",
+    "sub": "blueprint instead of growth",
+    "q": "Do I take a design, a framework or an architecture to be final?",
+    "mech": "A decision from yesterday becomes law: the big design up front, the system nobody may touch, flexibility for every conceivable future.",
+    "erk": "Design is a process, not a state. It emerges continuously, in conversation with the running code and its users.",
+    "bew": "Decide as late as is responsible and keep decisions reversible. Let the design guide, not dictate.",
+    "kanon": "Beck, XP: Incremental Design · Hunt/Subramaniam: Let Design Guide, Not Dictate · Fowler: Is Design Dead?"
+   }
+  },
+  {
+   "id": "B",
+   "de": {
+    "name": "Alles wegwerfen",
+    "sub": "Neu schreiben statt umbauen",
+    "q": "Will ich das Bestehende loswerden, statt es zu verbessern?",
+    "mech": "Weil der Code schlecht ist, soll er ganz weg, oder es lohnt sich ohnehin nichts mehr. Das Wissen, das in ihm steckt, geht mit: behobene Fehler, Sonderfälle, Entscheidungen.",
+    "erk": "Laufender Code ist gespeicherte Erfahrung. Wer ihn wegwirft, wirft auch das weg, was er nie aufgeschrieben hat.",
+    "bew": "Schrittweise ersetzen, unter Tests, in kleinen Schritten. Das Neue wächst um das Alte herum, bis das Alte überflüssig ist.",
+    "kanon": "Spolsky: Things You Should Never Do · Brooks: Second-System Effect · Fowler: Strangler Fig"
+   },
+   "en": {
+    "name": "Throwing it all away",
+    "sub": "rewriting instead of reshaping",
+    "q": "Do I want to get rid of what exists instead of improving it?",
+    "mech": "Because the code is bad it should go entirely, or nothing is worth the effort anyway. The knowledge it holds goes with it: fixed bugs, special cases, decisions.",
+    "erk": "Running code is stored experience. Whoever throws it away throws away what was never written down.",
+    "bew": "Replace step by step, under tests, in small steps. The new grows around the old until the old is no longer needed.",
+    "kanon": "Spolsky: Things You Should Never Do · Brooks: Second-System Effect · Fowler: Strangler Fig"
+   }
+  },
+  {
+   "id": "C",
+   "de": {
+    "name": "Ein Prinzip als Ausrede",
+    "sub": "großer Satz gegen kleine Pflicht",
+    "q": "Benutze ich ein Prinzip, um mich vor Tests, Aufräumen oder Nachdenken zu drücken?",
+    "mech": "Was im Großen stimmt, setzt die kleinen Pflichten außer Kraft: „Funktionierende Software zählt“, also kein Aufräumen. „YAGNI“, also kein Test. „Wir sind agil“, also kein Plan.",
+    "erk": "Die Prinzipien setzen Disziplin voraus. Einfaches Design ohne Tests und Refactoring ist kein einfaches Design, sondern Verfall.",
+    "bew": "Das Prinzip zusammen mit seiner Praxis ernst nehmen: einfach und getestet und aufgeräumt.",
+    "kanon": "Agiles Manifest · Fowler: Yagni · Hunt/Subramaniam: Quick Fixes Become Quicksand"
+   },
+   "en": {
+    "name": "A principle as an excuse",
+    "sub": "big sentence against small duty",
+    "q": "Am I using a principle to dodge tests, tidying or thinking?",
+    "mech": "What is true at large suspends the small duties: “Working software matters”, so no tidying. “YAGNI”, so no test. “We are agile”, so no plan.",
+    "erk": "The principles presuppose discipline. Simple design without tests and refactoring is not simple design but decay.",
+    "bew": "Take the principle seriously together with its practice: simple and tested and tidy.",
+    "kanon": "Agile Manifesto · Fowler: Yagni · Hunt/Subramaniam: Quick Fixes Become Quicksand"
+   }
+  },
+  {
+   "id": "D",
+   "de": {
+    "name": "Das Werkzeug fürs Ziel halten",
+    "sub": "Prozess statt Produkt",
+    "q": "Ist mir die Methode, die Kennzahl oder das Werkzeug wichtiger geworden als laufende Software beim Nutzer?",
+    "mech": "Velocity, Testabdeckung, Story Points, Rituale oder das eigene Framework werden zum Ziel. Was gemessen wird, wird optimiert, und was optimiert wird, misst nicht mehr.",
+    "erk": "Das Maß des Fortschritts ist funktionierende Software, die jemandem nützt (Agiles Manifest, Prinzip 7).",
+    "bew": "Jede Kennzahl und jedes Werkzeug an der Frage messen: Macht es Ändern leichter und dient es dem Nutzer?",
+    "kanon": "Agiles Manifest, Prinzip 7 · Goodharts Gesetz · Hunt/Subramaniam: Measure Real Progress"
+   },
+   "en": {
+    "name": "Mistaking the tool for the goal",
+    "sub": "process instead of product",
+    "q": "Has the method, the metric or the tool become more important to me than running software for the user?",
+    "mech": "Velocity, test coverage, story points, rituals or one’s own framework become the goal. What is measured gets optimised, and what is optimised no longer measures.",
+    "erk": "The measure of progress is working software that serves someone (Agile Manifesto, principle 7).",
+    "bew": "Measure every metric and every tool by one question: does it make change easier and serve the user?",
+    "kanon": "Agile Manifesto, principle 7 · Goodhart’s law · Hunt/Subramaniam: Measure Real Progress"
+   }
+  },
+  {
+   "id": "E",
+   "de": {
+    "name": "Das Ich im Code",
+    "sub": "glänzen statt dienen",
+    "q": "Schreibe ich den Code für das Team und den nächsten Leser, oder für mich?",
+    "mech": "Das Ich zieht in die Kunstfertigkeit ein: der Held, ohne den nichts läuft, der Architekt über den Dingen, der eleganteste Code, den keiner versteht.",
+    "erk": "Code wird öfter gelesen als geschrieben. Er ist ein Gespräch mit Menschen, nicht nur mit dem Rechner.",
+    "bew": "Für den nächsten Leser schreiben. Wissen teilen: gemeinsamer Code-Besitz, Pair Programming, Review.",
+    "kanon": "Beck, XP: Collective Ownership · Hunt/Subramaniam: Architects Must Write Code, Practice Collective Ownership"
+   },
+   "en": {
+    "name": "The ego in the code",
+    "sub": "shining instead of serving",
+    "q": "Am I writing the code for the team and the next reader, or for myself?",
+    "mech": "The ego moves into the craft: the hero without whom nothing runs, the architect above it all, the most elegant code nobody understands.",
+    "erk": "Code is read more often than it is written. It is a conversation with people, not only with the machine.",
+    "bew": "Write for the next reader. Share knowledge: collective ownership, pair programming, review.",
+    "kanon": "Beck, XP: Collective Ownership · Hunt/Subramaniam: Architects Must Write Code, Practice Collective Ownership"
+   }
+  },
+  {
+   "id": "F",
+   "de": {
+    "name": "Grün statt gesund",
+    "sub": "Ruhe statt Rückmeldung",
+    "q": "Ist es wirklich in Ordnung, oder habe ich nur aufgehört hinzusehen?",
+    "mech": "Warnungen werden ausgeblendet, Fehler verschluckt, Symptome geflickt, Menschen verheizt. Ein ruhiges Dashboard sieht aus wie Gesundheit.",
+    "erk": "Schmerz ist Rückmeldung, keine Störung. Ein System, das seine Fehler verschweigt, kann nicht lernen.",
+    "bew": "Probleme sichtbar machen und an der Ursache beheben. In einem Tempo arbeiten, das man auf Dauer halten kann.",
+    "kanon": "Hunt/Subramaniam: Warnings Are Really Errors, Report All Exceptions · Beck, XP: Sustainable Pace"
+   },
+   "en": {
+    "name": "Green instead of healthy",
+    "sub": "calm instead of feedback",
+    "q": "Is it really all right, or have I just stopped looking?",
+    "mech": "Warnings are hidden, errors swallowed, symptoms patched, people burnt out. A quiet dashboard looks like health.",
+    "erk": "Pain is feedback, not disturbance. A system that hides its failures cannot learn.",
+    "bew": "Make problems visible and fix them at the cause. Work at a pace you can keep up.",
+    "kanon": "Hunt/Subramaniam: Warnings Are Really Errors, Report All Exceptions · Beck, XP: Sustainable Pace"
+   }
+  },
+  {
+   "id": "G",
+   "de": {
+    "name": "Ein Stück herausgepickt",
+    "sub": "Praktik ohne Zusammenhang",
+    "q": "Habe ich eine Praktik übernommen und die weggelassen, die sie erst trägt?",
+    "mech": "Ein Teil wird aus dem Zusammenhang gelöst: Stand-up ohne Iterationen, Refactoring ohne Tests, Microservices ohne Betrieb, fremder Code ohne Verstehen.",
+    "erk": "Die Praktiken stützen sich gegenseitig. Einzeln übernommen können sie schaden statt helfen.",
+    "bew": "Fragen, welche Rückmeldung eine Praktik liefern soll, und die tragenden Teile mitnehmen.",
+    "kanon": "Beck, XP Explained · Feynman: Cargo Cult Science · Fowler: Flaccid Scrum"
+   },
+   "en": {
+    "name": "One piece picked out",
+    "sub": "practice without context",
+    "q": "Have I adopted one practice and left out the one that carries it?",
+    "mech": "A part is cut out of its context: stand-ups without iterations, refactoring without tests, microservices without operations, foreign code without understanding.",
+    "erk": "The practices support each other. Adopted on their own they can harm instead of help.",
+    "bew": "Ask what feedback a practice is meant to deliver, and bring along the parts that carry it.",
+    "kanon": "Beck, XP Explained · Feynman: Cargo Cult Science · Fowler: Flaccid Scrum"
+   }
+  }
+ ],
+ "entries": [
+  {
+   "id": "laeuft",
+   "k": "C",
+   "x": -0.78,
+   "y": -0.3,
+   "links": [
+    {
+     "de": [
+      "Ward Cunningham erklärt die Schulden-Metapher (c2 Wiki)",
+      "http://wiki.c2.com/?WardExplainsDebtMetaphor"
+     ],
+     "en": [
+      "Ward Cunningham explains the debt metaphor (c2 wiki)",
+      "http://wiki.c2.com/?WardExplainsDebtMetaphor"
+     ]
+    },
+    {
+     "de": [
+      "Martin Fowler: Technical Debt",
+      "https://martinfowler.com/bliki/TechnicalDebt.html"
+     ],
+     "en": [
+      "Martin Fowler: Technical Debt",
+      "https://martinfowler.com/bliki/TechnicalDebt.html"
+     ]
+    },
+    {
+     "de": [
+      "Wikipedia: Technische Schulden",
+      "https://de.wikipedia.org/w/index.php?search=Technische%20Schulden&go=Go"
+     ],
+     "en": [
+      "Wikipedia: Technical debt",
+      "https://en.wikipedia.org/w/index.php?search=Technical%20debt&go=Go"
+     ]
+    }
+   ],
+   "de": {
+    "label": "Läuft doch!",
+    "say": "„Es läuft doch. Aufräumen können wir später.“",
+    "wahr": "Funktionierende Software zählt mehr als jeder Plan. „Make it work“ ist der erste Schritt, und er ist richtig.",
+    "kippt": "Der Dreischritt „make it work, make it right, make it fast“ bricht nach dem ersten Schritt ab. Jede Abkürzung ist ein Kredit; die Zinsen zahlt jede spätere Änderung. „Später“ kommt nie.",
+    "stellen": "Cunningham, OOPSLA 1992 (die Schulden-Metapher); Beck zugeschrieben: Make it work, make it right, make it fast",
+    "bsp": "Ein Backlog voller „technischer Aufgaben“, die nie drankommen. Jedes neue Feature dauert länger als das vorige."
+   },
+   "en": {
+    "label": "It works!",
+    "say": "“It works. We can clean it up later.”",
+    "wahr": "Working software matters more than any plan. “Make it work” is the first step, and it is right.",
+    "kippt": "The three steps “make it work, make it right, make it fast” stop after the first. Every shortcut is a loan; every later change pays the interest. “Later” never comes.",
+    "stellen": "Cunningham, OOPSLA 1992 (the debt metaphor); attributed to Beck: Make it work, make it right, make it fast",
+    "bsp": "A backlog full of “technical tasks” that never get done. Each new feature takes longer than the last."
+   }
+  },
+  {
+   "id": "quickfix",
+   "k": "F",
+   "x": -0.88,
+   "y": -0.55,
+   "links": [
+    {
+     "de": [
+      "Practices of an Agile Developer (Pragmatic Bookshelf)",
+      "https://pragprog.com/titles/pad/practices-of-an-agile-developer/"
+     ],
+     "en": [
+      "Practices of an Agile Developer (Pragmatic Bookshelf)",
+      "https://pragprog.com/titles/pad/practices-of-an-agile-developer/"
+     ]
+    }
+   ],
+   "de": {
+    "label": "Schnell geflickt",
+    "say": "„Ich hab’s gefixt. Warum es kaputt war, ist doch egal.“",
+    "wahr": "Manchmal muss es sofort gehen: Der Kunde wartet, das System steht. Ein Notverband ist dann richtig.",
+    "kippt": "Der Notverband wird zur Behandlung. Das Symptom verschwindet, die Ursache bleibt, und die nächste Änderung trifft auf einen Flicken, den niemand versteht.",
+    "stellen": "Hunt/Subramaniam, Practices of an Agile Developer (2006): „Quick Fixes Become Quicksand“",
+    "bsp": "Ein Sonderfall im Code mit dem Kommentar „nicht anfassen“. Derselbe Fehler kommt in neuer Form wieder."
+   },
+   "en": {
+    "label": "Quick patch",
+    "say": "“I fixed it. Why it was broken doesn’t matter.”",
+    "wahr": "Sometimes it has to happen now: the customer is waiting, the system is down. A bandage is right then.",
+    "kippt": "The bandage becomes the treatment. The symptom disappears, the cause stays, and the next change runs into a patch nobody understands.",
+    "stellen": "Hunt/Subramaniam, Practices of an Agile Developer (2006): “Quick Fixes Become Quicksand”",
+    "bsp": "A special case in the code with the comment “don’t touch”. The same bug comes back in a new form."
+   }
+  },
+  {
+   "id": "yagni",
+   "k": "C",
+   "x": -0.42,
+   "y": -0.6,
+   "links": [
+    {
+     "de": [
+      "Martin Fowler: Yagni",
+      "https://martinfowler.com/bliki/Yagni.html"
+     ],
+     "en": [
+      "Martin Fowler: Yagni",
+      "https://martinfowler.com/bliki/Yagni.html"
+     ]
+    },
+    {
+     "de": [
+      "Wikipedia: YAGNI",
+      "https://de.wikipedia.org/w/index.php?search=YAGNI&go=Go"
+     ],
+     "en": [
+      "Wikipedia: YAGNI",
+      "https://en.wikipedia.org/w/index.php?search=YAGNI&go=Go"
+     ]
+    }
+   ],
+   "de": {
+    "label": "Brauchen wir nicht",
+    "say": "„YAGNI. Tests, Struktur, Doku: brauchen wir nicht.“",
+    "wahr": "Nichts auf Vorrat bauen, was vielleicht nie gebraucht wird. YAGNI („You Aren’t Gonna Need It“) schützt vor Spekulation.",
+    "kippt": "YAGNI gilt für Funktionen, die man für eine vermutete Zukunft baut, nicht für das, was Ändern leicht macht. Fowler: YAGNI setzt Refactoring und Tests voraus, sonst wird es zur Ausrede.",
+    "stellen": "Ron Jeffries (XP); Fowler, Yagni (2015); Beck, XP Explained",
+    "bsp": "„Das ist overengineered“ als Antwort auf jeden Test. Ein Projekt, das schnell startet und nach einem Jahr steckenbleibt."
+   },
+   "en": {
+    "label": "We won’t need it",
+    "say": "“YAGNI. Tests, structure, docs: we won’t need them.”",
+    "wahr": "Don’t build in advance what may never be needed. YAGNI (“You Aren’t Gonna Need It”) protects against speculation.",
+    "kippt": "YAGNI applies to features built for a presumed future, not to what makes change easy. Fowler: YAGNI presupposes refactoring and tests, otherwise it becomes an excuse.",
+    "stellen": "Ron Jeffries (XP); Fowler, Yagni (2015); Beck, XP Explained",
+    "bsp": "“That’s overengineered” as the answer to every test. A project that starts fast and is stuck after a year."
+   }
+  },
+  {
+   "id": "warnungen",
+   "k": "F",
+   "x": -0.15,
+   "y": -0.78,
+   "links": [
+    {
+     "de": [
+      "Practices of an Agile Developer (Pragmatic Bookshelf)",
+      "https://pragprog.com/titles/pad/practices-of-an-agile-developer/"
+     ],
+     "en": [
+      "Practices of an Agile Developer (Pragmatic Bookshelf)",
+      "https://pragprog.com/titles/pad/practices-of-an-agile-developer/"
+     ]
+    }
+   ],
+   "de": {
+    "label": "Warnungen ausblenden",
+    "say": "„Die Warnungen waren schon immer da.“",
+    "wahr": "Nicht jede Warnung ist wichtig, und wer in Meldungen ertrinkt, sieht nichts mehr. Filtern ist nötig.",
+    "kippt": "Aus Filtern wird Wegsehen. Warnungen werden abgeschaltet, Ausnahmen leer abgefangen, rote Tests auskommentiert. Das System wird ruhig und blind.",
+    "stellen": "Hunt/Subramaniam: „Warnings Are Really Errors“, „Report All Exceptions“, „Provide Useful Error Messages“",
+    "bsp": "Hunderte Compiler-Warnungen, ein leerer catch-Block, ein Test mit @Ignore seit zwei Jahren."
+   },
+   "en": {
+    "label": "Hiding warnings",
+    "say": "“The warnings have always been there.”",
+    "wahr": "Not every warning matters, and whoever drowns in messages sees nothing. Filtering is necessary.",
+    "kippt": "Filtering turns into looking away. Warnings are switched off, exceptions caught empty, red tests commented out. The system becomes quiet and blind.",
+    "stellen": "Hunt/Subramaniam: “Warnings Are Really Errors”, “Report All Exceptions”, “Provide Useful Error Messages”",
+    "bsp": "Hundreds of compiler warnings, an empty catch block, a test marked @Ignore for two years."
+   }
+  },
+  {
+   "id": "ki",
+   "k": "G",
+   "x": -0.68,
+   "y": -0.8,
+   "links": [
+    {
+     "de": [
+      "Google Scholar: Kosmyna u. a. 2025, Cognitive Debt",
+      "https://scholar.google.com/scholar?q=Your+Brain+on+ChatGPT+Accumulation+of+Cognitive+Debt"
+     ],
+     "en": [
+      "Google Scholar: Kosmyna u. a. 2025, Cognitive Debt",
+      "https://scholar.google.com/scholar?q=Your+Brain+on+ChatGPT+Accumulation+of+Cognitive+Debt"
+     ]
+    },
+    {
+     "de": [
+      "Wikipedia: Vibe Coding",
+      "https://de.wikipedia.org/w/index.php?search=Vibe%20Coding&go=Go"
+     ],
+     "en": [
+      "Wikipedia: Vibe Coding",
+      "https://en.wikipedia.org/w/index.php?search=Vibe%20Coding&go=Go"
+     ]
+    }
+   ],
+   "de": {
+    "label": "Code ohne Verstehen",
+    "say": "„Die KI hat es geschrieben, und die Tests sind grün.“",
+    "wahr": "Code übernehmen, statt alles selbst zu schreiben, ist alt und gut: Bibliotheken, Beispiele, heute KI-Assistenten. Es spart Zeit für das Wesentliche.",
+    "kippt": "Der Code wird übernommen, das Verstehen nicht. Es entstehen kognitive Schulden: Niemand im Team kann den Code noch erklären, ändern oder verteidigen. Beim ersten Fehler zahlt man alles zurück.",
+    "stellen": "Kosmyna u. a., MIT Media Lab (2025): „Accumulation of Cognitive Debt when Using an AI Assistant“; Karpathy prägte 2025 „Vibe Coding“",
+    "bsp": "Ein Pull Request, den sein Autor nicht erklären kann. Kopierte Snippets mit den Fehlern ihrer Herkunft."
+   },
+   "en": {
+    "label": "Code without understanding",
+    "say": "“The AI wrote it and the tests are green.”",
+    "wahr": "Taking over code instead of writing everything yourself is old and good: libraries, examples, today AI assistants. It saves time for what matters.",
+    "kippt": "The code is taken over, the understanding is not. Cognitive debt builds up: nobody on the team can still explain, change or defend the code. At the first bug, everything is paid back.",
+    "stellen": "Kosmyna et al., MIT Media Lab (2025): “Accumulation of Cognitive Debt when Using an AI Assistant”; Karpathy coined “vibe coding” in 2025",
+    "bsp": "A pull request its author cannot explain. Copied snippets with the bugs of their origin."
+   }
+  },
+  {
+   "id": "nieanfassen",
+   "k": "A",
+   "x": -0.7,
+   "y": -0.12,
+   "links": [
+    {
+     "de": [
+      "Wikipedia: Never change a running system",
+      "https://de.wikipedia.org/w/index.php?search=Never%20change%20a%20running%20system&go=Go"
+     ],
+     "en": [
+      "Wikipedia: Never change a running system",
+      "https://en.wikipedia.org/w/index.php?search=Never%20change%20a%20running%20system&go=Go"
+     ]
+    }
+   ],
+   "de": {
+    "label": "Nie anfassen, was läuft",
+    "say": "„Never touch a running system.“",
+    "wahr": "Ein laufendes System hat Wert, und jede Änderung ist ein Risiko. Vorsicht ist berechtigt.",
+    "kippt": "Aus Vorsicht wird Erstarrung. Ohne Tests traut sich niemand mehr an den Code, also wird nichts mehr verbessert, und das Risiko jeder künftigen Änderung wächst. Lehman: Ein System, das nicht ständig angepasst wird, wird immer weniger brauchbar.",
+    "stellen": "Lehmans Gesetze der Software-Evolution (1974/1980): fortwährende Änderung, wachsende Komplexität",
+    "bsp": "Ein Server, den niemand neu zu starten wagt. Eine Bibliothek in einer Version von vor zehn Jahren."
+   },
+   "en": {
+    "label": "Never touch what runs",
+    "say": "“Never touch a running system.”",
+    "wahr": "A running system has value, and every change is a risk. Caution is justified.",
+    "kippt": "Caution turns into rigidity. Without tests nobody dares touch the code any more, so nothing gets improved, and the risk of every future change grows. Lehman: a system that is not continually adapted becomes progressively less useful.",
+    "stellen": "Lehman’s laws of software evolution (1974/1980): continuing change, increasing complexity",
+    "bsp": "A server nobody dares to restart. A library in a version from ten years ago."
+   }
+  },
+  {
+   "id": "held",
+   "k": "E",
+   "x": -0.4,
+   "y": 0.12,
+   "links": [
+    {
+     "de": [
+      "Wikipedia: Bus-Faktor",
+      "https://de.wikipedia.org/w/index.php?search=Bus-Faktor&go=Go"
+     ],
+     "en": [
+      "Wikipedia: Bus factor",
+      "https://en.wikipedia.org/w/index.php?search=Bus%20factor&go=Go"
+     ]
+    }
+   ],
+   "de": {
+    "label": "Der Held",
+    "say": "„Ohne mich läuft hier gar nichts.“",
+    "wahr": "Einsatz und Können sind echt. In der Krise rettet oft eine Person das Projekt.",
+    "kippt": "Das Wissen sitzt in einem Kopf. Der Held arbeitet nachts, erklärt nichts und wird unersetzlich. Das Team lernt nicht, der Bus-Faktor ist eins, und die Rettung von heute ist das Risiko von morgen.",
+    "stellen": "Beck, XP: Collective Ownership, Pair Programming; Hunt/Subramaniam: „Be a Mentor“, „Keep Others Informed“",
+    "bsp": "Nur eine Person darf deployen. Urlaub wird zum Projektrisiko."
+   },
+   "en": {
+    "label": "The hero",
+    "say": "“Nothing runs here without me.”",
+    "wahr": "Commitment and skill are real. In a crisis one person often saves the project.",
+    "kippt": "The knowledge sits in one head. The hero works nights, explains nothing and becomes irreplaceable. The team does not learn, the bus factor is one, and today’s rescue is tomorrow’s risk.",
+    "stellen": "Beck, XP: Collective Ownership, Pair Programming; Hunt/Subramaniam: “Be a Mentor”, “Keep Others Informed”",
+    "bsp": "Only one person may deploy. Holidays become a project risk."
+   }
+  },
+  {
+   "id": "crunch",
+   "k": "F",
+   "x": -0.72,
+   "y": 0.36,
+   "links": [
+    {
+     "de": [
+      "Wikipedia: Crunch (Videospielentwicklung)",
+      "https://de.wikipedia.org/w/index.php?search=Crunch%20(Videospielentwicklung)&go=Go"
+     ],
+     "en": [
+      "Wikipedia: Crunch (video games)",
+      "https://en.wikipedia.org/w/index.php?search=Crunch%20(video%20games)&go=Go"
+     ]
+    }
+   ],
+   "de": {
+    "label": "Crunch",
+    "say": "„Nur noch bis zum Release, dann wird es ruhiger.“",
+    "wahr": "Vor einem Termin kann ein kurzer Endspurt richtig sein. Einsatz zeigt, dass es einem wichtig ist.",
+    "kippt": "Der Endspurt wird zum Dauerzustand. Müde Menschen machen Fehler, die neue Arbeit erzeugen; das Tempo sieht hoch aus und sinkt. Erschöpfung sieht von außen aus wie Engagement.",
+    "stellen": "Beck, XP Explained: „Sustainable Pace“ (in der ersten Auflage „40-Stunden-Woche“); Agiles Manifest, Prinzip 8",
+    "bsp": "Wochenendarbeit als Normalfall, hohe Fluktuation, Fehler nach jedem Release."
+   },
+   "en": {
+    "label": "Crunch",
+    "say": "“Just until the release, then it will calm down.”",
+    "wahr": "Before a deadline a short final push can be right. Commitment shows that it matters.",
+    "kippt": "The final push becomes permanent. Tired people make mistakes that create new work; the pace looks high and drops. Exhaustion looks like commitment from outside.",
+    "stellen": "Beck, XP Explained: “Sustainable Pace” (“40-hour week” in the first edition); Agile Manifesto, principle 8",
+    "bsp": "Weekend work as the norm, high turnover, bugs after every release."
+   }
+  },
+  {
+   "id": "featurefabrik",
+   "k": "D",
+   "x": -0.85,
+   "y": 0.6,
+   "links": [
+    {
+     "de": [
+      "Practices of an Agile Developer (Pragmatic Bookshelf)",
+      "https://pragprog.com/titles/pad/practices-of-an-agile-developer/"
+     ],
+     "en": [
+      "Practices of an Agile Developer (Pragmatic Bookshelf)",
+      "https://pragprog.com/titles/pad/practices-of-an-agile-developer/"
+     ]
+    }
+   ],
+   "de": {
+    "label": "Feature-Fabrik",
+    "say": "„Was haben wir diesen Monat ausgeliefert?“",
+    "wahr": "Software ist für ihre Nutzer da, und neue Funktionen sind sichtbarer Nutzen.",
+    "kippt": "Gezählt wird die Ausgabe, nicht die Wirkung. Ein Feature nach dem anderen, nie gemessen, ob es hilft, nie aufgeräumt. Die Fabrik produziert, bis sie unter ihrem eigenen Bestand erstickt.",
+    "stellen": "Hunt/Subramaniam: „Work for Outcome“, „Listen to Users“; Agiles Manifest, Prinzip 10 (Einfachheit: die Kunst, Arbeit nicht zu tun)",
+    "bsp": "Eine Roadmap voller Features, aber keine Zahl dazu, ob die letzten genutzt werden."
+   },
+   "en": {
+    "label": "Feature factory",
+    "say": "“What did we ship this month?”",
+    "wahr": "Software exists for its users, and new features are visible value.",
+    "kippt": "Output is counted, not outcome. One feature after another, never checked whether it helps, never tidied. The factory produces until it suffocates under its own stock.",
+    "stellen": "Hunt/Subramaniam: “Work for Outcome”, “Listen to Users”; Agile Manifesto, principle 10 (simplicity: the art of maximising the work not done)",
+    "bsp": "A roadmap full of features, but no figure on whether the last ones are used."
+   }
+  },
+  {
+   "id": "velocity",
+   "k": "D",
+   "x": -0.48,
+   "y": 0.72,
+   "links": [
+    {
+     "de": [
+      "Wikipedia: Goodhartsches Gesetz",
+      "https://de.wikipedia.org/w/index.php?search=Goodhartsches%20Gesetz&go=Go"
+     ],
+     "en": [
+      "Wikipedia: Goodhart's law",
+      "https://en.wikipedia.org/w/index.php?search=Goodhart's%20law&go=Go"
+     ]
+    }
+   ],
+   "de": {
+    "label": "Velocity jagen",
+    "say": "„Unsere Velocity ist um 20 Prozent gestiegen.“",
+    "wahr": "Ein Team, das sein Tempo kennt, kann besser planen. Messen ist hilfreich.",
+    "kippt": "Das Maß wird zum Ziel. Story Points werden größer geschätzt, Qualität wird geopfert, damit die Kurve steigt. Goodhart: Eine Kennzahl, die zum Ziel wird, misst nicht mehr.",
+    "stellen": "Goodhart (1975); Agiles Manifest, Prinzip 7; Hunt/Subramaniam: „Measure Real Progress“",
+    "bsp": "Diagramme im Management-Meeting, die niemand mit dem Zustand des Codes vergleicht."
+   },
+   "en": {
+    "label": "Chasing velocity",
+    "say": "“Our velocity went up 20 percent.”",
+    "wahr": "A team that knows its pace can plan better. Measuring helps.",
+    "kippt": "The measure becomes the target. Story points get inflated, quality is sacrificed so the curve rises. Goodhart: a metric that becomes a target no longer measures.",
+    "stellen": "Goodhart (1975); Agile Manifesto, principle 7; Hunt/Subramaniam: “Measure Real Progress”",
+    "bsp": "Charts in management meetings that nobody compares with the state of the code."
+   }
+  },
+  {
+   "id": "altlast",
+   "k": "B",
+   "x": -0.18,
+   "y": 0.88,
+   "links": [
+    {
+     "de": [
+      "Foote & Yoder: Big Ball of Mud (1997)",
+      "http://www.laputan.org/mud/"
+     ],
+     "en": [
+      "Foote & Yoder: Big Ball of Mud (1997)",
+      "http://www.laputan.org/mud/"
+     ]
+    },
+    {
+     "de": [
+      "Wikipedia: Big Ball of Mud",
+      "https://de.wikipedia.org/w/index.php?search=Big%20Ball%20of%20Mud&go=Go"
+     ],
+     "en": [
+      "Wikipedia: Big Ball of Mud",
+      "https://en.wikipedia.org/w/index.php?search=Big%20Ball%20of%20Mud&go=Go"
+     ]
+    }
+   ],
+   "de": {
+    "label": "Ist eh alles Altlast",
+    "say": "„Der Code ist Mist. Da ist nichts mehr zu retten.“",
+    "wahr": "Manche Systeme sind wirklich in schlechtem Zustand. Das ehrlich zu sagen, ist besser als Schönfärberei.",
+    "kippt": "Aus der Diagnose wird Resignation. Weil ohnehin alles verloren scheint, lohnt sich keine Verbesserung, und der „große Matschklumpen“ wächst weiter. Zynismus sieht aus wie Realismus.",
+    "stellen": "Foote & Yoder, Big Ball of Mud (1997); Feathers, Working Effectively with Legacy Code (2004)",
+    "bsp": "„Legacy“ als Schimpfwort. Neue Leute werden vor dem Code gewarnt statt eingeführt."
+   },
+   "en": {
+    "label": "It’s all legacy anyway",
+    "say": "“The code is rubbish. There’s nothing left to save.”",
+    "wahr": "Some systems really are in bad shape. Saying so honestly is better than whitewashing.",
+    "kippt": "The diagnosis turns into resignation. Since everything seems lost anyway, no improvement is worth it, and the big ball of mud keeps growing. Cynicism looks like realism.",
+    "stellen": "Foote & Yoder, Big Ball of Mud (1997); Feathers, Working Effectively with Legacy Code (2004)",
+    "bsp": "“Legacy” as a swear word. New people are warned about the code instead of introduced to it."
+   }
+  },
+  {
+   "id": "bduf",
+   "k": "A",
+   "x": 0.6,
+   "y": -0.35,
+   "links": [
+    {
+     "de": [
+      "Wikipedia: Big Design Up Front",
+      "https://de.wikipedia.org/w/index.php?search=Big%20Design%20Up%20Front&go=Go"
+     ],
+     "en": [
+      "Wikipedia: Big Design Up Front",
+      "https://en.wikipedia.org/w/index.php?search=Big%20Design%20Up%20Front&go=Go"
+     ]
+    },
+    {
+     "de": [
+      "Wikipedia: Wasserfallmodell",
+      "https://de.wikipedia.org/w/index.php?search=Wasserfallmodell&go=Go"
+     ],
+     "en": [
+      "Wikipedia: Waterfall model",
+      "https://en.wikipedia.org/w/index.php?search=Waterfall%20model&go=Go"
+     ]
+    }
+   ],
+   "de": {
+    "label": "Großer Entwurf vorab",
+    "say": "„Erst wenn die Architektur steht, schreiben wir Code.“",
+    "wahr": "Nachdenken vor dem Bauen ist gut. Manche Entscheidungen sind teuer zu ändern und verdienen Sorgfalt.",
+    "kippt": "Der Entwurf wird fertig gedacht, bevor es Rückmeldung gibt. Er beantwortet Fragen, die niemand gestellt hat, und verfehlt die, die erst beim Bauen auftauchen. Danach wird er verteidigt statt verbessert.",
+    "stellen": "Beck, XP: Incremental Design; Fowler, Is Design Dead? (2000); Poppendieck: „Last Responsible Moment“",
+    "bsp": "Ein Architekturdokument mit 200 Seiten, das beim ersten Release schon nicht mehr stimmt."
+   },
+   "en": {
+    "label": "Big design up front",
+    "say": "“We write code only once the architecture is done.”",
+    "wahr": "Thinking before building is good. Some decisions are expensive to change and deserve care.",
+    "kippt": "The design is thought through before there is any feedback. It answers questions nobody asked and misses the ones that only appear while building. Afterwards it is defended instead of improved.",
+    "stellen": "Beck, XP: Incremental Design; Fowler, Is Design Dead? (2000); Poppendieck: “last responsible moment”",
+    "bsp": "A 200-page architecture document that is already wrong at the first release."
+   }
+  },
+  {
+   "id": "paralyse",
+   "k": "F",
+   "x": 0.86,
+   "y": -0.6,
+   "links": [
+    {
+     "de": [
+      "Wikipedia: Analyseparalyse",
+      "https://de.wikipedia.org/w/index.php?search=Analyseparalyse&go=Go"
+     ],
+     "en": [
+      "Wikipedia: Analysis paralysis",
+      "https://en.wikipedia.org/w/index.php?search=Analysis%20paralysis&go=Go"
+     ]
+    }
+   ],
+   "de": {
+    "label": "Analyse-Paralyse",
+    "say": "„Wir sind noch nicht so weit. Erst müssen wir alles verstehen.“",
+    "wahr": "Gründlichkeit ist eine Tugend. Wer ein Problem nicht versteht, löst das falsche.",
+    "kippt": "Die Gründlichkeit dient der Angst vor dem ersten Schritt. Es wird geprüft, verglichen, recherchiert, und nie ausgeliefert, weil jede Auslieferung bewertet werden könnte. Angst sieht aus wie Sorgfalt.",
+    "stellen": "Hunt/Subramaniam: „Use Short Iterations, Release in Increments“, „Keep It Releasable“",
+    "bsp": "Die dritte Evaluierungsrunde für ein Framework. Ein Prototyp, der nie Nutzer sieht."
+   },
+   "en": {
+    "label": "Analysis paralysis",
+    "say": "“We’re not ready yet. First we have to understand everything.”",
+    "wahr": "Thoroughness is a virtue. Whoever doesn’t understand a problem solves the wrong one.",
+    "kippt": "Thoroughness serves the fear of the first step. Things are checked, compared, researched, and never shipped, because every release could be judged. Fear looks like care.",
+    "stellen": "Hunt/Subramaniam: “Use Short Iterations, Release in Increments”, “Keep It Releasable”",
+    "bsp": "The third evaluation round for a framework. A prototype that never sees a user."
+   }
+  },
+  {
+   "id": "architekt",
+   "k": "E",
+   "x": 0.42,
+   "y": -0.75,
+   "links": [
+    {
+     "de": [
+      "Practices of an Agile Developer (Pragmatic Bookshelf)",
+      "https://pragprog.com/titles/pad/practices-of-an-agile-developer/"
+     ],
+     "en": [
+      "Practices of an Agile Developer (Pragmatic Bookshelf)",
+      "https://pragprog.com/titles/pad/practices-of-an-agile-developer/"
+     ]
+    }
+   ],
+   "de": {
+    "label": "Architekt im Elfenbeinturm",
+    "say": "„Ich entwerfe, die anderen setzen um.“",
+    "wahr": "Überblick ist wertvoll, und jemand muss das Ganze im Blick halten.",
+    "kippt": "Der Überblick löst sich vom Code. Wer nicht mehr selbst programmiert, bekommt keine Rückmeldung, und seine Entwürfe werden schön und falsch. Die Rolle wird zum Rang.",
+    "stellen": "Hunt/Subramaniam: „Architects Must Write Code“; Conway (1968): Systeme spiegeln die Kommunikation der Organisation",
+    "bsp": "Diagramme, die niemand im Team wiedererkennt. Entscheidungen ohne die, die sie ausbaden."
+   },
+   "en": {
+    "label": "Ivory-tower architect",
+    "say": "“I design, the others implement.”",
+    "wahr": "Overview is valuable, and someone has to keep the whole in view.",
+    "kippt": "The overview detaches from the code. Whoever no longer programs gets no feedback, and the designs become beautiful and wrong. The role becomes a rank.",
+    "stellen": "Hunt/Subramaniam: “Architects Must Write Code”; Conway (1968): systems mirror the organisation’s communication",
+    "bsp": "Diagrams nobody on the team recognises. Decisions made without those who live with them."
+   }
+  },
+  {
+   "id": "dogma",
+   "k": "E",
+   "x": 0.2,
+   "y": -0.5,
+   "links": [
+    {
+     "de": [
+      "Wikipedia: Clean Code",
+      "https://de.wikipedia.org/w/index.php?search=Clean%20Code&go=Go"
+     ],
+     "en": [
+      "Wikipedia: Clean Code",
+      "https://en.wikipedia.org/w/index.php?search=Clean%20Code&go=Go"
+     ]
+    }
+   ],
+   "de": {
+    "label": "Clean Code als Dogma",
+    "say": "„So schreibt man keinen Code.“",
+    "wahr": "Lesbarer, sauberer Code macht Ändern leicht. Regeln helfen, ihn zu erreichen.",
+    "kippt": "Die Regeln werden zur Identität. Man streitet um Formen statt um Wirkung, belehrt statt erklärt, und die Reinheit des Codes wird wichtiger als der, der ihn braucht.",
+    "stellen": "Beck: vier Regeln des einfachen Designs (in dieser Reihenfolge: läuft die Tests, zeigt die Absicht, keine Doppelung, möglichst wenig Elemente); Hunt/Subramaniam: „Criticize Ideas, Not People“",
+    "bsp": "Code-Reviews mit fünfzig Stilkommentaren und keinem zur Sache."
+   },
+   "en": {
+    "label": "Clean code as dogma",
+    "say": "“That’s not how you write code.”",
+    "wahr": "Readable, clean code makes change easy. Rules help to get there.",
+    "kippt": "The rules become an identity. People argue about form instead of effect, lecture instead of explain, and the purity of the code matters more than the person who needs it.",
+    "stellen": "Beck: four rules of simple design (in this order: passes the tests, reveals intention, no duplication, fewest elements); Hunt/Subramaniam: “Criticize Ideas, Not People”",
+    "bsp": "Code reviews with fifty style comments and none on the substance."
+   }
+  },
+  {
+   "id": "vorrat",
+   "k": "A",
+   "x": 0.75,
+   "y": -0.15,
+   "links": [
+    {
+     "de": [
+      "Wikipedia: Spekulative Allgemeinheit",
+      "https://de.wikipedia.org/w/index.php?search=Spekulative%20Allgemeinheit&go=Go"
+     ],
+     "en": [
+      "Wikipedia: Speculative generality",
+      "https://en.wikipedia.org/w/index.php?search=Speculative%20generality&go=Go"
+     ]
+    },
+    {
+     "de": [
+      "Martin Fowler: Yagni",
+      "https://martinfowler.com/bliki/Yagni.html"
+     ],
+     "en": [
+      "Martin Fowler: Yagni",
+      "https://martinfowler.com/bliki/Yagni.html"
+     ]
+    }
+   ],
+   "de": {
+    "label": "Für alle Fälle gerüstet",
+    "say": "„Das bauen wir gleich so, dass es später alles kann.“",
+    "wahr": "Wer die Zukunft mitdenkt, erspart sich manchen Umbau. Erweiterbarkeit ist ein echtes Ziel.",
+    "kippt": "Die Zukunft wird vorweggenommen statt offen gehalten. Abstraktionen für Fälle, die nie kommen, machen den Code schwerer zu ändern, auch für die Fälle, die wirklich kommen. Flexibilität auf Vorrat ist Starrheit.",
+    "stellen": "Fowler, Refactoring: Code-Smell „Speculative Generality“; Beck, XP: „Do the simplest thing that could possibly work“",
+    "bsp": "Konfigurationsdateien für Optionen, die niemand setzt. Fünf Schichten für eine Datenbanktabelle."
+   },
+   "en": {
+    "label": "Ready for anything",
+    "say": "“Let’s build it right away so it can do everything later.”",
+    "wahr": "Whoever thinks ahead saves some rebuilding. Extensibility is a real goal.",
+    "kippt": "The future is anticipated instead of kept open. Abstractions for cases that never come make the code harder to change, even for the cases that do come. Flexibility in stock is rigidity.",
+    "stellen": "Fowler, Refactoring: code smell “Speculative Generality”; Beck, XP: “Do the simplest thing that could possibly work”",
+    "bsp": "Configuration files for options nobody sets. Five layers for one database table."
+   }
+  },
+  {
+   "id": "framework",
+   "k": "D",
+   "x": 0.5,
+   "y": 0.2,
+   "links": [
+    {
+     "de": [
+      "Wikipedia: Not-invented-here-Syndrom",
+      "https://de.wikipedia.org/w/index.php?search=Not-invented-here-Syndrom&go=Go"
+     ],
+     "en": [
+      "Wikipedia: Not invented here",
+      "https://en.wikipedia.org/w/index.php?search=Not%20invented%20here&go=Go"
+     ]
+    }
+   ],
+   "de": {
+    "label": "Das eigene Framework",
+    "say": "„Bevor wir die App bauen, bauen wir ein Framework dafür.“",
+    "wahr": "Gute Werkzeuge vervielfachen die Arbeit. Manchmal gibt es das passende nicht.",
+    "kippt": "Das Werkzeug wird zum Projekt. Man baut die Plattform statt des Produkts, löst allgemeine Probleme statt des eigenen, und der Nutzer wartet.",
+    "stellen": "Hunt/Subramaniam: „Justify Technology Use“; Brooks: Second-System Effect",
+    "bsp": "Ein internes Framework mit eigener Doku, das ein einziges Produkt trägt."
+   },
+   "en": {
+    "label": "Our own framework",
+    "say": "“Before we build the app, we’ll build a framework for it.”",
+    "wahr": "Good tools multiply work. Sometimes the right one doesn’t exist.",
+    "kippt": "The tool becomes the project. People build the platform instead of the product, solve general problems instead of their own, and the user waits.",
+    "stellen": "Hunt/Subramaniam: “Justify Technology Use”; Brooks: Second-System Effect",
+    "bsp": "An in-house framework with its own docs that carries a single product."
+   }
+  },
+  {
+   "id": "microservices",
+   "k": "G",
+   "x": 0.82,
+   "y": 0.3,
+   "links": [
+    {
+     "de": [
+      "Martin Fowler: Monolith First",
+      "https://martinfowler.com/bliki/MonolithFirst.html"
+     ],
+     "en": [
+      "Martin Fowler: Monolith First",
+      "https://martinfowler.com/bliki/MonolithFirst.html"
+     ]
+    },
+    {
+     "de": [
+      "Wikipedia: Microservices",
+      "https://de.wikipedia.org/w/index.php?search=Microservices&go=Go"
+     ],
+     "en": [
+      "Wikipedia: Microservices",
+      "https://en.wikipedia.org/w/index.php?search=Microservices&go=Go"
+     ]
+    }
+   ],
+   "de": {
+    "label": "Microservices für alles",
+    "say": "„Netflix macht es auch so.“",
+    "wahr": "Kleine, unabhängige Teile lassen sich einzeln ändern und ausliefern. Das kann Evolvierbarkeit stark fördern.",
+    "kippt": "Die Form wird ohne ihre Voraussetzungen übernommen: ohne automatisierten Betrieb, ohne klare fachliche Grenzen, ohne die Teamgröße, für die sie gedacht war. Aus einem Monolithen wird ein verteilter Monolith.",
+    "stellen": "Fowler, Monolith First (2015); Conway (1968)",
+    "bsp": "Zwanzig Dienste für drei Entwickler. Jede Änderung braucht fünf gleichzeitige Deployments."
+   },
+   "en": {
+    "label": "Microservices for everything",
+    "say": "“Netflix does it too.”",
+    "wahr": "Small, independent parts can be changed and shipped one by one. That can strongly support evolvability.",
+    "kippt": "The form is adopted without its prerequisites: without automated operations, without clear domain boundaries, without the team size it was meant for. A monolith becomes a distributed monolith.",
+    "stellen": "Fowler, Monolith First (2015); Conway (1968)",
+    "bsp": "Twenty services for three developers. Every change needs five simultaneous deployments."
+   }
+  },
+  {
+   "id": "neuschreiben",
+   "k": "B",
+   "x": 0.7,
+   "y": 0.6,
+   "links": [
+    {
+     "de": [
+      "Joel Spolsky: Things You Should Never Do, Part I (2000)",
+      "https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/"
+     ],
+     "en": [
+      "Joel Spolsky: Things You Should Never Do, Part I (2000)",
+      "https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/"
+     ]
+    },
+    {
+     "de": [
+      "Martin Fowler: Strangler Fig",
+      "https://martinfowler.com/bliki/StranglerFigApplication.html"
+     ],
+     "en": [
+      "Martin Fowler: Strangler Fig",
+      "https://martinfowler.com/bliki/StranglerFigApplication.html"
+     ]
+    }
+   ],
+   "de": {
+    "label": "Diesmal machen wir es richtig",
+    "say": "„Wir schreiben alles neu, diesmal sauber.“",
+    "wahr": "Manchmal ist ein Neuanfang nötig: wenn die Technik tot ist oder die Anforderungen ganz andere sind.",
+    "kippt": "Der Neuanfang verspricht Erlösung von allen Schulden. Das alte Wissen geht verloren, das neue System muss erst die alten Fehler wiederentdecken, und während des Umbaus steht alles still. Brooks: Das zweite System wird überladen.",
+    "stellen": "Spolsky, Things You Should Never Do (2000); Brooks, The Mythical Man-Month (1975): Second-System Effect; Fowler: Strangler Fig",
+    "bsp": "Ein Neubau, der nach zwei Jahren noch nicht kann, was das alte System konnte."
+   },
+   "en": {
+    "label": "This time we’ll do it right",
+    "say": "“We’ll rewrite everything, cleanly this time.”",
+    "wahr": "Sometimes a fresh start is needed: when the technology is dead or the requirements are entirely different.",
+    "kippt": "The fresh start promises redemption from all debt. The old knowledge is lost, the new system first has to rediscover the old bugs, and everything stands still during the rebuild. Brooks: the second system gets overloaded.",
+    "stellen": "Spolsky, Things You Should Never Do (2000); Brooks, The Mythical Man-Month (1975): second-system effect; Fowler: Strangler Fig",
+    "bsp": "A rebuild that after two years still can’t do what the old system could."
+   }
+  },
+  {
+   "id": "prozess",
+   "k": "D",
+   "x": 0.4,
+   "y": 0.8,
+   "links": [
+    {
+     "de": [
+      "Manifest für Agile Softwareentwicklung",
+      "https://agilemanifesto.org/iso/de/manifesto.html"
+     ],
+     "en": [
+      "Manifesto for Agile Software Development",
+      "https://agilemanifesto.org/"
+     ]
+    }
+   ],
+   "de": {
+    "label": "Prozess über alles",
+    "say": "„Das steht so im Prozess.“",
+    "wahr": "Absprachen und Abläufe entlasten. Ein Team braucht gemeinsame Regeln.",
+    "kippt": "Der Prozess wird wichtiger als das, wofür er da ist. Dokumente, Freigaben und Zertifikate ersetzen das Gespräch und die laufende Software. Das Manifest sagt es umgekehrt: Menschen vor Prozessen.",
+    "stellen": "Agiles Manifest (2001): „Individuen und Interaktionen mehr als Prozesse und Werkzeuge“",
+    "bsp": "Drei Freigaben für eine Textänderung. Ein Ticket-System, das mehr Zeit kostet als die Arbeit."
+   },
+   "en": {
+    "label": "Process above all",
+    "say": "“That’s what the process says.”",
+    "wahr": "Agreements and routines take load off. A team needs shared rules.",
+    "kippt": "The process becomes more important than what it is for. Documents, sign-offs and certificates replace conversation and running software. The manifesto says the opposite: people over processes.",
+    "stellen": "Agile Manifesto (2001): “Individuals and interactions over processes and tools”",
+    "bsp": "Three sign-offs for a text change. A ticket system that costs more time than the work."
+   }
+  },
+  {
+   "id": "cargo",
+   "k": "G",
+   "x": 0.1,
+   "y": 0.45,
+   "links": [
+    {
+     "de": [
+      "Martin Fowler: Flaccid Scrum",
+      "https://martinfowler.com/bliki/FlaccidScrum.html"
+     ],
+     "en": [
+      "Martin Fowler: Flaccid Scrum",
+      "https://martinfowler.com/bliki/FlaccidScrum.html"
+     ]
+    },
+    {
+     "de": [
+      "Wikipedia: Cargo-Kult-Wissenschaft",
+      "https://de.wikipedia.org/w/index.php?search=Cargo-Kult-Wissenschaft&go=Go"
+     ],
+     "en": [
+      "Wikipedia: Cargo cult science",
+      "https://en.wikipedia.org/w/index.php?search=Cargo%20cult%20science&go=Go"
+     ]
+    }
+   ],
+   "de": {
+    "label": "Cargo-Kult-Agilität",
+    "say": "„Wir machen Scrum: Wir haben Stand-ups und Sprints.“",
+    "wahr": "Rituale geben Takt und Rahmen. Wer anfängt, braucht oft zuerst die Form.",
+    "kippt": "Die Form bleibt, der Sinn fehlt. Stand-ups ohne Abstimmung, Sprints ohne lauffähiges Ergebnis, Retrospektiven ohne Folgen. Feynman: Man baut die Landebahn nach, aber es landen keine Flugzeuge.",
+    "stellen": "Feynman, Cargo Cult Science (1974); Fowler, Flaccid Scrum (2009); Beck: Die XP-Praktiken stützen sich gegenseitig",
+    "bsp": "Ein Scrum-Board an der Wand, aber Releases einmal im Jahr."
+   },
+   "en": {
+    "label": "Cargo-cult agile",
+    "say": "“We do Scrum: we have stand-ups and sprints.”",
+    "wahr": "Rituals give rhythm and frame. Beginners often need the form first.",
+    "kippt": "The form stays, the meaning is gone. Stand-ups without coordination, sprints without a working result, retrospectives without consequences. Feynman: you rebuild the runway, but no planes land.",
+    "stellen": "Feynman, Cargo Cult Science (1974); Fowler, Flaccid Scrum (2009); Beck: the XP practices support each other",
+    "bsp": "A Scrum board on the wall, but releases once a year."
+   }
+  }
+ ],
+ "glossary": {
+  "de": {
+   "YAGNI": "„You Aren’t Gonna Need It“: Regel aus Extreme Programming, nichts für eine bloß vermutete Zukunft zu bauen",
+   "Refactoring": "die innere Struktur von Code verbessern, ohne sein Verhalten zu ändern, in kleinen, durch Tests abgesicherten Schritten",
+   "Extreme Programming": "agile Methode von Kent Beck (1990er): kleine Releases, Tests zuerst, Pair Programming, fortlaufendes Refactoring",
+   "Velocity": "in Scrum die Menge an geschätzter Arbeit (Story Points), die ein Team pro Sprint erledigt",
+   "Story Points": "relative Schätzeinheit für den Aufwand einer Aufgabe",
+   "Bus-Faktor": "wie viele Personen ausfallen müssten (etwa „vom Bus überfahren“), bis ein Projekt stillsteht",
+   "Strangler Fig": "„Würgefeige“: ein altes System schrittweise ersetzen, indem das neue um es herumwächst (Fowler)",
+   "Code-Smell": "Anzeichen im Code, das auf ein tieferes Strukturproblem hindeutet (Fowler/Beck)",
+   "Monolith": "eine Anwendung, die als ein einziges Stück gebaut und ausgeliefert wird",
+   "Vibe Coding": "Programmieren, bei dem man KI-generierten Code übernimmt, ohne ihn zu lesen (Karpathy, 2025)",
+   "Pair Programming": "zwei Personen arbeiten an einem Rechner, eine schreibt, eine denkt mit; die Rollen wechseln",
+   "Crunch": "lange Phasen von Überstunden vor einem Termin, besonders in der Spieleentwicklung"
+  },
+  "en": {
+   "YAGNI": "“You Aren’t Gonna Need It”: Extreme Programming rule not to build for a merely presumed future",
+   "Refactoring": "improving the internal structure of code without changing its behaviour, in small steps secured by tests",
+   "Extreme Programming": "agile method by Kent Beck (1990s): small releases, tests first, pair programming, continuous refactoring",
+   "Velocity": "in Scrum, the amount of estimated work (story points) a team completes per sprint",
+   "story points": "relative unit for estimating the effort of a task",
+   "bus factor": "how many people would have to drop out (say, “hit by a bus”) before a project stalls",
+   "Strangler Fig": "replacing an old system step by step by letting the new one grow around it (Fowler)",
+   "code smell": "a sign in the code that points to a deeper structural problem (Fowler/Beck)",
+   "monolith": "an application built and shipped as a single piece",
+   "vibe coding": "programming by accepting AI-generated code without reading it (Karpathy, 2025)",
+   "Pair Programming": "two people work at one computer, one types, one thinks along; roles switch",
+   "Crunch": "long stretches of overtime before a deadline, especially in game development"
+  }
+ },
+ "linking": {
+  "tables": {},
+  "rules": []
+ }
+}
