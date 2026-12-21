@@ -299,6 +299,17 @@ await test('Fall „Selbstdenken“: Kants drei Maximen, gültige Punkte, Fallü
   assert.equal(c.hits.G.level, 'yes');
 });
 
+await test('Alle Fälle: DE und EN vollständig, sieben Klassen, gültige Punkte', async () => {
+  for (const c of faelle.cases) {
+    for (const l of ['de', 'en']) for (const f of ['name', 'desc', 'kern', 'open']) assert.ok(c[l]?.[f], `${c.id}: ${l}.${f} fehlt`);
+    for (const k of 'ABCDEFG') {
+      assert.ok(['yes', 'part', 'no'].includes(c.hits[k]?.level), `${c.id}: Klasse ${k}`);
+      assert.ok(c.hits[k].de && c.hits[k].en, `${c.id}: Text zu Klasse ${k}`);
+    }
+    for (const [m, ids] of Object.entries(c.points)) for (const id of ids) assert.ok(maps[m].entries.some(e => e.id === id), `${c.id}: ${m}#${id}`);
+  }
+});
+
 // ── Kant Atlas ──────────────────────────────────────────────────────────────
 const { splitKant, kantURL } = await import('./kant.js');
 
