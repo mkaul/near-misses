@@ -1,8 +1,8 @@
 {
   "format": "landkarte-faelle/1",
   "id": "faelle",
-  "version": 7,
-  "modified": "2026-12-14",
+  "version": 8,
+  "modified": "2026-12-21",
   "langs": [
     "de",
     "en"
@@ -460,6 +460,81 @@
         "islam": [
           "wahrheit",
           "scheich"
+        ]
+      }
+    },
+    {
+      "id": "allein-oder-eins",
+      "de": {
+        "name": "„Jeder ist allein“, „alles ist eins“",
+        "desc": "Auf die Angst, allein zu sein, gibt es zwei große Antworten. Die harte lautet: „Am Ende ist jeder allein. Wer das nicht aushält, macht sich etwas vor.“ Die tröstliche lautet: „Alles ist eins, also bin ich nie allein.“ Sie klingen wie Gegensätze und machen doch dieselbe Bewegung: Beide beantworten ein Gefühl mit einem Satz darüber, wie es letztlich ist. Die eine erklärt die Trennung zur Wahrheit, die andere die Einheit. Wer sich da fürchtet und worum, bleibt ungefragt. Der Fall prüft, was die Sätze tun, wenn man sie gegen die Angst einsetzt. Ob sie wahr sind, entscheidet er nicht.",
+        "kern": "An beiden ist etwas dran. Meinen Zahnschmerz und mein Sterben nimmt mir niemand ab, und wer sich für Zuwendung verbiegt, zahlt mit seiner Freiheit. Umgekehrt ist die Grenze zwischen mir und den anderen durchlässiger, als die Angst glaubt: Atem, Sprache und Stimmungen gehen hindurch. Die Bṛhadāraṇyaka-Upaniṣad hält beides zusammen. Das Selbst ist allein und fürchtet sich, bis es sieht, dass nichts anderes da ist, denn Furcht entsteht aus einem Zweiten. Gleich danach heißt es: Allein hatte es keine Freude, und es wünschte sich ein Zweites (BĀU 1.4.2–3).",
+        "open": "Was wäre das Echte? Die Traditionen antworten verschieden. Buddhismus: Wer das Begehren zum Gefährten hat, lebt auch im Wald zu zweit; wer es aufgegeben hat, lebt allein, auch mitten unter Menschen (SN 35.63). Alleinsein ist dann weder Schicksal noch Mangel. Christentum: „Es ist nicht gut, dass der Mensch allein ist“ (Gen 2,18), und Jesus sagt, als alle ihn verlassen: „Ich bin nicht allein, denn der Vater ist bei mir“ (Joh 16,32). Hier trägt ein Gegenüber, nicht das Einssein. Islam: Gott ist dem Menschen näher als die Halsschlagader (50:16), und trotzdem bittet Zakariyyā um ein Kind: „Lass mich nicht allein“ (21:89). Gottes Nähe macht den Wunsch nach Menschen nicht überflüssig. Nondualität: Das Abgrenzen ist etwas, das geschieht, kein Ding. Unterschiede bleiben, fraglich wird nur der Eigentümer, der hinter ihnen stehen soll. Ein Prüfstein für beide Sätze: Kann ich den anderen frei lassen, auch wenn er geht, und spüre ich dabei den Abschied? Die harte Antwort lässt leicht los, weil angeblich nie jemand da war. Die tröstliche muss den Abschied nicht spüren, weil angeblich niemand geht. Und manchmal fehlt keine Einsicht, sondern ein Mensch. Dann hilft ein Anruf mehr als eine Lehre. Offen bleibt, was übrig ist, wenn die Angst keinen Eigentümer mehr findet: ein Selbst, kein Selbst oder ein Gegenüber."
+      },
+      "en": {
+        "name": "“Everyone is alone”, “all is one”",
+        "desc": "There are two big answers to the fear of being alone. The hard one says: “In the end everyone is alone. Whoever can’t bear that is fooling themselves.” The consoling one says: “All is one, so I am never alone.” They sound like opposites and yet make the same move: both answer a feeling with a sentence about how things ultimately are. One declares separation to be the truth, the other oneness. Who is afraid here, and for what, goes unasked. The case examines what the sentences do when they are used against the fear. It does not decide whether they are true.",
+        "kern": "There is something in both. No one can take over my toothache or my dying, and whoever bends out of shape for affection pays with their freedom. Conversely, the border between me and others is more permeable than fear believes: breath, language and moods pass through it. The Bṛhadāraṇyaka Upaniṣad holds both together. The Self is alone and afraid until it sees that there is nothing else, for fear arises from a second. Right after that it says: alone, it had no joy, and it wished for a second (BĀU 1.4.2–3).",
+        "open": "What would the genuine thing be? The traditions answer differently. Buddhism: whoever has craving for a companion lives as two even in the forest; whoever has abandoned it lives alone even in the midst of people (SN 35.63). Being alone is then neither fate nor lack. Christianity: “It is not good that the man should be alone” (Gen 2:18), and Jesus says, as everyone leaves him: “I am not alone, for the Father is with me” (John 16:32). What carries here is someone who stands opposite, not oneness. Islam: God is closer to the human being than the jugular vein (50:16), and still Zechariah asks for a child: “Do not leave me alone” (21:89). God’s nearness does not make the wish for people superfluous. Nonduality: drawing a border is something that happens, not a thing. Differences remain; only the owner supposed to stand behind them becomes questionable. A touchstone for both sentences: can I leave the other free, even if they go, and do I feel the parting? The hard answer lets go easily because supposedly no one was ever there. The consoling one need not feel the parting because supposedly no one leaves. And sometimes what is missing is not insight but a person. Then a phone call helps more than a teaching. What remains open is what is left when the fear no longer finds an owner: a self, no self, or someone who stands opposite."
+      },
+      "hits": {
+        "A": {
+          "level": "yes",
+          "de": "Beide machen etwas Festes daraus. Die harte Antwort setzt ein abgeschlossenes Ich als letzte Tatsache, die tröstliche ein großes Eines, in dem man wohnen kann. Aus „keine scharfe Grenze gefunden“ folgt aber weder das eine noch das andere.",
+          "en": "Both make something solid out of it. The hard answer posits a sealed-off I as the final fact, the consoling one a big One to live in. But neither follows from “no sharp border found”."
+        },
+        "B": {
+          "level": "part",
+          "de": "Nur die harte Antwort: Aus „niemand kann für mich leben“ wird „Verbundenheit ist Selbsttäuschung“. Damit ist auch der andere weggewischt, der gerade da ist.",
+          "en": "Only the hard answer: “no one can live my life for me” becomes “connection is self-deception”. That also wipes away the other person who is there right now."
+        },
+        "C": {
+          "level": "part",
+          "de": "Wenn der große Satz das kleine Gespräch erspart: „Jeder ist allein“ statt einer Entschuldigung, „wir sind doch eins“ statt der Frage, wie es dem anderen geht.",
+          "en": "When the big sentence saves you the small conversation: “everyone is alone” instead of an apology, “we are one anyway” instead of asking how the other is doing."
+        },
+        "D": {
+          "level": "no",
+          "de": "Es geht um einen Satz, nicht um eine Methode. Erst wer das Gefühl der Einheit immer wieder herstellen muss, um nicht allein zu sein, landet hier.",
+          "en": "This is about a sentence, not a method. Only someone who has to keep producing the feeling of oneness in order not to be alone ends up here."
+        },
+        "E": {
+          "level": "part",
+          "de": "Die harte Antwort kennt den Stolz dessen, der die Wahrheit aushält, während die anderen Trost brauchen. Die tröstliche kann das Ich so weit machen, dass niemand mehr daneben Platz hat.",
+          "en": "The hard answer knows the pride of the one who can bear the truth while others need comfort. The consoling one can make the I so wide that no one has room beside it."
+        },
+        "F": {
+          "level": "yes",
+          "de": "Die Angst wird beantwortet, bevor sie gefühlt ist. Die harte Fassung sieht aus wie Mut, die tröstliche wie Frieden. Prüffrage: Fühle ich, oder weiche ich aus?",
+          "en": "The fear is answered before it has been felt. The hard version looks like courage, the consoling one like peace. Test question: am I feeling, or evading?"
+        },
+        "G": {
+          "level": "yes",
+          "de": "Jede Antwort hält eine Hälfte für das Ganze. Die Upaniṣad sagt beides nacheinander: ohne Zweites keine Furcht, ohne Zweites keine Freude. Wer nur den ersten Satz mitnimmt, hat Trost. Wer nur den zweiten mitnimmt, hat Mangel.",
+          "en": "Each answer takes one half for the whole. The Upaniṣad says both, one after the other: without a second no fear, without a second no joy. Whoever takes only the first sentence has consolation. Whoever takes only the second has lack."
+        }
+      },
+      "points": {
+        "buddha": [
+          "glas",
+          "inflation",
+          "bypass",
+          "bindung"
+        ],
+        "nonduality": [
+          "glas",
+          "vibes",
+          "zeuge",
+          "taub"
+        ],
+        "christ": [
+          "fern",
+          "kreuz",
+          "ohneliebe"
+        ],
+        "islam": [
+          "allesgott",
+          "leer"
         ]
       }
     }
