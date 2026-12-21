@@ -30,5 +30,13 @@
       "de": "Der verborgene Götze",
       "en": "The Hidden Idol"
     }
+  },
+  {
+    "id": "software",
+    "file": "maps/software.json",
+    "title": {
+      "de": "Landkarte der Evolvierbarkeit",
+      "en": "Map of Evolvability"
+    }
   }
 ]
