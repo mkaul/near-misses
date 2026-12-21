@@ -21,7 +21,7 @@
 <style>
 :root{
   --bg:#FBF8F3; --bg2:#F3EEE6; --card:#FFFFFF; --fg:#1C1828; --muted:#5F5970; --line:#E6DFD3;
-  --buddha:#E8642C; --christ:#3B5BDB; --islam:#12937A; --nondual:#C9348A; --editor:#0E7490;
+  --buddha:#E8642C; --christ:#3B5BDB; --islam:#12937A; --nondual:#C9348A; --editor:#0E7490; --software:#7048E8;
   --shadow:0 1px 2px rgba(28,24,40,.06),0 8px 28px rgba(28,24,40,.08);
   --shadow-hi:0 2px 4px rgba(28,24,40,.08),0 18px 48px rgba(28,24,40,.16);
   --serif:"Fraunces",Georgia,"Times New Roman",serif;
@@ -30,14 +30,14 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#110F19; --bg2:#18151F; --card:#1D1A27; --fg:#F2EFF8; --muted:#A9A3B8; --line:#2E2A3A;
-  --buddha:#FF8A4C; --christ:#7D9BFF; --islam:#3CCBA6; --nondual:#F06AB4; --editor:#38BDF8;
+  --buddha:#FF8A4C; --christ:#7D9BFF; --islam:#3CCBA6; --nondual:#F06AB4; --editor:#38BDF8; --software:#A78BFA;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.35);
   --shadow-hi:0 2px 4px rgba(0,0,0,.35),0 18px 48px rgba(0,0,0,.5);
   color-scheme:dark;
 }}
 :root[data-theme="dark"]{
   --bg:#110F19; --bg2:#18151F; --card:#1D1A27; --fg:#F2EFF8; --muted:#A9A3B8; --line:#2E2A3A;
-  --buddha:#FF8A4C; --christ:#7D9BFF; --islam:#3CCBA6; --nondual:#F06AB4; --editor:#38BDF8;
+  --buddha:#FF8A4C; --christ:#7D9BFF; --islam:#3CCBA6; --nondual:#F06AB4; --editor:#38BDF8; --software:#A78BFA;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.35);
   --shadow-hi:0 2px 4px rgba(0,0,0,.35),0 18px 48px rgba(0,0,0,.5);
   color-scheme:dark;
@@ -236,9 +236,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--fg)}
   <section class="hero">
     <div class="wrap">
       <div>
-        <span class="eyebrow"><i></i><span data-i="eyebrow">Vier interaktive Landkarten</span></span>
+        <span class="eyebrow"><i></i><span data-i="eyebrow">Fünf interaktive Landkarten</span></span>
         <h1 data-i="h1" data-html>Knapp daneben ist auch <span class="hl">daneben.</span></h1>
-        <p class="lead" data-i="lead" data-html>Manche Ansichten liegen so dicht an der echten Einsicht, dass man sie kaum unterscheiden kann. Gerade deshalb führen sie in die Irre. Diese Karten zeigen <strong>89 solcher Beinahe-Treffer</strong> aus Buddhismus, Christentum, Islam und heutiger Nondualität, jeden mit dem Echten, das er nachahmt.</p>
+        <p class="lead" data-i="lead" data-html>Manche Ansichten liegen so dicht an der echten Einsicht, dass man sie kaum unterscheiden kann. Gerade deshalb führen sie in die Irre. Diese Karten zeigen <strong>110 solcher Beinahe-Treffer</strong> aus Buddhismus, Christentum, Islam, heutiger Nondualität und Softwareentwicklung, jeden mit dem Echten, das er nachahmt.</p>
         <div class="cta">
           <a class="btn pri" href="#maps" data-i="ctaMaps">Karten entdecken <span aria-hidden="true">→</span></a>
           <a class="btn sec" href="#idea" data-i="ctaIdea">Was ist ein Near Miss?</a>
@@ -321,7 +321,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--fg)}
   <section id="maps" class="maps">
     <div class="wrap">
       <p class="kicker" data-i="mapsKicker">Die Karten</p>
-      <h2 data-i="mapsH">Vier Landkarten des Knapp-daneben</h2>
+      <h2 data-i="mapsH">Fünf Landkarten des Knapp-daneben</h2>
       <p class="sub" data-i="mapsSub">Jede Karte steht für sich. Zusammen zeigen sie, wie ähnlich die Fallen sind, und wie verschieden die Mitte, von der aus man sie sieht.</p>
 
       <div class="grid">
@@ -364,6 +364,15 @@ footer a{text-decoration:none}footer a:hover{color:var(--fg)}
             <div class="meta"><div class="chips"><span class="chip" data-i="c21">21 Positionen</span><span class="chip" data-i="c7">7 Klassen</span></div><span class="go" data-i="go" data-html>Karte öffnen <span>→</span></span></div>
           </div>
         </article>
+        <article class="card" style="--c:var(--software)">
+          <div class="img"><img src="assets/thumb-software.svg" alt="" width="640" height="400" loading="lazy"><span class="badge" data-i="tagSoftware">Software</span></div>
+          <div class="body">
+            <span class="ey" data-i="softwareEy">Extreme Programming · Agiles Manifest · KI</span>
+            <h3><a href="map-editor/index.html#software" data-viewer data-i="softwareT">Landkarte der Evolvierbarkeit</a></h3>
+            <p data-i="softwareP">Praktiken der Softwareentwicklung, die etwas Richtiges treffen und es verfehlen: vom „Läuft doch!“ bis zum Neuschreiben. In der Mitte Kent Becks Maßstab: Software, die heute läuft und morgen noch geändert werden kann.</p>
+            <div class="meta"><div class="chips"><span class="chip" data-i="c21">21 Positionen</span><span class="chip" data-i="c7">7 Klassen</span></div><span class="go" data-i="go" data-html>Karte öffnen <span>→</span></span></div>
+          </div>
+        </article>
       </div>
 
       <article class="card wide" id="editor" style="--c:var(--editor)">
@@ -371,7 +380,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--fg)}
         <div class="body">
           <span class="ey" data-i="editorEy">Für Autorinnen und Autoren</span>
           <h3><a href="map-editor/index.html" data-editor data-i="editorT">Karten-Editor</a></h3>
-          <p data-i="editorP">Alle vier Karten in einem Werkzeug: ansehen, Einträge direkt bearbeiten, eigene Karten als JSON laden und speichern.</p>
+          <p data-i="editorP">Alle fünf Karten in einem Werkzeug: ansehen, Einträge direkt bearbeiten, eigene Karten als JSON laden und speichern.</p>
           <ul class="feat">
             <li data-i="f1">Alle Karten an einem Ort</li>
             <li data-i="f2">Texte direkt im Bild bearbeiten</li>
@@ -389,7 +398,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--fg)}
     <div class="wrap">
       <p class="kicker" data-i="appsKicker">Anwendungen</p>
       <h2 data-i="appsH">Die Karten im Gebrauch</h2>
-      <p class="sub" data-i="appsSub">Ein Fall nimmt eine einzelne Haltung oder Übung und prüft sie mit den sieben Prüffragen. Das Ergebnis gilt für alle vier Karten: Auf jeder werden die Punkte hervorgehoben, die der Fall berührt.</p>
+      <p class="sub" data-i="appsSub">Ein Fall nimmt eine einzelne Haltung oder Übung und prüft sie mit den sieben Prüffragen. Das Ergebnis gilt für die vier Karten der Traditionen: Auf jeder werden die Punkte hervorgehoben, die der Fall berührt.</p>
       <a class="self-check" href="dialog.html" data-dialog hidden><strong data-i="selfH">Eigene Aussage prüfen</strong><span data-i="selfSub">Ein Satz, den du für wahr hältst. Sieben indirekte Fragen, Gegenprüfung, ein Profil A–G. Mit jeder der vier Karten.</span></a>
       <a class="self-check" href="dialog.html" data-dialog hidden><strong data-i="pairsH">Unterscheiden</strong><span data-i="pairsSub">Dreizehn Paare: der Near Miss gegen das Echte, das er nachahmt, und dieselbe Formulierung auf vier Karten. Dieselbe Bewegung oder nur dieselben Worte?</span></a>
       <div class="list" id="case-list" aria-live="polite"></div>
@@ -421,14 +430,14 @@ var T={
   en:{
     navIdea:"The idea",navMaps:"Maps",navApps:"Applications",navEditor:"Editor",
     appsKicker:"Applications",appsH:"The maps in use",
-    appsSub:"A case takes a single attitude or practice and checks it with the seven test questions. The result holds for all four maps: on each one the points the case touches are highlighted.",
+    appsSub:"A case takes a single attitude or practice and checks it with the seven test questions. The result holds for the four maps of the traditions: on each one the points the case touches are highlighted.",
     addCase:"+ Add your own case",
     selfH:"Examine your own statement",selfSub:"A statement you hold to be true. Seven indirect questions, a counter-check, a profile A–G. With any of the four maps.",
     pairsH:"Telling apart",pairsSub:"Thirteen pairs: the near miss against the genuine thing it imitates, and the same wording on four maps. The same movement or only the same words?",
     appsOwn:'Create your own cases in the <a href="map-editor/index.html?mode=edit#nonduality" data-editor>editor</a> under “Cases”.',
-    eyebrow:"Four interactive maps",
+    eyebrow:"Five interactive maps",
     h1:'A near miss is still <span class="hl">a miss.</span>',
-    lead:'Some views lie so close to real insight that you can hardly tell them apart. That is exactly why they lead astray. These maps show <strong>89 such near misses</strong> from Buddhism, Christianity, Islam and today’s nonduality, each with the real thing it imitates.',
+    lead:'Some views lie so close to real insight that you can hardly tell them apart. That is exactly why they lead astray. These maps show <strong>110 such near misses</strong> from Buddhism, Christianity, Islam, today’s nonduality and software development, each with the real thing it imitates.',
     ctaMaps:"Explore the maps →",ctaIdea:"What is a near miss?",
     targetTitle:"A target: the arrows land just beside the centre.",
     ideaKicker:"The idea",
@@ -449,7 +458,7 @@ var T={
     s1H:"The centre",s1P:"Each map is drawn from the centre of its tradition: the Pāli Canon, the Gospel, the Qur’an, your own experience.",
     s2H:"The distance",s2P:"The near misses lie around the centre. The further out, the further off. One click shows which insight a position imitates.",
     s3H:"The test question",s3P:"Seven classes of pitfall, each with a question. With it you can place a new text or thought yourself.",
-    mapsKicker:"The maps",mapsH:"Four maps of the near miss",
+    mapsKicker:"The maps",mapsH:"Five maps of the near miss",
     mapsSub:"Each map stands on its own. Together they show how similar the traps are, and how different the centre from which you see them.",
     tagBuddha:"Buddhism",buddhaEy:"Pāli Canon · Advaita",buddhaT:"Map of Near Misses",
     buddhaP:"Worldviews that invoke the Buddha or Advaita and land just beside the mark. Placed on two axes the Buddha drew himself: eternalism and annihilationism.",
@@ -459,10 +468,12 @@ var T={
     islamP:"The pious association you do not notice: from the Qur’an through the early Sufis and al-Ghazali to Rumi and his readers today.",
     tagNondual:"Nonduality",start:"Start here",nondualEy:"A map for the curious",nondualT:"A Near Miss Is Still a Miss",
     nondualP:"Today’s teachings on awakening, oneness and mindfulness, in everyday language. It invites you to look, not to believe: check every sentence against what you yourself experience.",
+    tagSoftware:"Software",softwareEy:"Extreme Programming · Agile Manifesto · AI",softwareT:"Map of Evolvability",
+    softwareP:"Software practices that hit something right and miss it: from “It works!” to the rewrite. In the middle, Kent Beck’s yardstick: software that runs today and can still be changed tomorrow.",
     c25:"25 positions",c20:"20 positions",c21:"21 positions",c7:"7 classes",
     go:"Open map <span>→</span>",
     tagEditor:"Tool",editorEy:"For authors",editorT:"Map Editor",
-    editorP:"All four maps in one tool: view them, edit entries in place, load and save your own maps as JSON.",
+    editorP:"All five maps in one tool: view them, edit entries in place, load and save your own maps as JSON.",
     f1:"All maps in one place",f2:"Edit text right in the map",f3:"German and English side by side",f4:"Your own maps as JSON",
     goEditor:"Open editor <span>→</span>",
     quote:"The map invites you to look, not to believe.",quoteSub:"Check every sentence against what you yourself experience.",
@@ -490,6 +501,8 @@ function apply(l){
   /* The dialogues need a web server (ES modules, fetch). */
   document.querySelectorAll("a[data-dialog]").forEach(function(a){a.href="dialog.html?lang="+l;a.hidden=!/^https?:$/.test(location.protocol)});
   document.querySelectorAll("a[data-editor]").forEach(function(a){var h=a.getAttribute("href"),hash=h.indexOf("#")>=0?h.slice(h.indexOf("#")):"";a.href=h.split("?")[0].split("#")[0]+"?lang="+l+"&mode=edit"+hash});
+  /* Maps that live only as JSON open in the editor's view mode; keep the #map hash. */
+  document.querySelectorAll("a[data-viewer]").forEach(function(a){var h=a.getAttribute("href"),hash=h.indexOf("#")>=0?h.slice(h.indexOf("#")):"";a.href=h.split("?")[0].split("#")[0]+"?lang="+l+"&mode=view"+hash});
   document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===l?"true":"false")});
 }
 document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){if(b.dataset.lang!==lang)apply(b.dataset.lang)})});
