@@ -202,7 +202,7 @@ const { buildPairDialog, pairResult, SAME } = await import('./unterscheidung.js'
 const { PAIRS } = await import('./paare.js');
 
 await test('Paare: Auswahl und Daten vollständig', async () => {
-  assert.equal(PAIRS.filter(p => p.kind === 'innen').length, 9);
+  assert.equal(PAIRS.filter(p => p.kind === 'innen').length, 10);
   assert.equal(PAIRS.filter(p => p.kind === 'quer').length, 4);
   assert.equal(PAIRS.filter(p => p.kind === 'schutz').length, 1);
   assert.equal(new Set(PAIRS.map(p => p.id)).size, PAIRS.length, 'ids eindeutig');

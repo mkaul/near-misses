@@ -1,8 +1,8 @@
 {
   "format": "landkarte-faelle/1",
   "id": "faelle",
-  "version": 8,
-  "modified": "2026-12-21",
+  "version": 9,
+  "modified": "2027-01-01",
   "langs": [
     "de",
     "en"
@@ -535,6 +535,78 @@
         "islam": [
           "allesgott",
           "leer"
+        ]
+      }
+    },
+    {
+      "id": "authentisch",
+      "de": {
+        "name": "„Ich bin eben authentisch“",
+        "desc": "Authentisch sein gilt als Tugend. Oft wird daraus die Regel, jedem Impuls sofort zu folgen: sagen, was einem gerade einfällt, gehen, wenn es eng wird, laut werden, wenn man wütend ist. Wer wartet oder überlegt, gilt dann als verstellt. Der Fall prüft diese Gleichsetzung von Echtheit und Impuls. Er prüft nicht, ob jemand seine Gefühle zeigen soll.",
+        "kern": "Sich dauernd zu verstellen macht unlebendig, und Gefühle sind kein Fehler. Jesus sieht seine Gegner voll Zorn an und trauert zugleich über sie (Mk 3,5). Jemand, der nie zeigt, was in ihm vorgeht, bleibt für andere unerreichbar. Echt sein heißt aber: wissen, was ich fühle, und mir und anderen nichts vormachen. Carl Rogers, der Echtheit zu einer Grundbedingung der Psychotherapie gemacht hat, stellt eigens klar, dass damit kein impulsives Herausplatzen gemeint ist (Rogers u. a. 1967).",
+        "open": "Was verwechselt wird, sind drei Dinge, die fast gleichzeitig kommen: die Körperempfindung (mir wird heiß), das Gefühl (ich bin wütend) und der Impuls (ich will zurückschlagen). Die Traditionen setzen den Schnitt an ähnlicher Stelle. Christentum: „Zürnt, aber sündigt nicht“ (Eph 4,26). Ob ein Gedanke die Seele beunruhigt, liegt nicht bei uns, wohl aber, ob er verweilt (Evagrius, Praktikos 6). Islam: Stark ist, wer sich im Zorn beherrscht (Bukhārī 6114). Buddhismus: Der erste Pfeil ist der Schmerz, der zweite sind Kummer und Widerstand, die man dazutut (SN 36.6). Nondualität: Das Gefühl ist jetzt da, der Impuls will etwas bewirken, was noch nicht ist. Uneins sind sie darin, was mit dem Gefühl selbst geschehen soll: nicht verweilen lassen, durchschauen oder ganz fühlen. Ein Prüfstein: Könnte ich es auch lassen? Wer warten kann, ohne sich zu verstellen, hat eine Wahl. Wer nicht warten kann, folgt einem Zwang und nennt ihn Freiheit. Offen bleibt das Handeln ohne Zögern, das kein blinder Impuls ist. Wer ein stürzendes Kind auffängt, wartet nicht und fühlt nicht erst nach. „Erst fühlen, dann handeln“ ist darum eine Übung und kein Gesetz."
+      },
+      "en": {
+        "name": "“I’m simply being authentic”",
+        "desc": "Being authentic counts as a virtue. Often it turns into the rule of following every impulse at once: saying whatever comes to mind, leaving when things get tight, getting loud when angry. Whoever waits or thinks it over is then seen as putting on an act. The case examines this equation of genuineness with impulse. It does not examine whether people should show their feelings.",
+        "kern": "Constant pretence deadens, and feelings are not a fault. Jesus looks at his opponents with anger and grieves over them at the same time (Mark 3:5). Someone who never shows what is going on inside stays out of reach for others. But being genuine means knowing what I feel and not deceiving myself or others. Carl Rogers, who made genuineness a basic condition of psychotherapy, makes a point of stating that it does not mean blurting things out on impulse (Rogers et al. 1967).",
+        "open": "What gets confused are three things that arrive almost at once: the body sensation (I am getting hot), the feeling (I am angry) and the impulse (I want to hit back). The traditions make the cut in a similar place. Christianity: “Be angry, but do not sin” (Eph 4:26). Whether a thought disturbs the soul is not up to us, but whether it lingers is (Evagrius, Praktikos 6). Islam: the strong one is the one who controls himself in anger (Bukhārī 6114). Buddhism: the first arrow is the pain, the second is the grief and resistance one adds to it (SN 36.6). Nonduality: the feeling is here now, the impulse wants to bring about something that is not yet. They disagree on what should happen with the feeling itself: not letting it linger, seeing through it, or feeling it fully. A touchstone: could I also leave it? Whoever can wait without pretending has a choice. Whoever cannot wait follows a compulsion and calls it freedom. What remains open is acting without hesitation that is not blind impulse. Whoever catches a falling child does not wait and does not first sense what they feel. “First feel, then act” is therefore an exercise and not a law."
+      },
+      "hits": {
+        "A": {
+          "level": "part",
+          "de": "Wenn der Impuls zum Wesen erklärt wird: „So bin ich eben.“ Aus etwas, das kommt und geht, wird ein fester Kern, der geschützt werden muss.",
+          "en": "When the impulse is declared to be one’s nature: “That’s just how I am.” Something that comes and goes becomes a solid core that needs protecting."
+        },
+        "B": {
+          "level": "no",
+          "de": "Hier wird nichts verneint. Das Gefühl wird eher überhöht als weggewischt.",
+          "en": "Nothing is denied here. The feeling is exalted rather than wiped away."
+        },
+        "C": {
+          "level": "yes",
+          "de": "Ein großes Wort deckt das kleine Versäumnis: „Ich war nur ehrlich“ statt einer Entschuldigung. Prüffrage: Benutze ich den Satz, um mich vor einem Gespräch zu drücken?",
+          "en": "A big word covers the small failure: “I was only being honest” instead of an apology. Test question: am I using the sentence to duck a conversation?"
+        },
+        "D": {
+          "level": "part",
+          "de": "Wenn das Rauslassen zur Methode wird, im Wutraum oder in der Gruppe, und die Entladung als Ziel gilt.",
+          "en": "When letting it out becomes a method, in the rage room or in the group, and the discharge counts as the goal."
+        },
+        "E": {
+          "level": "part",
+          "de": "Wenn Ungefiltertheit zum Rang wird: Ich bin echt, die anderen tragen Masken.",
+          "en": "When being unfiltered becomes a rank: I am real, the others wear masks."
+        },
+        "F": {
+          "level": "yes",
+          "de": "Das überrascht, denn es sieht nach viel Gefühl aus. Aber wer sofort handelt, ist schon beim Tun. Oft liegt unter der lauten Wut etwas Leiseres, das so ungefühlt bleibt: Kränkung, Angst, Trauer. Wegdrücken und Ausagieren sind zwei Wege, nicht zu fühlen.",
+          "en": "This is surprising, because it looks like a lot of feeling. But whoever acts at once is already doing. Under the loud anger there is often something quieter that stays unfelt this way: hurt, fear, grief. Pushing down and acting out are two ways of not feeling."
+        },
+        "G": {
+          "level": "yes",
+          "de": "Herausgepickt ist der Ausdruck. Es fehlt, was dazugehört: zu wissen, was ich fühle, und zu den Folgen zu stehen.",
+          "en": "What is picked out is the expression. What belongs with it is missing: knowing what I feel, and standing by the consequences."
+        }
+      },
+      "points": {
+        "buddha": [
+          "antinom",
+          "bypass",
+          "selbst"
+        ],
+        "nonduality": [
+          "impuls",
+          "selbst",
+          "regeln",
+          "vibes"
+        ],
+        "christ": [
+          "freibrief",
+          "eingebung"
+        ],
+        "islam": [
+          "gesetz"
         ]
       }
     }

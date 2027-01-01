@@ -20,6 +20,9 @@
 // Kant (Bonner Kant-Korpus, page and line true to the Akademie-Ausgabe):
 // AA 2:342, 3:108, 3:265, 5:294, 7:63, 7:133, 8:145. Lindahl & Britton, JCS 26 (2019);
 // Lindahl et al., Frontiers in Psychology 11:1905 (2020); cheetahhouse.org.
+// Evagrius, Praktikos 6 (Dysinger; Sorabji, Gifford Lectures); SN 36.6
+// (dhammatalks.org); Bukhārī 6114 (sunnah.com); Rogers et al. 1967 on congruence;
+// Kjærvik & Bushman, Clin. Psychol. Rev. 109 (2024).
 // Everything else is quoted from the maps themselves, which carry their sources.
 
 const L = (de, en) => ({ de, en });
@@ -202,6 +205,44 @@ export const PAIRS = [
     source: L(
       'Die Karte sagt: Gelassenheit gibt es wirklich. Aber Taubheit ist keine Freiheit. Wenn sich alles unwirklich oder wie hinter Glas anfühlt, ist das ein Warnzeichen, kein Fortschritt. Wer das an sich bemerkt, sollte es nicht allein mit Übung lösen wollen.',
       'The map says: calm really exists. But numbness is not freedom. If everything feels unreal or as if behind glass, that is a warning sign, not progress. Whoever notices this in themselves should not try to solve it with practice alone.'),
+  },
+  {
+    id: 'impuls', kind: 'innen', map: 'nonduality', entry: 'impuls',
+    real: L('Das Gefühl fühlen', 'Feeling the feeling'),
+    intro: L(
+      'Beide wollen sich nicht verstellen und nehmen Gefühle ernst. Der Near Miss hält den Impuls für das Gefühl und folgt ihm sofort. Das Echte fühlt das Gefühl ganz und wartet mit dem Handeln. Drei Dinge liegen hier dicht beieinander: die Körperempfindung (mir wird heiß), das Gefühl (ich bin wütend) und der Impuls (ich will zurückschlagen).',
+      'Both refuse to pretend and take feelings seriously. The near miss takes the impulse for the feeling and follows it at once. The genuine thing feels the feeling fully and waits before acting. Three things lie close together here: the body sensation (I am getting hot), the feeling (I am angry) and the impulse (I want to hit back).'),
+    items: [
+      it('anschreien', 'miss', 'Ich war wütend, also habe ich ihn angeschrien. Alles andere wäre unehrlich gewesen.', 'I was angry, so I shouted at him. Anything else would have been dishonest.',
+        'Die Wut war echt. Das Anschreien war ein Impuls. Ehrlich wäre auch der Satz „Ich bin wütend“ gewesen. Ein Gefühl zu haben ist das eine, ihm eine Handlung folgen zu lassen das andere.',
+        'The anger was genuine. The shouting was an impulse. The sentence “I am angry” would have been honest too. Having a feeling is one thing, letting an action follow is another.'),
+      it('warten', 'real', 'Mir wird heiß, und ich will zurückschlagen. Ich warte, fühle die Wut und sage dann: Das hat mich verletzt.', 'I am getting hot and want to hit back. I wait, feel the anger and then say: that hurt me.',
+        'Empfindung, Gefühl und Impuls sind hier auseinandergehalten. Die Wut wird weder weggedrückt noch ausgeführt. Und das Gespräch findet trotzdem statt.',
+        'Sensation, feeling and impulse are kept apart here. The anger is neither pushed down nor carried out. And the conversation still takes place.'),
+      it('satz', 'open', '„Ich folge meinem Gefühl.“', '“I follow my feeling.”',
+        'Der Satz allein entscheidet nichts. Er kann heißen: Ich nehme ernst, was ich fühle. Oder: Ich tue, wozu es mich drängt. Das Wort „folgen“ klingt schon nach Tun und verdeckt gerade den Unterschied, um den es geht.',
+        'The sentence alone decides nothing. It can mean: I take seriously what I feel. Or: I do what I am driven to do. The word “follow” already sounds like doing and hides the very difference at issue.'),
+      it('geschirr', 'miss', 'Im Wutraum habe ich eine Stunde lang Geschirr zerschlagen. Jetzt ist die Wut durchgefühlt.', 'In the rage room I smashed crockery for an hour. Now the anger has been felt through.',
+        'Zerschlagen ist Tun. Eine Übersicht über 154 Studien fand: Was die Erregung senkt, verringert Wut. Was sie steigert, tut es im Ganzen nicht (Kjærvik und Bushman 2024).',
+        'Smashing is doing. A review of 154 studies found: what lowers arousal reduces anger. What raises it, on the whole, does not (Kjærvik and Bushman 2024).'),
+      it('traenen', 'real', 'Beim Abschied kommen mir die Tränen. Ich lasse sie laufen und bleibe dabei.', 'At the farewell tears come. I let them run and stay with it.',
+        'Tränen sind kein Impuls, dem man folgt. Der Körper tut das von selbst, so wie der Atem sich ändert. Hier soll nichts bewirkt werden, es darf geschehen.',
+        'Tears are not an impulse one follows. The body does this by itself, as breathing changes. Nothing is meant to be brought about here; it is allowed to happen.'),
+    ],
+    crit: {
+      q: L('Woran unterscheidest du beides?', 'How do you tell the two apart?'),
+      options: [
+        c('stark', false, 'Daran, wie stark das Gefühl ist.', 'By how strong the feeling is.',
+          'Auch eine sehr starke Wut kann man fühlen, ohne ihr zu folgen, und auch ein leiser Ärger kann zuschlagen.', 'Even very strong anger can be felt without being followed, and even a quiet annoyance can lash out.'),
+        c('zeigen', false, 'Daran, ob ich das Gefühl zeige oder für mich behalte.', 'By whether I show the feeling or keep it to myself.',
+          'Wer fühlt, kann es auch sagen. Und wer schweigt, hat es vielleicht nur weggedrückt. Das wäre der Fehler auf der anderen Seite.', 'Whoever feels can also say so. And whoever stays silent may only have pushed it down. That would be the error on the other side.'),
+        c('bewirken', true, 'Daran, ob ich bei dem bleibe, was gerade da ist, oder sofort etwas bewirken will.', 'By whether I stay with what is here now or want to bring something about at once.',
+          'Genau das. Das Gefühl ist jetzt da. Der Impuls zielt auf etwas, das noch nicht ist.', 'Exactly. The feeling is here now. The impulse aims at something that is not yet.'),
+      ],
+    },
+    source: L(
+      'So zugespitzt hat es der Psychologe und spirituelle Lehrer Christian Meyer im Podcast „Evolution Yoga“: Fühlen ist gegenwärtig, der Impuls will etwas bewirken, was noch nicht ist. Das Nein zum sofortigen Impuls ist alt. Evagrius Ponticus schreibt über die Gedanken, die den Mönch bedrängen: Ob sie die Seele beunruhigen, liegt nicht bei uns. Ob sie verweilen und Leidenschaften wecken, schon (Praktikos 6). Paulus kennt Zorn ohne Sünde (Eph 4,26). Beim Buddha trifft den Geschulten der erste Pfeil, der Schmerz, aber nicht der zweite: Kummer und Widerstand, die man dazutut (SN 36.6). Und stark ist nach einem Hadith, wer sich im Zorn beherrscht (Bukhārī 6114). Carl Rogers hat das Missverständnis für die Psychotherapie ausgeräumt: Echtheit heißt nicht, impulsiv mit allem herauszuplatzen (Rogers u. a. 1967).\n\nEin Unterschied bleibt. Evagrius will den Gedanken nicht verweilen lassen, Meyer will das Gefühl gerade ganz fühlen. Die alten Quellen tragen also das Nein zum Impuls. Das Ja zum Fühlen muss sich an der eigenen Erfahrung zeigen.',
+      'The psychologist and spiritual teacher Christian Meyer put it this pointedly in the podcast “Evolution Yoga”: feeling is present, the impulse wants to bring about something that is not yet. The no to the immediate impulse is old. Evagrius Ponticus writes about the thoughts that beset the monk: whether they disturb the soul is not up to us. Whether they linger and stir up passions is (Praktikos 6). Paul knows anger without sin (Eph 4:26). In the Buddha’s teaching the trained person is hit by the first arrow, the pain, but not by the second: the grief and resistance one adds to it (SN 36.6). And according to a hadith the strong one is the one who controls himself in anger (Bukhārī 6114). Carl Rogers cleared up the misunderstanding for psychotherapy: genuineness does not mean blurting out everything on impulse (Rogers et al. 1967).\n\nOne difference remains. Evagrius does not want the thought to linger, whereas Meyer wants the feeling to be felt fully. So the old sources support the no to the impulse. The yes to feeling has to prove itself in one’s own experience.'),
   },
   {
     id: 'jetzt', kind: 'innen', map: 'nonduality', entry: 'jetzt',
