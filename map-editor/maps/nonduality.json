@@ -351,20 +351,20 @@
     {
       "id": "F",
       "de": {
-        "name": "Kalt statt gelassen",
+        "name": "Kalt oder überhitzt statt gelassen",
         "sub": "ausweichen statt fühlen",
-        "q": "Bin ich gelassen oder nur taub? Fühle ich, oder weiche ich aus?",
-        "mech": "Abstumpfen oder Ausweichen sieht von außen aus wie Ruhe.",
-        "erk": "Was wehtut, darf wehtun. Es entfällt nur das Drama obendrauf. Gelassenheit ist warm, Gleichgültigkeit kalt.",
-        "bew": "Hinfühlen statt Abstand nehmen. Freundlichkeit und Mitgefühl üben, auch sich selbst gegenüber."
+        "q": "Bin ich gelassen, nur taub oder gerade überhitzt? Fühle ich, oder weiche ich aus?",
+        "mech": "Unterkühlt: Abstumpfen oder Ausweichen sieht von außen aus wie Ruhe. Überhitzt: Ausagieren sieht aus wie starkes Fühlen, ist aber schon Tun.",
+        "erk": "Was wehtut, darf wehtun. Es entfällt nur das Drama obendrauf. Gelassenheit ist warm, Gleichgültigkeit kalt, Ausagieren überhitzt.",
+        "bew": "Hinfühlen statt Abstand nehmen oder gleich loslegen. Freundlichkeit und Mitgefühl üben, auch sich selbst gegenüber."
       },
       "en": {
-        "name": "Cold instead of calm",
+        "name": "Cold or overheated instead of calm",
         "sub": "dodging instead of feeling",
-        "q": "Am I calm or just numb? Am I feeling, or dodging?",
-        "mech": "Numbing out or dodging looks like peace from the outside.",
-        "erk": "What hurts is allowed to hurt. Only the drama on top falls away. Calm is warm, indifference is cold.",
-        "bew": "Feel into it instead of stepping back. Practise kindness and compassion, towards yourself too."
+        "q": "Am I calm, just numb, or overheated right now? Am I feeling, or dodging?",
+        "mech": "Too cold: numbing out or dodging looks like peace from the outside. Too hot: acting out looks like strong feeling but is already doing.",
+        "erk": "What hurts is allowed to hurt. Only the drama on top falls away. Calm is warm, indifference is cold, acting out is overheated.",
+        "bew": "Feel into it instead of stepping back or acting at once. Practise kindness and compassion, towards yourself too."
       }
     },
     {
@@ -964,7 +964,7 @@
     },
     {
       "id": "impuls",
-      "k": "C",
+      "k": "F",
       "x": 0.03,
       "y": -0.61,
       "links": [
