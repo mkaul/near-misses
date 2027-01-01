@@ -142,7 +142,11 @@ for (const id of ['buddha', 'christ', 'islam', 'nonduality']) {
       const c = probes.classes[k];
       for (const pr of [c.s, c.p]) {
         assert.ok(pr.de && pr.en, `${k}: Frage ohne de/en`);
-        assert.deepEqual(pr.options.map(o => o.w).sort(), [0, 1, 2], `${k}: Gewichte 0/1/2 je einmal`);
+        // A class with two sides (cold / overheated) may have two clear signals.
+        const w = pr.options.map(o => o.w).sort();
+        assert.deepEqual(w.slice(0, 3), [0, 1, 2], `${k}: Gewichte 0 und 1 je einmal, 2 mindestens einmal`);
+        assert.ok(w.slice(3).every(x => x === 2));
+        assert.equal(new Set(pr.options.map(o => o.id)).size, pr.options.length, `${k}: ids eindeutig`);
         assert.ok(pr.options.every(o => o.de && o.en && o.id));
       }
       assert.ok(KS.includes(c.g.to), `${k}: Ziel der Gegenprüfung`);
@@ -196,6 +200,25 @@ for (const id of ['buddha', 'christ', 'islam', 'nonduality']) {
     assert.deepEqual(p[to].tippedFrom, ['A']);
   });
 }
+
+await test('Selbstprüfung nonduality: F erkennt beide Seiten, kalt und überhitzt', async () => {
+  const probes = (await import('./proben-nonduality.js')).default;
+  const d = buildDiagnosis(probes, maps.nonduality, { id: 'nonduality', name: NAMES.nonduality });
+  const run = (s, p, g) => walk(d, v => {
+    if (v.id === 's-F') return s;
+    if (v.id === 'p-F') return p;
+    if (v.id === 'g-F') return g;
+    if (v.id.startsWith('s-')) return probes.classes[v.section].s.options.find(o => o.w === 0).id;
+    return 'no';
+  });
+  for (const [s, p, tip] of [['kaum', 'weiter', 'untergehen'], ['raus', 'abbekommen', 'schlucken']]) {
+    const held = profile(d, run(s, p, 'sagen').state);
+    const tipped = profile(d, run(s, p, tip).state);
+    assert.ok(held.F.blind && held.F.probe > 0 && held.F.tipsIn === 0, s);
+    assert.deepEqual(tipped.F.tippedFrom, ['F'], tip);
+    assert.ok(KS.filter(k => k !== 'F').every(k => tipped[k].level === 'none'), s);
+  }
+});
 
 // ── Unterscheiden ───────────────────────────────────────────────────────────
 const { buildPairDialog, pairResult, SAME } = await import('./unterscheidung.js');

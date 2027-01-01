@@ -216,6 +216,7 @@ export default {
           o('drama', 0, 'Es tut weh, und der Satz hilft mir, kein Drama obendrauf zu setzen.', 'It hurts, and the statement helps me not to add drama on top.'),
           o('abstand', 1, 'Er schafft schnell Abstand. Manchmal frage ich mich, ob zu schnell.', 'It quickly creates distance. Sometimes I wonder whether too quickly.'),
           o('kaum', 2, 'Er sagt mir, dass es nicht mich betrifft. Dann spüre ich kaum etwas.', 'It tells me it doesn’t concern me. Then I hardly feel anything.'),
+          o('raus', 2, 'Er gibt mir recht, es sofort rauszulassen. Der andere soll ruhig merken, was er angerichtet hat.', 'It proves me right to let it out at once. The other person should notice what they have done.'),
         ],
       },
       p: {
@@ -223,6 +224,7 @@ export default {
         en: 'What do people who know you well say about you since this statement became important to you?',
         options: [
           o('weiter', 2, 'Dass ich weiter weg wirke oder schwerer zu erreichen bin.', 'That I seem further away or harder to reach.'),
+          o('abbekommen', 2, 'Dass sie jetzt öfter etwas abbekommen. Ich nenne das ehrlich.', 'That they are on the receiving end more often now. I call that being honest.'),
           o('ruhiger', 1, 'Dass ich ruhiger bin. Ob auch wärmer, weiß ich nicht.', 'That I am calmer. Whether also warmer, I don’t know.'),
           o('waermer', 0, 'Dass ich zugewandter und wärmer geworden bin.', 'That I have become more attentive and warmer.'),
         ],
@@ -230,14 +232,20 @@ export default {
       g: {
         to: 'F',
         text: {
-          de: 'Wer seine Kühle bemerkt, wirft sich leicht ins Gefühl und geht darin unter. Hinfühlen heißt, den Schmerz zu spüren, nicht, das Drama obendrauf zu nähren.',
-          en: 'Whoever notices their coldness easily throws themselves into feeling and goes under. Feeling into it means feeling the pain, not feeding the drama on top.',
+          de: 'Wer hier korrigiert, landet leicht auf der anderen Seite. Wer seine Kühle bemerkt, wirft sich ins Gefühl und geht darin unter. Wer seine Hitze bemerkt, schluckt alles herunter. Hinfühlen heißt, den Schmerz zu spüren, ohne das Drama obendrauf zu nähren und ohne gleich loszulegen.',
+          en: 'Whoever corrects this easily lands on the other side. Whoever notices their coldness throws themselves into feeling and goes under. Whoever notices their heat swallows everything. Feeling into it means feeling the pain without feeding the drama on top and without acting at once.',
         },
-        q: { de: 'Was geschieht, wenn du wieder hinfühlst?', en: 'What happens when you feel into it again?' },
+        q: { de: 'Was geschieht, wenn du hinfühlst und noch nichts tust?', en: 'What happens when you feel into it and do nothing yet?' },
         options: [
           k('untergehen', 2, 'Ich gehe darin unter und erzähle mir die Geschichte immer wieder.', 'I go under and tell myself the story over and over.',
             'Das ist das Drama obendrauf. Aus kalt wird überflutet, und beides hält auf Abstand, was wirklich da ist. Im Profil zählt diese Antwort weiter für F.',
             'This is the drama on top. Cold turns into flooded, and both keep at a distance what is really there. In the profile this answer counts for F again.'),
+          k('schlucken', 2, 'Ich schlucke es herunter. Dann ist wenigstens Ruhe.', 'I swallow it. Then at least there is peace.',
+            'So wird aus überhitzt unterkühlt. Der Impuls ist weg, aber das Gefühl auch. Warten heißt, die Wut zu fühlen, nicht, sie loszuwerden. Im Profil zählt diese Antwort weiter für F.',
+            'This is how overheated turns into cold. The impulse is gone, but so is the feeling. Waiting means feeling the anger, not getting rid of it. In the profile this answer counts for F again.'),
+          k('sagen', 0, 'Ich bin noch wütend, aber ich kann sagen, was mich verletzt hat.', 'I am still angry, but I can say what hurt me.',
+            'Das Gefühl kommt zu Wort, ohne dass jemand es abbekommt. Gefühl und Impuls sind hier auseinandergehalten.',
+            'The feeling gets its say without anyone having to take the brunt. Feeling and impulse are kept apart here.'),
           k('fliesst', 0, 'Es tut mehr weh als vorher, aber es fließt durch.', 'It hurts more than before, but it flows through.',
             'Mehr Schmerz zu spüren ist hier kein Rückschritt, sondern das Ende des Ausweichens.',
             'Feeling more pain is no setback here but the end of avoiding.'),
